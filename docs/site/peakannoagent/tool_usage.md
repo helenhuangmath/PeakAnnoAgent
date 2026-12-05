@@ -35,6 +35,22 @@ chr1    4785526    4786010    peak_002
 | `--no-llm` | off | Fixed analysis plan and a factual summary; no API key needed |
 | `--offline` | off | No ChIP-Atlas, Europe PMC or GEO calls. Gene models and gene sets are still downloaded once if they are not cached |
 
+### Annotation windows
+
+| Option | Default | Description |
+|---|---|---|
+| `--promoter-upstream` | 2000 | Promoter window upstream of a TSS, bp |
+| `--promoter-downstream` | 500 | Promoter window downstream of a TSS, bp |
+| `--downstream-bp` | 300 | Width of the "Downstream" feature after a transcript end, bp |
+| `--distal-max-distance` | 100000 | Peaks farther than this from every TSS are not linked to a gene, bp |
+
+A window given here is fixed for the whole run: the fixed plan uses it, and in agent mode the agent is
+told about it and `annotate_peaks` uses it whatever the agent asks for. Windows left out keep the
+default, or, in agent mode, the value the agent chooses for the assay. Negative values are rejected.
+
+Chromosome names without the `chr` prefix (Ensembl style: `1`, `X`, `MT`) are given it on reading
+(`chr1`, `chrX`, `chrM`), and QC says so in a warning.
+
 ## Known biology
 
 What you know about the experiment changes the analysis, not just the text of the report.

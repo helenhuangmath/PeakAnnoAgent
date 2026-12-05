@@ -9,7 +9,7 @@ import os
 import shutil
 import sys
 
-from .config import DEFAULT_MODEL, anthropic_credentials, SUPPORTED_GENOMES, RunConfig, build_biology, load_biology_file
+from .config import CREDENTIALS_HELP, DEFAULT_MODEL, anthropic_credentials,SUPPORTED_GENOMES, RunConfig, build_biology, load_biology_file
 from .engine import Engine, REFERENCE_OPTIONS
 
 PALETTE_HELP = ("Figure colours: chippeakanno (default), npg (Nature style), spectral, or a Matplotlib colormap name "
@@ -40,6 +40,13 @@ def build_parser() -> argparse.ArgumentParser:
     bio.add_argument("--gmt", help="Custom gene signatures (GMT) to test")
     bio.add_argument("--rnaseq", help="Differential expression table (gene, log2FC, padj columns)")
     run.add_argument("--blacklist", help="Blacklist BED to remove (e.g. ENCODE mm10 blacklist)")
+    win = run.add_argument_group("annotation windows (default: -2000/+500 bp promoter, 300 bp downstream, "
+                                 "100 kb distal; when set, fixed for the whole run, also in agent mode)")
+    win.add_argument("--promoter-upstream", type=int, help="Promoter window upstream of a TSS, bp")
+    win.add_argument("--promoter-downstream", type=int, help="Promoter window downstream of a TSS, bp")
+    win.add_argument("--downstream-bp", type=int, help="Width of the 'Downstream' feature after a gene end, bp")
+    win.add_argument("--distal-max-distance", type=int,
+                     help="Peaks farther than this from every TSS are not linked to a gene, bp")
     run.add_argument("--reference", default="gencode",
                      help="Gene models for annotation: gencode (default), gencode:<release> "
                           "(e.g. gencode:v44, gencode:vM25), refseq or ucsc")
@@ -65,6 +72,8 @@ def build_parser() -> argparse.ArgumentParser:
     ann.add_argument("--gtf", help="Annotate against this GTF file instead")
     ann.add_argument("--promoter-upstream", type=int, default=2000, help="Promoter window upstream of a TSS, bp")
     ann.add_argument("--promoter-downstream", type=int, default=500, help="Promoter window downstream of a TSS, bp")
+    ann.add_argument("--downstream-bp", type=int, default=300,
+                     help="Width of the downstream feature after a transcript end, bp (default 300)")
     ann.add_argument("--distal-max-distance", type=int, default=100000,
                      help="Peaks further than this from any TSS are not linked to a gene, bp")
     ann.add_argument("--gene-types", default="auto", choices=["auto", "protein_coding", "all"],
@@ -99,12 +108,20 @@ def cmd_run(args) -> int:
                        biology=biology, blacklist=args.blacklist, reference=args.reference, gtf=args.gtf,
                        palette=args.palette, offline=args.offline, use_llm=not args.no_llm,
                        model=args.model, effort=args.effort, max_turns=args.max_turns,
-                       chipatlas_wait_min=args.chipatlas_wait)
+                       chipatlas_wait_min=args.chipatlas_wait, promoter_upstream=args.promoter_upstream,
+                       promoter_downstream=args.promoter_downstream, downstream_bp=args.downstream_bp,
+                       distal_max_distance=args.distal_max_distance)
     if config.use_llm:
         try:
             import anthropic  # noqa: F401
         except ImportError:
             print("Agent mode needs the Anthropic SDK: pip install 'peakannoagent[agent]' (or use --no-llm).",
+                  file=sys.stderr)
+            return 2
+        if anthropic_credentials() is None:
+            # stop before any work: without credentials the agent cannot start, and the fallback
+            # (the fixed plan) is not what the user asked for
+            print("Agent mode needs Anthropic credentials. " + CREDENTIALS_HELP + " Or run with --no-llm.",
                   file=sys.stderr)
             return 2
     from .agent import execute
@@ -123,7 +140,8 @@ def cmd_annotate(args) -> int:
                                    reference=args.reference, gtf=args.gtf,
                                    promoter_upstream=args.promoter_upstream,
                                    promoter_downstream=args.promoter_downstream,
-                                   distal_max_distance=args.distal_max_distance, gene_types=args.gene_types,
+                                   distal_max_distance=args.distal_max_distance,
+                                   downstream_bp=args.downstream_bp, gene_types=args.gene_types,
                                    draw_figures=not args.no_figures, palette=palette)
     summary = Path(args.out) / f"{args.prefix}_annotation.json"
     summary.write_text(json.dumps(result, indent=1))

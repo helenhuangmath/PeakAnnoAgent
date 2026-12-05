@@ -31,7 +31,7 @@ User: peaks + genome + known biology (+ GMT signatures, RNA-seq DE table)
 
 ## Why this split
 
-- **Reproducible statistics.** Every number comes from R or Python code with recorded package versions.
+- **Reproducible statistics.** Every number comes from Python code with recorded versions.
   The model chooses parameters and interprets the results; it never does arithmetic.
 - **One tool contract, three front ends.** The same tool registry backs:
   - the Claude API loop (`peakanno-agent run`)
@@ -56,9 +56,10 @@ User: peaks + genome + known biology (+ GMT signatures, RNA-seq DE table)
 
 To add a tool:
 
-1. If it is R-backed, add a `tool_<name>(params)` function to `R/agent_tools.R`, and add the name to
-   `agent_tool_names()`.
-2. Add a `Tool(...)` entry with a handler in `agent/peakannoagent/tools.py`.
+1. If it computes in the analysis engine, write the function in `peakannoagent/engine/` and add it to
+   the `TOOLS` dictionary in `peakannoagent/engine/__init__.py`, so that `Engine.run(name, params)`
+   reaches it.
+2. Add a `Tool(...)` entry with a handler in `peakannoagent/tools.py`.
 3. Optionally, give it a section in `report.TOOL_SECTIONS` and a sentence in `report.methods_text`.
 
 The handler must return `_record(...)`, so the result gets an evidence id. The agent, the MCP server, and

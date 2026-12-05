@@ -75,7 +75,7 @@ Annotate and write the tables, the gene sets and background for enrichment, and 
 
 ## Enrichment and networks
 
-### `run_enrichment(gene_sets, out_dir, prefix, genome="mm10", methods=("go_bp",), universe=None, groups=None, padj=0.05, top=8, custom_gmt=None, cache=None)`
+### `run_enrichment(gene_sets, out_dir, prefix, genome="mm10", methods=("go_bp", "kegg", "hallmark"), universe=None, groups=None, padj=0.05, top=8, custom_gmt=None, cache=None)`
 
 Over-representation analysis of each gene list in `gene_sets` (a table with `Cluster` and
 `SYMBOL`), with dot plots, enrichment maps and gene-pathway networks. Returns `n_significant`,

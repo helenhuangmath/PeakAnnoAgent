@@ -50,7 +50,8 @@ and transcript ends. Annotating is then a series of binary searches over those a
 well under a second for 100,000 peaks.
 
 - **Feature.** The first that applies of promoter, 5' UTR, 3' UTR, exon (first or other), intron
-  (first or other), downstream (within 300 bp of a transcript end) and distal intergenic. This is
+  (first or other), downstream (within `--downstream-bp`, 300 bp by default, of a transcript end) and
+  distal intergenic. This is
   the priority ChIPseeker uses.
 - **Promoter.** A peak that overlaps the promoter window of any TSS, per transcript. A peak at an
   alternative promoter is therefore a promoter peak, and both genes of a bidirectional promoter are

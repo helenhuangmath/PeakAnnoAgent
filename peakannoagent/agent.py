@@ -10,8 +10,9 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from .config import RunConfig
+from .config import WINDOW_DEFAULTS, RunConfig
 from .artifacts import write_json
+from .engine import DEFAULT_METHODS
 from .evidence import EvidenceStore
 from .public_data import CHIPATLAS_GENOMES
 from .report import build_report
@@ -70,11 +71,14 @@ def initial_message(config: RunConfig) -> str:
     network = ("Network tools are DISABLED for this run (offline)." if config.offline else
                "Network tools are available." + ("" if config.genome in CHIPATLAS_GENOMES else
                                                   f" ChIP-Atlas does not cover {config.genome}."))
+    fixed = config.fixed_windows()
+    windows = ("\n- Annotation windows set by the user (fixed; annotate_peaks uses them whatever you pass): "
+               + ", ".join(f"{k}={v} bp" for k, v in fixed.items())) if fixed else ""
     return f"""Analyse this peak set.
 
 - Peak file: {Path(config.peaks).name}
 - Genome: {config.genome} ({config.organism})
-- {network}
+- {network}{windows}
 
 Known biology:
 {_biology_block(config)}
@@ -191,14 +195,17 @@ def run_pipeline(ctx: RunContext) -> None:
     qc = run_tool(ctx, "peak_qc", {"rationale": "Baseline QC and cleaning before annotation."})
     if qc.status != "ok":
         return
-    ann = run_tool(ctx, "annotate_peaks", {"rationale": "Default annotation (-2000/+500 bp promoter window)."})
+    w = {**WINDOW_DEFAULTS, **cfg.fixed_windows()}
+    ann = run_tool(ctx, "annotate_peaks", {"rationale": (
+        "Annotation with the windows set on the command line" if cfg.fixed_windows() else "Default annotation")
+        + f" (-{w['promoter_upstream']}/+{w['promoter_downstream']} bp promoter window)."})
     if ann.status != "ok":
         return
     if online and cfg.genome in CHIPATLAS_GENOMES:
         run_tool(ctx, "chipatlas_submit", {"antigen_class": "TFs and others",
                                            "rationale": "Find public TF ChIP-seq that overlaps these peaks."})
     if ann.status == "ok":
-        methods = ["go_bp", "kegg", "hallmark"] + (["custom"] if bio.custom_gmt else [])
+        methods = list(DEFAULT_METHODS) + (["custom"] if bio.custom_gmt else [])
         run_tool(ctx, "enrich_pathways", {"methods": methods, "groups": ["promoter", "distal", "all"],
                                           "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes."})
         run_tool(ctx, "network_viz", {"rationale": "EnrichmentMap-style view of the GO result: themes instead of "
@@ -264,6 +271,7 @@ def execute(config: RunConfig, client=None, log=None) -> dict:
             ctx.log("  no narrative from the agent; the report will use the automated summary")
             if ctx.evidence.latest("annotate_peaks", ok_only=False) is None:
                 ctx.log("  the agent stopped before annotating; running the deterministic plan")
+                ctx.state["fixed_plan_fallback"] = True
                 run_pipeline(ctx)
     else:
         run_pipeline(ctx)
@@ -279,6 +287,7 @@ def finish_run(ctx: RunContext, narrative=None, usage=None, agent_error=None) ->
     from .provenance import input_provenance, runtime_versions
     completion = assess_run(ctx.evidence, config, agent_error)
     ctx.state["completion"] = completion
+    ctx.state["agent_error"] = agent_error
     report_path = str(Path(config.out_dir) / f"{config.prefix}_report.html")
     rep = build_report(ctx.evidence, config, narrative, report_path, state=ctx.state)
     ctx.evidence.save(str(Path(config.out_dir) / f"{config.prefix}_evidence.json"))
@@ -295,6 +304,8 @@ def finish_run(ctx: RunContext, narrative=None, usage=None, agent_error=None) ->
         "unverified_citations": rep["unverified_citations"],
         "narrative": narrative,
         "llm_usage": usage,
+        "agent_error": agent_error,
+        "fixed_plan_fallback": bool(ctx.state.get("fixed_plan_fallback")),
         "steps": ctx.evidence.trace,
     }
     write_json(Path(config.out_dir, f"{config.prefix}_manifest.json"), manifest)

@@ -6,7 +6,7 @@
 \usage{
 annotate_peaks(peaks, genome, out_dir = tempfile("peakanno_"), prefix = "run",
   reference = "gencode", gtf = NULL, promoter_upstream = 2000,
-  promoter_downstream = 500, distal_max_distance = 100000,
+  promoter_downstream = 500, distal_max_distance = 100000, downstream_bp = 300,
   gene_types = c("auto", "protein_coding", "all"), figures = TRUE,
   palette = "chippeakanno")
 }
@@ -22,6 +22,8 @@ annotate_peaks(peaks, genome, out_dir = tempfile("peakanno_"), prefix = "run",
   \item{gtf}{Path of a GTF file to annotate against instead (GENCODE, Ensembl, RefSeq or custom).}
   \item{promoter_upstream, promoter_downstream}{Promoter window around a TSS, in base pairs.}
   \item{distal_max_distance}{Peaks further than this from any TSS are not linked to a gene.}
+  \item{downstream_bp}{Width of the downstream feature after a transcript end, in base pairs
+    (default 300).}
   \item{gene_types}{Genes to annotate against: protein-coding (\code{"auto"}, the default) or all.}
   \item{figures}{Draw the figures.}
   \item{palette}{Figure colours: \code{"chippeakanno"} (ChIPpeakAnno's default colours, the default),
@@ -33,7 +35,8 @@ promoter genes, region class), \code{feature_distribution}, \code{region_distrib
 \code{tss_distance_bins}, \code{gene_sets}, \code{universe}, \code{figures} (paths of the PDF
 figures), \code{summary} (the run summary) and \code{out_dir}.}
 \details{The first use of a reference downloads the gene models and builds a cache; later runs
-take about a second. The Python program must be installed: \code{pip install peakannoagent}.}
+take about a second. The Python program must be installed from its GitHub repository:
+\code{pip install git+https://github.com/helenhuangmath/PeakAnnoAgent}.}
 \seealso{\code{\link{run_analysis}}, \code{\link{paa_command}}}
 \examples{
 \dontrun{

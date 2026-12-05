@@ -15,12 +15,10 @@ from .artifacts import write_json
 CITATION_RE = re.compile(r"\[((?:E\d+|PMID:\s*\d+|G[SD][EM]\d+|SRX\d+|DRX\d+|ERX\d+)"
                          r"(?:\s*[,;]\s*(?:E\d+|PMID:\s*\d+|G[SD][EM]\d+|SRX\d+|DRX\d+|ERX\d+))*)\]")
 
-# Warnings that would only distract in the report.
-NOISY_R_WARNINGS = ("select()' returned", "built under R version")
 
 
 def _as_list(value) -> list:
-    """jsonlite unboxes length-1 vectors, so a single warning arrives as a bare string."""
+    """A single warning may arrive as a bare string (also in saved evidence files); keep it whole."""
     if value is None:
         return []
     return [value] if isinstance(value, str) else list(value)
@@ -63,12 +61,10 @@ class EvidenceStore:
             tables={k: v for k, v in (result.get("tables") or {}).items() if isinstance(v, str)},
             figures={k: v for k, v in (result.get("figures") or {}).items() if isinstance(v, str)},
             error=outcome.get("error"),
-            warnings=_as_list(result.get("warnings")) +
-            [w for w in _as_list(outcome.get("r_warnings")) if not any(n in w for n in NOISY_R_WARNINGS)],
+            warnings=_as_list(result.get("warnings")),
             rationale=rationale,
             elapsed_sec=float(outcome.get("elapsed_sec") or 0.0),
-            versions={**(result.get("versions") or {}),
-                      **({"R": outcome["r_version"]} if outcome.get("r_version") else {})},
+            versions=dict(result.get("versions") or {}),
         )
         self.items[ev.id] = ev
         self.trace.append({"evidence": ev.id, "tool": tool, "status": ev.status, "rationale": rationale,

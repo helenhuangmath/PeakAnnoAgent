@@ -193,12 +193,18 @@ def check_expectations(expected_genes: List[str], expected_tfs: List[str], peak_
     n_bound = sum(g["bound"] for g in out["genes"])
     out["genes_recovered"] = f"{n_bound}/{len(out['genes'])}"
     found_tf = sum(1 for t in out["tfs"] if t.get("motif_significant") or t.get("chipatlas_rank"))
-    out["tfs_recovered"] = f"{found_tf}/{len(out['tfs'])}"
+    # A TF is tested only if this run has something to test it against: a motif table or a
+    # ChIP-Atlas summary. With neither, "0 recovered" would read as a failed positive control.
+    tested = bool(motif_table) or chipatlas_summary is not None
+    out["tfs_tested"] = tested
+    out["tfs_recovered"] = f"{found_tf}/{len(out['tfs'])}" if (tested or not out["tfs"]) else "not tested"
     warnings = []
     if out["genes"] and n_bound / len(out["genes"]) < 0.3:
         warnings.append("Fewer than 30% of expected genes have a linked peak: check genome build, peak "
                         "calling, or whether the expectations fit this assay.")
-    if out["tfs"] and found_tf == 0:
+    if out["tfs"] and not tested:
+        warnings.append("Expected TFs could not be checked: no motif or public-data result in this run.")
+    elif out["tfs"] and found_tf == 0:
         warnings.append("None of the expected TFs were recovered by motifs or public-data overlap.")
     out["warnings"] = warnings
     return out

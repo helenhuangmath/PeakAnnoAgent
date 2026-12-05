@@ -35,6 +35,7 @@ results/anno/tex_annotation.json
 | `--palette` | `chippeakanno` | Figure colours: `chippeakanno` (ChIPpeakAnno's default colours, default), `npg` (Nature Publishing Group), `spectral`, or a Matplotlib colormap name such as `Set2`, `Dark2`, `tab10`, `viridis` or `RdYlBu_r` |
 | `--promoter-upstream` | 2000 | Promoter window upstream of a TSS, bp |
 | `--promoter-downstream` | 500 | Promoter window downstream of a TSS, bp |
+| `--downstream-bp` | 300 | Width of the downstream feature after a transcript end, bp |
 | `--distal-max-distance` | 100000 | Peaks further than this from any TSS are not linked to a gene |
 | `--gene-types` | `auto` | `auto` and `protein_coding`: protein-coding genes; `all`: every gene |
 | `--no-figures` | off | Write the tables only |

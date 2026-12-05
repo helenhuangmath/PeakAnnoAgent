@@ -46,19 +46,19 @@
             "Pct": 7.69
           }
         ],
-        "clean_peaks": "/work/demo_no_agent/results/tex_qc_clean_peaks.bed"
+        "clean_peaks": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_qc_clean_peaks.bed"
       },
       "tables": {
-        "chromosomes": "/work/demo_no_agent/results/tex_qc_chromosomes.tsv"
+        "chromosomes": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_qc_chromosomes.tsv"
       },
       "figures": {
-        "width": "/work/demo_no_agent/results/tex_qc_peak_width.pdf",
-        "chromosomes": "/work/demo_no_agent/results/tex_qc_chromosomes.pdf"
+        "width": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_qc_peak_width.pdf",
+        "chromosomes": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_qc_chromosomes.pdf"
       },
       "error": null,
       "warnings": [],
       "rationale": "Baseline QC and cleaning before annotation.",
-      "elapsed_sec": 0.5,
+      "elapsed_sec": 2.4,
       "versions": {}
     },
     "E2": {
@@ -154,34 +154,35 @@
           "upstream": 2000,
           "downstream": 500
         },
+        "downstream_bp": 300,
         "timing_sec": {
-          "reference": 0.03,
-          "annotation": 0.03,
-          "tables_and_figures": 1.16
+          "reference": 0.04,
+          "annotation": 0.02,
+          "tables_and_figures": 2.34
         },
-        "gene_sets": "/work/demo_no_agent/results/tex_peak_gene_sets.tsv",
-        "universe": "/work/demo_no_agent/results/tex_gene_universe.tsv"
+        "gene_sets": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_peak_gene_sets.tsv",
+        "universe": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_gene_universe.tsv"
       },
       "tables": {
-        "peak_genes": "/work/demo_no_agent/results/tex_peak_genes.tsv",
-        "feature_distribution": "/work/demo_no_agent/results/tex_feature_distribution.tsv",
-        "region_distribution": "/work/demo_no_agent/results/tex_region_distribution.tsv",
-        "tss_distance_bins": "/work/demo_no_agent/results/tex_tss_distance_bins.tsv"
+        "peak_genes": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_peak_genes.tsv",
+        "feature_distribution": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_feature_distribution.tsv",
+        "region_distribution": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_region_distribution.tsv",
+        "tss_distance_bins": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_tss_distance_bins.tsv"
       },
       "figures": {
-        "feature_pie": "/work/demo_no_agent/results/tex_feature_pie.pdf",
-        "feature_bar": "/work/demo_no_agent/results/tex_feature_bar.pdf",
-        "tss_distance_bins": "/work/demo_no_agent/results/tex_tss_distance_bins.pdf",
-        "feature_upset": "/work/demo_no_agent/results/tex_feature_upset.pdf",
-        "region_distribution": "/work/demo_no_agent/results/tex_region_distribution.pdf",
-        "tss_profile": "/work/demo_no_agent/results/tex_tss_profile.pdf",
-        "tss_distance": "/work/demo_no_agent/results/tex_tss_distance.pdf",
-        "chromosome_coverage": "/work/demo_no_agent/results/tex_chromosome_coverage.pdf"
+        "feature_pie": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_feature_pie.pdf",
+        "feature_bar": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_feature_bar.pdf",
+        "tss_distance_bins": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_tss_distance_bins.pdf",
+        "feature_upset": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_feature_upset.pdf",
+        "region_distribution": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_region_distribution.pdf",
+        "tss_profile": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_tss_profile.pdf",
+        "tss_distance": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_tss_distance.pdf",
+        "chromosome_coverage": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_chromosome_coverage.pdf"
       },
       "error": null,
       "warnings": [],
       "rationale": "Default annotation (-2000/+500 bp promoter window).",
-      "elapsed_sec": 1.2,
+      "elapsed_sec": 2.4,
       "versions": {
         "annotation": "gencode.vM25.basic"
       }
@@ -195,7 +196,7 @@
         "antigen_class": "TFs and others"
       },
       "summary": {
-        "request_id": "wabi_chipatlas_2026-1119-0023-56-938-230279",
+        "request_id": "wabi_chipatlas_2026-1203-1522-52-82-431727",
         "antigen_class": "TFs and others",
         "cell_class": "All cell types",
         "regions": "all",
@@ -206,7 +207,7 @@
       "error": null,
       "warnings": [],
       "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
-      "elapsed_sec": 4.4,
+      "elapsed_sec": 2.0,
       "versions": {}
     },
     "E4": {
@@ -1245,34 +1246,34 @@
         }
       },
       "tables": {
-        "enrichment": "/work/demo_no_agent/results/tex_enrich1_enrichment.tsv",
-        "network_nodes_go_bp": "/work/demo_no_agent/results/tex_enrich1_network_go_bp_nodes.tsv",
-        "network_edges_go_bp": "/work/demo_no_agent/results/tex_enrich1_network_go_bp_edges.tsv",
-        "network_nodes_kegg": "/work/demo_no_agent/results/tex_enrich1_network_kegg_nodes.tsv",
-        "network_edges_kegg": "/work/demo_no_agent/results/tex_enrich1_network_kegg_edges.tsv",
-        "network_nodes_hallmark": "/work/demo_no_agent/results/tex_enrich1_network_hallmark_nodes.tsv",
-        "network_edges_hallmark": "/work/demo_no_agent/results/tex_enrich1_network_hallmark_edges.tsv",
-        "network_nodes_custom": "/work/demo_no_agent/results/tex_enrich1_network_custom_nodes.tsv",
-        "network_edges_custom": "/work/demo_no_agent/results/tex_enrich1_network_custom_edges.tsv"
+        "enrichment": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_enrichment.tsv",
+        "network_nodes_go_bp": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_go_bp_nodes.tsv",
+        "network_edges_go_bp": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_go_bp_edges.tsv",
+        "network_nodes_kegg": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_kegg_nodes.tsv",
+        "network_edges_kegg": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_kegg_edges.tsv",
+        "network_nodes_hallmark": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_hallmark_nodes.tsv",
+        "network_edges_hallmark": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_hallmark_edges.tsv",
+        "network_nodes_custom": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_custom_nodes.tsv",
+        "network_edges_custom": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_custom_edges.tsv"
       },
       "figures": {
-        "go_bp": "/work/demo_no_agent/results/tex_enrich1_enrichment_go_bp_dotplot.pdf",
-        "kegg": "/work/demo_no_agent/results/tex_enrich1_enrichment_kegg_dotplot.pdf",
-        "hallmark": "/work/demo_no_agent/results/tex_enrich1_enrichment_hallmark_dotplot.pdf",
-        "custom": "/work/demo_no_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf",
-        "map_go_bp": "/work/demo_no_agent/results/tex_enrich1_network_go_bp.pdf",
-        "cnet_go_bp": "/work/demo_no_agent/results/tex_enrich1_cnet_go_bp.pdf",
-        "map_kegg": "/work/demo_no_agent/results/tex_enrich1_network_kegg.pdf",
-        "cnet_kegg": "/work/demo_no_agent/results/tex_enrich1_cnet_kegg.pdf",
-        "map_hallmark": "/work/demo_no_agent/results/tex_enrich1_network_hallmark.pdf",
-        "cnet_hallmark": "/work/demo_no_agent/results/tex_enrich1_cnet_hallmark.pdf",
-        "map_custom": "/work/demo_no_agent/results/tex_enrich1_network_custom.pdf",
-        "cnet_custom": "/work/demo_no_agent/results/tex_enrich1_cnet_custom.pdf"
+        "go_bp": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_enrichment_go_bp_dotplot.pdf",
+        "kegg": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_enrichment_kegg_dotplot.pdf",
+        "hallmark": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_enrichment_hallmark_dotplot.pdf",
+        "custom": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf",
+        "map_go_bp": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_go_bp.pdf",
+        "cnet_go_bp": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_cnet_go_bp.pdf",
+        "map_kegg": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_kegg.pdf",
+        "cnet_kegg": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_cnet_kegg.pdf",
+        "map_hallmark": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_hallmark.pdf",
+        "cnet_hallmark": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_cnet_hallmark.pdf",
+        "map_custom": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_network_custom.pdf",
+        "cnet_custom": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_enrich1_cnet_custom.pdf"
       },
       "error": null,
       "warnings": [],
       "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
-      "elapsed_sec": 5.2,
+      "elapsed_sec": 8.3,
       "versions": {
         "go_bp": "MSigDB m5.go.bp.v2024.1.Mm.symbols.gmt",
         "kegg": "Enrichr KEGG_2019_Mouse",
@@ -1300,7 +1301,7 @@
             "cluster": "1",
             "label": "Leukocyte adhesion activation",
             "n_pathways": "14",
-            "best_fdr": "1.6594983357154457e-12",
+            "best_fdr": "1.6594983357154455e-12",
             "members": "GOBP_REGULATION_OF_LEUKOCYTE_DIFFERENTIATION; GOBP_REGULATION_OF_HEMOPOIESIS; GOBP_POSITIVE_REGULATION_OF_HEMOPOIESIS; GOBP_LEUKOCYTE_CELL_CELL_ADHESION; GOBP_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION \u2026"
           },
           {
@@ -1321,7 +1322,7 @@
             "cluster": "4",
             "label": "Myeloid leukocyte differentiation",
             "n_pathways": "4",
-            "best_fdr": "1.5842722444837576e-07",
+            "best_fdr": "1.5842722444837574e-07",
             "members": "GOBP_MYELOID_LEUKOCYTE_DIFFERENTIATION; GOBP_MYELOID_CELL_DIFFERENTIATION; GOBP_POSITIVE_REGULATION_OF_MYELOID_LEUKOCYTE_DIFFERENTIATION; GOBP_POSITIVE_REGULATION_OF_MYELOID_CELL_DIFFERENTIATION"
           },
           {
@@ -1338,28 +1339,28 @@
           "n_edges": 299
         },
         "interactive": {
-          "pathway_network": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.html",
-          "gene_network": "/work/demo_no_agent/results/tex_snv_go_bp_all/gene_network.html"
+          "pathway_network": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.html",
+          "gene_network": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/gene_network.html"
         },
-        "cytoscape": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.cyjs"
+        "cytoscape": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.cyjs"
       },
       "tables": {
-        "clusters": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_clusters.csv",
-        "pathway_nodes": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_nodes.csv",
-        "pathway_edges": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_edges.csv",
-        "gene_nodes": "/work/demo_no_agent/results/tex_snv_go_bp_all/gene_network_nodes.csv"
+        "clusters": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_clusters.csv",
+        "pathway_nodes": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_nodes.csv",
+        "pathway_edges": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network_edges.csv",
+        "gene_nodes": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/gene_network_nodes.csv"
       },
       "figures": {
-        "pathway_network": "/work/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.png",
-        "gene_network": "/work/demo_no_agent/results/tex_snv_go_bp_all/gene_network.png",
-        "cluster_barplot": "/work/demo_no_agent/results/tex_snv_go_bp_all/cluster_barplot.png"
+        "pathway_network": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/pathway_network.png",
+        "gene_network": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/gene_network.png",
+        "cluster_barplot": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all/cluster_barplot.png"
       },
       "error": null,
       "warnings": [],
       "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
-      "elapsed_sec": 5.6,
+      "elapsed_sec": 16.3,
       "versions": {
-        "SimpNetworkViz": "0.2.0"
+        "SimpNetworkViz": "1.0.0"
       }
     },
     "E6": {
@@ -1488,7 +1489,7 @@
         ]
       },
       "tables": {
-        "rnaseq_integration": "/work/demo_no_agent/results/tex_rnaseq_integration.tsv"
+        "rnaseq_integration": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_rnaseq_integration.tsv"
       },
       "figures": {},
       "error": null,
@@ -1506,132 +1507,78 @@
         "wait_minutes": 25.0
       },
       "summary": {
-        "request_id": "wabi_chipatlas_2026-1119-0023-56-938-230279",
+        "request_id": "wabi_chipatlas_2026-1203-1522-52-82-431727",
         "ready": true,
-        "n_experiments_tested": 13850,
+        "n_experiments_tested": 14227,
         "antigen_class": "TFs and others",
         "cell_class": "All cell types",
         "regions": "all",
         "top_antigens": [
           {
             "antigen": "Smc1a",
-            "best_log10_q": -11.09,
-            "best_fold_enrichment": 100.0,
+            "best_log10_q": -5.89,
+            "best_fold_enrichment": 9.8,
             "best_experiment": "SRX7348146",
             "best_cell": "CD4 CD8 double positive cells",
-            "n_significant_experiments": 43,
+            "n_significant_experiments": 17,
             "n_experiments": 146,
             "cells": [
               "CD4 CD8 double positive cells",
-              "Cerebellum",
               "ES cells",
-              "MEF",
-              "NIH/3T3",
-              "Neutrophils"
-            ]
-          },
-          {
-            "antigen": "Nipbl",
-            "best_log10_q": -9.93,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX8694064",
-            "best_cell": "T cells",
-            "n_significant_experiments": 65,
-            "n_experiments": 98,
-            "cells": [
-              "B cells",
-              "CD4 CD8 double positive cells",
-              "CH12",
-              "CH12F3",
               "Neutrophils",
-              "P19"
-            ]
-          },
-          {
-            "antigen": "Stat3",
-            "best_log10_q": -9.7,
-            "best_fold_enrichment": 47.0,
-            "best_experiment": "SRX037909",
-            "best_cell": "Th1 Cells",
-            "n_significant_experiments": 24,
-            "n_experiments": 81,
-            "cells": [
-              "CD4+ T cells",
-              "Cortical oligodendrocyte progenitor",
-              "ES cells",
-              "Mammary glands",
-              "Th1 Cells",
-              "Th17 Cells"
+              "Pre-B cells",
+              "Thymocytes",
+              "Uterus"
             ]
           },
           {
             "antigen": "Ep300",
-            "best_log10_q": -9.04,
-            "best_fold_enrichment": 24.0,
-            "best_experiment": "SRX183951",
+            "best_log10_q": -5.86,
+            "best_fold_enrichment": 9.4,
+            "best_experiment": "SRX183960",
             "best_cell": "Th1 Cells",
-            "n_significant_experiments": 100,
-            "n_experiments": 239,
+            "n_significant_experiments": 51,
+            "n_experiments": 240,
             "cells": [
               "As4.1",
-              "B cells",
-              "Brain",
-              "Brown preadipocytes",
-              "CD4+ T cells",
-              "CD8+ T cells"
-            ]
-          },
-          {
-            "antigen": "Stat5a",
-            "best_log10_q": -8.78,
-            "best_fold_enrichment": 23.5,
-            "best_experiment": "SRX037910",
-            "best_cell": "Th1 Cells",
-            "n_significant_experiments": 37,
-            "n_experiments": 196,
-            "cells": [
               "CD4+ T cells",
               "CD8+ T cells",
-              "Leukemia",
-              "Mammary glands",
-              "Monocytes",
-              "Natural killer cells"
+              "ES cells",
+              "Embryoid Bodies",
+              "Leukemia"
             ]
           },
           {
-            "antigen": "Stat4",
-            "best_log10_q": -8.74,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX7726479",
-            "best_cell": "Natural killer cells",
-            "n_significant_experiments": 7,
-            "n_experiments": 12,
+            "antigen": "GFP",
+            "best_log10_q": -5.86,
+            "best_fold_enrichment": 4.92,
+            "best_experiment": "SRX390111",
+            "best_cell": "ES cells",
+            "n_significant_experiments": 26,
+            "n_experiments": 154,
             "cells": [
-              "Natural killer cells",
-              "Th1 Cells"
+              "ES cells"
             ]
           },
           {
-            "antigen": "Eomes",
-            "best_log10_q": -8.53,
-            "best_fold_enrichment": 16.33,
-            "best_experiment": "SRX4510927",
-            "best_cell": "OT-1",
-            "n_significant_experiments": 7,
-            "n_experiments": 17,
+            "antigen": "Ikzf3",
+            "best_log10_q": -5.86,
+            "best_fold_enrichment": 9.4,
+            "best_experiment": "SRX10166889",
+            "best_cell": "Thymocytes",
+            "n_significant_experiments": 5,
+            "n_experiments": 10,
             "cells": [
-              "Natural killer cells",
-              "OT-1",
-              "Trophoblast stem cells"
+              "Thymocytes"
             ]
           },
           {
             "antigen": "Bcl11b",
-            "best_log10_q": -8.52,
-            "best_fold_enrichment": 10.8,
+            "best_log10_q": -5.52,
+            "best_fold_enrichment": 6.0,
             "best_experiment": "SRX2399084",
             "best_cell": "Thymocytes",
-            "n_significant_experiments": 25,
+            "n_significant_experiments": 19,
             "n_experiments": 32,
             "cells": [
               "CD4 CD8 double negative cells",
@@ -1642,131 +1589,86 @@
             ]
           },
           {
-            "antigen": "Kdm1a",
-            "best_log10_q": -8.52,
-            "best_fold_enrichment": 42.0,
-            "best_experiment": "SRX5056006",
-            "best_cell": "Hematopoietic progenitors",
-            "n_significant_experiments": 19,
-            "n_experiments": 62,
+            "antigen": "Tbx21",
+            "best_log10_q": -5.22,
+            "best_fold_enrichment": 12.67,
+            "best_experiment": "SRX107338",
+            "best_cell": "Th1 Cells",
+            "n_significant_experiments": 5,
+            "n_experiments": 21,
             "cells": [
+              "CD8+ T cells",
+              "Natural killer cells",
+              "Th1 Cells"
+            ]
+          },
+          {
+            "antigen": "Relb",
+            "best_log10_q": -5.22,
+            "best_fold_enrichment": 6.86,
+            "best_experiment": "SRX20904786",
+            "best_cell": "Dendritic Cells",
+            "n_significant_experiments": 2,
+            "n_experiments": 4,
+            "cells": [
+              "Dendritic Cells"
+            ]
+          },
+          {
+            "antigen": "Nipbl",
+            "best_log10_q": -4.89,
+            "best_fold_enrichment": 7.33,
+            "best_experiment": "SRX8694064",
+            "best_cell": "T cells",
+            "n_significant_experiments": 45,
+            "n_experiments": 97,
+            "cells": [
+              "B cells",
+              "CD4 CD8 double positive cells",
+              "CH12",
+              "Neutrophils",
+              "Pre-B cells",
+              "T cells"
+            ]
+          },
+          {
+            "antigen": "Stat4",
+            "best_log10_q": -4.89,
+            "best_fold_enrichment": 9.75,
+            "best_experiment": "SRX7726479",
+            "best_cell": "Natural killer cells",
+            "n_significant_experiments": 7,
+            "n_experiments": 12,
+            "cells": [
+              "Natural killer cells",
+              "Th1 Cells"
+            ]
+          },
+          {
+            "antigen": "Runx1",
+            "best_log10_q": -4.85,
+            "best_fold_enrichment": 12.0,
+            "best_experiment": "SRX310206",
+            "best_cell": "Mast Cells",
+            "n_significant_experiments": 26,
+            "n_experiments": 85,
+            "cells": [
+              "416B",
               "Bone Marrow Cells",
               "CD4 CD8 double negative cells",
-              "ES cells",
-              "EpiLC",
-              "EpiSC",
-              "Granulocytes"
-            ]
-          },
-          {
-            "antigen": "Satb1",
-            "best_log10_q": -8.34,
-            "best_fold_enrichment": 41.0,
-            "best_experiment": "SRX13440924",
-            "best_cell": "Thymus",
-            "n_significant_experiments": 11,
-            "n_experiments": 23,
-            "cells": [
               "CD4+ T cells",
-              "Thymocytes",
-              "Thymus"
-            ]
-          },
-          {
-            "antigen": "Usf2",
-            "best_log10_q": -8.26,
-            "best_fold_enrichment": 22.0,
-            "best_experiment": "SRX3637368",
-            "best_cell": "Macrophages",
-            "n_significant_experiments": 4,
-            "n_experiments": 6,
-            "cells": [
-              "Macrophages"
-            ]
-          },
-          {
-            "antigen": "Jund",
-            "best_log10_q": -8.08,
-            "best_fold_enrichment": 21.5,
-            "best_experiment": "SRX172347",
-            "best_cell": "Th17 Cells",
-            "n_significant_experiments": 15,
-            "n_experiments": 31,
-            "cells": [
-              "CD4+ T cells",
-              "CD8+ T cells",
-              "CH12",
-              "MEF",
-              "Macrophages",
-              "Th17 Cells"
-            ]
-          },
-          {
-            "antigen": "Cbfb",
-            "best_log10_q": -8.08,
-            "best_fold_enrichment": 21.5,
-            "best_experiment": "SRX2389672",
-            "best_cell": "Thymocytes",
-            "n_significant_experiments": 8,
-            "n_experiments": 17,
-            "cells": [
-              "CD4+ T cells",
-              "CD8+ T cells",
-              "Embryonic liver",
-              "L8057",
-              "Thymocytes"
-            ]
-          },
-          {
-            "antigen": "Tfap4",
-            "best_log10_q": -7.96,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX554972",
-            "best_cell": "CD8+ T cells",
-            "n_significant_experiments": 3,
-            "n_experiments": 3,
-            "cells": [
-              "CD8+ T cells",
-              "Germinal Center"
-            ]
-          },
-          {
-            "antigen": "Ikzf3",
-            "best_log10_q": -7.62,
-            "best_fold_enrichment": 11.75,
-            "best_experiment": "SRX10166889",
-            "best_cell": "Thymocytes",
-            "n_significant_experiments": 8,
-            "n_experiments": 10,
-            "cells": [
-              "Thymocytes"
-            ]
-          },
-          {
-            "antigen": "Smarca4",
-            "best_log10_q": -7.34,
-            "best_fold_enrichment": 20.0,
-            "best_experiment": "SRX7807051",
-            "best_cell": "Embryonic liver",
-            "n_significant_experiments": 43,
-            "n_experiments": 168,
-            "cells": [
-              "Acute myeloid leukemia",
-              "Adipocytes",
-              "B cells",
-              "Brown preadipocytes",
-              "ES cells",
-              "Embryonic liver"
+              "EML",
+              "Granulosa Cells"
             ]
           },
           {
             "antigen": "Runx3",
-            "best_log10_q": -7.34,
-            "best_fold_enrichment": 20.0,
-            "best_experiment": "SRX7554475",
-            "best_cell": "CD8+ T cells",
-            "n_significant_experiments": 11,
-            "n_experiments": 33,
+            "best_log10_q": -4.79,
+            "best_fold_enrichment": 7.17,
+            "best_experiment": "SRX8718740",
+            "best_cell": "T progenitor cells",
+            "n_significant_experiments": 10,
+            "n_experiments": 32,
             "cells": [
               "CD8+ T cells",
               "ILC2",
@@ -1775,43 +1677,97 @@
             ]
           },
           {
-            "antigen": "Hdac1",
-            "best_log10_q": -7.17,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX1815525",
-            "best_cell": "B cells",
-            "n_significant_experiments": 13,
-            "n_experiments": 33,
+            "antigen": "Kdm6b",
+            "best_log10_q": -4.77,
+            "best_fold_enrichment": 9.5,
+            "best_experiment": "SRX621429",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 1,
+            "n_experiments": 10,
             "cells": [
-              "B cells",
-              "G1E",
-              "T cells",
-              "White adipose tissue"
+              "CD4+ T cells"
             ]
           },
           {
-            "antigen": "Tcf7",
-            "best_log10_q": -7.17,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX9833106",
-            "best_cell": "CD8+ T cells",
-            "n_significant_experiments": 11,
-            "n_experiments": 36,
+            "antigen": "Stat3",
+            "best_log10_q": -4.76,
+            "best_fold_enrichment": 5.88,
+            "best_experiment": "SRX037909",
+            "best_cell": "Th1 Cells",
+            "n_significant_experiments": 10,
+            "n_experiments": 83,
             "cells": [
-              "CD8+ T cells",
-              "Gamma delta T cells",
-              "NIH/3T3",
-              "Thymocytes"
+              "CD4+ T cells",
+              "Th1 Cells",
+              "Th17 Cells"
+            ]
+          },
+          {
+            "antigen": "Smarca4",
+            "best_log10_q": -4.69,
+            "best_fold_enrichment": 8.0,
+            "best_experiment": "SRX7807051",
+            "best_cell": "Embryonic liver",
+            "n_significant_experiments": 23,
+            "n_experiments": 172,
+            "cells": [
+              "Acute myeloid leukemia",
+              "Adipocytes",
+              "B cells",
+              "Brown preadipocytes",
+              "Embryonic liver",
+              "MEF"
+            ]
+          },
+          {
+            "antigen": "Egr2",
+            "best_log10_q": -4.68,
+            "best_fold_enrichment": 16.0,
+            "best_experiment": "SRX270570",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 11,
+            "n_experiments": 32,
+            "cells": [
+              "CD4+ T cells",
+              "Macrophages"
+            ]
+          },
+          {
+            "antigen": "Eomes",
+            "best_log10_q": -4.68,
+            "best_fold_enrichment": 7.0,
+            "best_experiment": "SRX4510928",
+            "best_cell": "OT-1",
+            "n_significant_experiments": 5,
+            "n_experiments": 21,
+            "cells": [
+              "Natural killer cells",
+              "OT-1"
+            ]
+          },
+          {
+            "antigen": "Rela",
+            "best_log10_q": -4.66,
+            "best_fold_enrichment": 5.75,
+            "best_experiment": "SRX20904790",
+            "best_cell": "Dendritic Cells",
+            "n_significant_experiments": 30,
+            "n_experiments": 185,
+            "cells": [
+              "Dendritic Cells",
+              "Macrophages",
+              "Tconv",
+              "Treg"
             ]
           },
           {
             "antigen": "Foxp3",
-            "best_log10_q": -7.1,
-            "best_fold_enrichment": 19.5,
+            "best_log10_q": -4.56,
+            "best_fold_enrichment": 7.8,
             "best_experiment": "SRX2341417",
             "best_cell": "Treg",
-            "n_significant_experiments": 25,
-            "n_experiments": 61,
+            "n_significant_experiments": 11,
+            "n_experiments": 64,
             "cells": [
               "CD4+ T cells",
               "Treg",
@@ -1819,88 +1775,102 @@
             ]
           },
           {
-            "antigen": "Rad21",
-            "best_log10_q": -6.95,
-            "best_fold_enrichment": 11.0,
-            "best_experiment": "SRX2755281",
-            "best_cell": "B cells",
-            "n_significant_experiments": 72,
-            "n_experiments": 405,
+            "antigen": "Jund",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.14,
+            "best_experiment": "SRX172347",
+            "best_cell": "Th17 Cells",
+            "n_significant_experiments": 9,
+            "n_experiments": 31,
             "cells": [
-              "B cells",
-              "CD4 CD8 double positive cells",
+              "CD8+ T cells",
+              "MEF",
+              "Macrophages",
+              "Th17 Cells"
+            ]
+          },
+          {
+            "antigen": "Kdm1a",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.14,
+            "best_experiment": "SRX3660772",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 8,
+            "n_experiments": 64,
+            "cells": [
+              "Bone Marrow Cells",
+              "CD4 CD8 double negative cells",
+              "ES cells",
+              "Hematopoietic progenitors",
+              "Islets of Langerhans"
+            ]
+          },
+          {
+            "antigen": "Irf4",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.14,
+            "best_experiment": "SRX2162564",
+            "best_cell": "Pre-B cells",
+            "n_significant_experiments": 7,
+            "n_experiments": 105,
+            "cells": [
+              "CD8+ T cells",
               "CH12",
-              "ES cells",
-              "Embryonic head",
-              "Erythroid Cells"
+              "Pre-B cells",
+              "Th17 Cells"
             ]
           },
           {
-            "antigen": "Rela",
-            "best_log10_q": -6.83,
-            "best_fold_enrichment": 9.2,
-            "best_experiment": "SRX20904790",
-            "best_cell": "Dendritic Cells",
-            "n_significant_experiments": 59,
-            "n_experiments": 186,
+            "antigen": "Cbfb",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.14,
+            "best_experiment": "SRX2389672",
+            "best_cell": "Thymocytes",
+            "n_significant_experiments": 6,
+            "n_experiments": 17,
             "cells": [
-              "Beta-TC-6",
-              "Bone Marrow Cells",
-              "Cerebral Cortex",
-              "Dendritic Cells",
-              "Fibro-inflammatory progenitors",
-              "MEF"
+              "CD4+ T cells",
+              "CD8+ T cells",
+              "Embryonic liver",
+              "Thymocytes"
             ]
           },
           {
-            "antigen": "Biotin",
-            "best_log10_q": -6.83,
-            "best_fold_enrichment": 9.2,
-            "best_experiment": "SRX273254",
+            "antigen": "Ikzf1",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.83,
+            "best_experiment": "SRX205986",
             "best_cell": "B cells",
-            "n_significant_experiments": 37,
-            "n_experiments": 132,
+            "n_significant_experiments": 4,
+            "n_experiments": 41,
             "cells": [
               "B cells",
-              "Cardiomyocytes",
+              "CD4 CD8 double negative cells"
+            ]
+          },
+          {
+            "antigen": "Satb1",
+            "best_log10_q": -4.54,
+            "best_fold_enrichment": 6.83,
+            "best_experiment": "SRX13440924",
+            "best_cell": "Thymus",
+            "n_significant_experiments": 1,
+            "n_experiments": 24,
+            "cells": [
+              "Thymus"
+            ]
+          },
+          {
+            "antigen": "Kdm2b",
+            "best_log10_q": -4.53,
+            "best_fold_enrichment": 9.0,
+            "best_experiment": "SRX22719877",
+            "best_cell": "Leukemia",
+            "n_significant_experiments": 11,
+            "n_experiments": 39,
+            "cells": [
               "ES cells",
-              "Heart Ventricles",
-              "Plasmablasts",
-              "Pre-B cells"
-            ]
-          },
-          {
-            "antigen": "Ctcf",
-            "best_log10_q": -6.76,
-            "best_fold_enrichment": 100.0,
-            "best_experiment": "SRX17053815",
-            "best_cell": "Th1 Cells",
-            "n_significant_experiments": 245,
-            "n_experiments": 1378,
-            "cells": [
-              "3T3-L1",
-              "AML12",
-              "B cells",
-              "Bone Marrow Cells",
-              "Bone marrow stromal cells",
-              "Brain"
-            ]
-          },
-          {
-            "antigen": "Spi1",
-            "best_log10_q": -6.76,
-            "best_fold_enrichment": 34.0,
-            "best_experiment": "SRX310205",
-            "best_cell": "Mast Cells",
-            "n_significant_experiments": 235,
-            "n_experiments": 351,
-            "cells": [
-              "416B",
-              "Acute myeloid leukemia",
-              "B cells",
-              "B-ALL",
-              "Bone Marrow Cells",
-              "CD25+ cells"
+              "Leukemia"
             ]
           }
         ],
@@ -1909,132 +1879,132 @@
             "experiment": "SRX7348146",
             "antigen": "Smc1a",
             "cell": "CD4 CD8 double positive cells",
-            "log10_q": -11.0902,
-            "fold_enrichment": 100.0,
+            "log10_q": -5.89362,
+            "fold_enrichment": 9.8,
             "overlaps_user": "49/351"
           },
           {
-            "experiment": "SRX7348143",
-            "antigen": "Smc1a",
-            "cell": "CD4 CD8 double positive cells",
-            "log10_q": -10.3912,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "46/351"
+            "experiment": "SRX10166889",
+            "antigen": "Ikzf3",
+            "cell": "Thymocytes",
+            "log10_q": -5.86212,
+            "fold_enrichment": 9.4,
+            "overlaps_user": "47/351"
           },
           {
-            "experiment": "SRX8694064",
-            "antigen": "Nipbl",
-            "cell": "T cells",
-            "log10_q": -9.93065,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "44/351"
+            "experiment": "SRX183960",
+            "antigen": "Ep300",
+            "cell": "Th1 Cells",
+            "log10_q": -5.86212,
+            "fold_enrichment": 9.4,
+            "overlaps_user": "47/351"
+          },
+          {
+            "experiment": "SRX390111",
+            "antigen": "GFP",
+            "cell": "ES cells",
+            "log10_q": -5.86212,
+            "fold_enrichment": 4.92308,
+            "overlaps_user": "64/351"
           },
           {
             "experiment": "SRX7348144",
             "antigen": "Smc1a",
             "cell": "CD4 CD8 double positive cells",
-            "log10_q": -9.93065,
-            "fold_enrichment": 48.0,
+            "log10_q": -5.61348,
+            "fold_enrichment": 8.0,
             "overlaps_user": "48/351"
-          },
-          {
-            "experiment": "SRX037909",
-            "antigen": "Stat3",
-            "cell": "Th1 Cells",
-            "log10_q": -9.70363,
-            "fold_enrichment": 47.0,
-            "overlaps_user": "47/351"
-          },
-          {
-            "experiment": "SRX7348145",
-            "antigen": "Smc1a",
-            "cell": "CD4 CD8 double positive cells",
-            "log10_q": -9.21659,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "41/351"
-          },
-          {
-            "experiment": "SRX183951",
-            "antigen": "Ep300",
-            "cell": "Th1 Cells",
-            "log10_q": -9.03885,
-            "fold_enrichment": 24.0,
-            "overlaps_user": "48/351"
-          },
-          {
-            "experiment": "SRX037910",
-            "antigen": "Stat5a",
-            "cell": "Th1 Cells",
-            "log10_q": -8.78216,
-            "fold_enrichment": 23.5,
-            "overlaps_user": "47/351"
-          },
-          {
-            "experiment": "SRX7726479",
-            "antigen": "Stat4",
-            "cell": "Natural killer cells",
-            "log10_q": -8.73723,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "39/351"
-          },
-          {
-            "experiment": "SRX4510927",
-            "antigen": "Eomes",
-            "cell": "OT-1",
-            "log10_q": -8.53367,
-            "fold_enrichment": 16.3333,
-            "overlaps_user": "49/351"
-          },
-          {
-            "experiment": "SRX7348142",
-            "antigen": "Smc1a",
-            "cell": "Thymocytes",
-            "log10_q": -8.52168,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "38/351"
-          },
-          {
-            "experiment": "SRX4510928",
-            "antigen": "Eomes",
-            "cell": "OT-1",
-            "log10_q": -8.52168,
-            "fold_enrichment": 42.0,
-            "overlaps_user": "42/351"
-          },
-          {
-            "experiment": "SRX5056006",
-            "antigen": "Kdm1a",
-            "cell": "Hematopoietic progenitors",
-            "log10_q": -8.52168,
-            "fold_enrichment": 42.0,
-            "overlaps_user": "42/351"
           },
           {
             "experiment": "SRX2399084",
             "antigen": "Bcl11b",
             "cell": "Thymocytes",
-            "log10_q": -8.52168,
-            "fold_enrichment": 10.8,
+            "log10_q": -5.5171,
+            "fold_enrichment": 6.0,
             "overlaps_user": "54/351"
           },
           {
-            "experiment": "SRX1565831",
+            "experiment": "SRX7348143",
+            "antigen": "Smc1a",
+            "cell": "CD4 CD8 double positive cells",
+            "log10_q": -5.21903,
+            "fold_enrichment": 7.66667,
+            "overlaps_user": "46/351"
+          },
+          {
+            "experiment": "SRX20904786",
+            "antigen": "Relb",
+            "cell": "Dendritic Cells",
+            "log10_q": -5.21903,
+            "fold_enrichment": 6.85714,
+            "overlaps_user": "48/351"
+          },
+          {
+            "experiment": "SRX183957",
             "antigen": "Ep300",
+            "cell": "Th1 Cells",
+            "log10_q": -5.21903,
+            "fold_enrichment": 6.25,
+            "overlaps_user": "50/351"
+          },
+          {
+            "experiment": "SRX107338",
+            "antigen": "Tbx21",
+            "cell": "Th1 Cells",
+            "log10_q": -5.21903,
+            "fold_enrichment": 12.6667,
+            "overlaps_user": "38/351"
+          },
+          {
+            "experiment": "SRX390112",
+            "antigen": "GFP",
+            "cell": "ES cells",
+            "log10_q": -5.03877,
+            "fold_enrichment": 3.77778,
+            "overlaps_user": "68/351"
+          },
+          {
+            "experiment": "SRX8694064",
+            "antigen": "Nipbl",
+            "cell": "T cells",
+            "log10_q": -4.89029,
+            "fold_enrichment": 7.33333,
+            "overlaps_user": "44/351"
+          },
+          {
+            "experiment": "SRX7726479",
+            "antigen": "Stat4",
             "cell": "Natural killer cells",
-            "log10_q": -8.33632,
-            "fold_enrichment": 100.0,
-            "overlaps_user": "37/351"
+            "log10_q": -4.89029,
+            "fold_enrichment": 9.75,
+            "overlaps_user": "39/351"
+          },
+          {
+            "experiment": "SRX183934",
+            "antigen": "Ep300",
+            "cell": "Th1 Cells",
+            "log10_q": -4.89029,
+            "fold_enrichment": 6.57143,
+            "overlaps_user": "46/351"
+          },
+          {
+            "experiment": "SRX183950",
+            "antigen": "Ep300",
+            "cell": "Th1 Cells",
+            "log10_q": -4.86043,
+            "fold_enrichment": 5.55556,
+            "overlaps_user": "50/351"
           }
         ]
       },
       "tables": {
-        "chipatlas": "/work/demo_no_agent/results/tex_chipatlas_230279.tsv"
+        "chipatlas": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_chipatlas_431727.tsv"
       },
       "figures": {},
       "error": null,
       "warnings": [],
       "rationale": "Collect public co-binding results.",
-      "elapsed_sec": 5.7,
+      "elapsed_sec": 33.9,
       "versions": {}
     },
     "E11": {
@@ -2120,16 +2090,19 @@
           },
           {
             "tf": "Tcf7",
-            "chipatlas_rank": 19
+            "chipatlas_rank": null
           }
         ],
         "genes_recovered": "6/6",
-        "tfs_recovered": "1/4"
+        "tfs_tested": true,
+        "tfs_recovered": "0/4"
       },
       "tables": {},
       "figures": {},
       "error": null,
-      "warnings": [],
+      "warnings": [
+        "None of the expected TFs were recovered by motifs or public-data overlap."
+      ],
       "rationale": "Positive controls from the user's known biology.",
       "elapsed_sec": 0.0,
       "versions": {}
@@ -2203,8 +2176,20 @@
             "year": "2021",
             "doi": "10.1038/s41586-021-03862-z",
             "preprint": false,
-            "cited_by": 315,
+            "cited_by": 318,
             "abstract": "T cells are important in tumour immunity but a better understanding is needed of the differentiation of antigen-specific T cells in human cancer1,2. Here we studied CD8 T cells in patients with human papillomavirus (HPV)-positive head and neck cancer and identified several epitopes derived from HPV E2, E5 and E6 proteins that allowed us to analyse virus-specific CD8 T cells using major histocompatibility complex (MHC) class I tetramers. HPV-specific CD8 T cells expressed PD-1 and were detectable in the tumour at levels that ranged from 0.1% to 10% of tumour-infiltrating CD8 T lymphocytes (TILs) for a given epitope. Single-cell RNA-sequencing analyses of tetramer-sorted HPV-specific PD-1+ CD8 TILs revealed three transcriptionally distinct subsets. One subset expressed TCF7 and other genes associated with PD-1+ stem-like CD8 T cells that are critical for maintaining T cell responses in co\u2026"
+          },
+          {
+            "pmid": "31783783",
+            "id": "PMID:31783783",
+            "title": "PD1Hi CD8+ T cells correlate with exhausted signature and poor clinical outcome in hepatocellular carcinoma.",
+            "authors": "Ma J, Zheng B, Goswami S, Meng L, Zhang D, Cao C, Li T, Zhu F, Ma L, Zhang Z, Zhang S, Duan M, Chen Q, Gao Q, Zhang X.",
+            "journal": "Journal for immunotherapy of cancer",
+            "year": "2019",
+            "doi": "10.1186/s40425-019-0814-7",
+            "preprint": false,
+            "cited_by": 288,
+            "abstract": "BackgroundCD8+ T cells differentiate into exhausted status within tumors, including hepatocellular carcinoma (HCC), which constitutes a solid barrier to effective anti-tumor immunity. A detailed characterization of exhausted T cells and their prognostic value in HCC is lacking.MethodsWe collected fresh tumor tissues with adjacent non-tumor liver tissues and blood specimens of 56 HCC patients, as well as archived samples from two independent cohorts of HCC patients (n\u2009=\u2009358 and n\u2009=\u2009254), who underwent surgical resection. Flow cytometry and multiplex immunostaining were used to characterize CD8+ T cells. Patient prognosis was evaluated by Kaplan-Meier analysis and Cox regression analysis.ResultsCD8+ T cells were classified into three distinct subpopulations: PD1Hi, PD1Int and PD1-. PD1Hi CD8+ T cells were significantly enriched in tumor compared to adjacent non-tumor liver tissues. PD1Hi\u2026"
           },
           {
             "pmid": "27939672",
@@ -2219,18 +2204,6 @@
             "abstract": "In response to acute infection, naive CD8+ T\u00a0cells expand, differentiate into effector cells, and then contract to a long-lived pool of memory cells after pathogen clearance. During chronic infections or in tumors, CD8+ T\u00a0cells acquire an \"exhausted\" phenotype. Here we present genome-wide comparisons of chromatin accessibility and gene expression from endogenous CD8+ T\u00a0cells responding to acute and chronic viral infection using ATAC-seq and RNA-seq techniques. Acquisition of effector, memory, or exhausted phenotypes was associated with stable changes in chromatin accessibility away from the naive T\u00a0cell state. Regions differentially accessible between functional subsets in\u00a0vivo were enriched for binding sites of transcription factors known to regulate these subsets, including E2A, BATF, IRF4, T-bet, and TCF1. Exhaustion-specific accessible regions were enriched for consensus binding sit\u2026"
           },
           {
-            "pmid": "31783783",
-            "id": "PMID:31783783",
-            "title": "PD1Hi CD8+ T cells correlate with exhausted signature and poor clinical outcome in hepatocellular carcinoma.",
-            "authors": "Ma J, Zheng B, Goswami S, Meng L, Zhang D, Cao C, Li T, Zhu F, Ma L, Zhang Z, Zhang S, Duan M, Chen Q, Gao Q, Zhang X.",
-            "journal": "Journal for immunotherapy of cancer",
-            "year": "2019",
-            "doi": "10.1186/s40425-019-0814-7",
-            "preprint": false,
-            "cited_by": 280,
-            "abstract": "BackgroundCD8+ T cells differentiate into exhausted status within tumors, including hepatocellular carcinoma (HCC), which constitutes a solid barrier to effective anti-tumor immunity. A detailed characterization of exhausted T cells and their prognostic value in HCC is lacking.MethodsWe collected fresh tumor tissues with adjacent non-tumor liver tissues and blood specimens of 56 HCC patients, as well as archived samples from two independent cohorts of HCC patients (n\u2009=\u2009358 and n\u2009=\u2009254), who underwent surgical resection. Flow cytometry and multiplex immunostaining were used to characterize CD8+ T cells. Patient prognosis was evaluated by Kaplan-Meier analysis and Cox regression analysis.ResultsCD8+ T cells were classified into three distinct subpopulations: PD1Hi, PD1Int and PD1-. PD1Hi CD8+ T cells were significantly enriched in tumor compared to adjacent non-tumor liver tissues. PD1Hi\u2026"
-          },
-          {
             "pmid": "27550452",
             "id": "PMID:27550452",
             "title": "Abscopal Effects of Radiotherapy Are Enhanced by Combined Immunostimulatory mAbs and Are Dependent on CD8 T Cells and Crosspriming.",
@@ -2239,7 +2212,7 @@
             "year": "2016",
             "doi": "10.1158/0008-5472.can-16-0549",
             "preprint": false,
-            "cited_by": 213,
+            "cited_by": 217,
             "abstract": "Preclinical and clinical evidence indicate that the proimmune effects of radiotherapy can be synergistically augmented with immunostimulatory mAbs to act both on irradiated tumor lesions and on distant, nonirradiated tumor sites. The combination of radiotherapy with immunostimulatory anti-PD1 and anti-CD137 mAbs was conducive to favorable effects on distant nonirradiated tumor lesions as observed in transplanted MC38 (colorectal cancer), B16OVA (melanoma), and 4T1 (breast cancer) models. The therapeutic activity was crucially performed by CD8 T cells, as found in selective depletion experiments. Moreover, the integrities of BATF-3-dependent dendritic cells specialized in crosspresentation/crosspriming of antigens to CD8+ T cells and of the type I IFN system were absolute requirements for the antitumor effects to occur. The irradiation regimen induced immune infiltrate changes in the irr\u2026"
           }
         ],
@@ -2250,7 +2223,7 @@
       "error": null,
       "warnings": [],
       "rationale": "Most-cited papers on these factors in this cell type.",
-      "elapsed_sec": 15.3,
+      "elapsed_sec": 22.4,
       "versions": {}
     },
     "E13": {
@@ -2286,7 +2259,7 @@
       "error": null,
       "warnings": [],
       "rationale": "Comparable public datasets.",
-      "elapsed_sec": 0.5,
+      "elapsed_sec": 0.4,
       "versions": {}
     }
   },
@@ -2348,8 +2321,20 @@
       "year": "2021",
       "doi": "10.1038/s41586-021-03862-z",
       "preprint": false,
-      "cited_by": 315,
+      "cited_by": 318,
       "abstract": "T cells are important in tumour immunity but a better understanding is needed of the differentiation of antigen-specific T cells in human cancer1,2. Here we studied CD8 T cells in patients with human papillomavirus (HPV)-positive head and neck cancer and identified several epitopes derived from HPV E2, E5 and E6 proteins that allowed us to analyse virus-specific CD8 T cells using major histocompatibility complex (MHC) class I tetramers. HPV-specific CD8 T cells expressed PD-1 and were detectable in the tumour at levels that ranged from 0.1% to 10% of tumour-infiltrating CD8 T lymphocytes (TILs) for a given epitope. Single-cell RNA-sequencing analyses of tetramer-sorted HPV-specific PD-1+ CD8 TILs revealed three transcriptionally distinct subsets. One subset expressed TCF7 and other genes associated with PD-1+ stem-like CD8 T cells that are critical for maintaining T cell responses in co\u2026"
+    },
+    "PMID:31783783": {
+      "pmid": "31783783",
+      "id": "PMID:31783783",
+      "title": "PD1Hi CD8+ T cells correlate with exhausted signature and poor clinical outcome in hepatocellular carcinoma.",
+      "authors": "Ma J, Zheng B, Goswami S, Meng L, Zhang D, Cao C, Li T, Zhu F, Ma L, Zhang Z, Zhang S, Duan M, Chen Q, Gao Q, Zhang X.",
+      "journal": "Journal for immunotherapy of cancer",
+      "year": "2019",
+      "doi": "10.1186/s40425-019-0814-7",
+      "preprint": false,
+      "cited_by": 288,
+      "abstract": "BackgroundCD8+ T cells differentiate into exhausted status within tumors, including hepatocellular carcinoma (HCC), which constitutes a solid barrier to effective anti-tumor immunity. A detailed characterization of exhausted T cells and their prognostic value in HCC is lacking.MethodsWe collected fresh tumor tissues with adjacent non-tumor liver tissues and blood specimens of 56 HCC patients, as well as archived samples from two independent cohorts of HCC patients (n\u2009=\u2009358 and n\u2009=\u2009254), who underwent surgical resection. Flow cytometry and multiplex immunostaining were used to characterize CD8+ T cells. Patient prognosis was evaluated by Kaplan-Meier analysis and Cox regression analysis.ResultsCD8+ T cells were classified into three distinct subpopulations: PD1Hi, PD1Int and PD1-. PD1Hi CD8+ T cells were significantly enriched in tumor compared to adjacent non-tumor liver tissues. PD1Hi\u2026"
     },
     "PMID:27939672": {
       "pmid": "27939672",
@@ -2363,18 +2348,6 @@
       "cited_by": 282,
       "abstract": "In response to acute infection, naive CD8+ T\u00a0cells expand, differentiate into effector cells, and then contract to a long-lived pool of memory cells after pathogen clearance. During chronic infections or in tumors, CD8+ T\u00a0cells acquire an \"exhausted\" phenotype. Here we present genome-wide comparisons of chromatin accessibility and gene expression from endogenous CD8+ T\u00a0cells responding to acute and chronic viral infection using ATAC-seq and RNA-seq techniques. Acquisition of effector, memory, or exhausted phenotypes was associated with stable changes in chromatin accessibility away from the naive T\u00a0cell state. Regions differentially accessible between functional subsets in\u00a0vivo were enriched for binding sites of transcription factors known to regulate these subsets, including E2A, BATF, IRF4, T-bet, and TCF1. Exhaustion-specific accessible regions were enriched for consensus binding sit\u2026"
     },
-    "PMID:31783783": {
-      "pmid": "31783783",
-      "id": "PMID:31783783",
-      "title": "PD1Hi CD8+ T cells correlate with exhausted signature and poor clinical outcome in hepatocellular carcinoma.",
-      "authors": "Ma J, Zheng B, Goswami S, Meng L, Zhang D, Cao C, Li T, Zhu F, Ma L, Zhang Z, Zhang S, Duan M, Chen Q, Gao Q, Zhang X.",
-      "journal": "Journal for immunotherapy of cancer",
-      "year": "2019",
-      "doi": "10.1186/s40425-019-0814-7",
-      "preprint": false,
-      "cited_by": 280,
-      "abstract": "BackgroundCD8+ T cells differentiate into exhausted status within tumors, including hepatocellular carcinoma (HCC), which constitutes a solid barrier to effective anti-tumor immunity. A detailed characterization of exhausted T cells and their prognostic value in HCC is lacking.MethodsWe collected fresh tumor tissues with adjacent non-tumor liver tissues and blood specimens of 56 HCC patients, as well as archived samples from two independent cohorts of HCC patients (n\u2009=\u2009358 and n\u2009=\u2009254), who underwent surgical resection. Flow cytometry and multiplex immunostaining were used to characterize CD8+ T cells. Patient prognosis was evaluated by Kaplan-Meier analysis and Cox regression analysis.ResultsCD8+ T cells were classified into three distinct subpopulations: PD1Hi, PD1Int and PD1-. PD1Hi CD8+ T cells were significantly enriched in tumor compared to adjacent non-tumor liver tissues. PD1Hi\u2026"
-    },
     "PMID:27550452": {
       "pmid": "27550452",
       "id": "PMID:27550452",
@@ -2384,7 +2357,7 @@
       "year": "2016",
       "doi": "10.1158/0008-5472.can-16-0549",
       "preprint": false,
-      "cited_by": 213,
+      "cited_by": 217,
       "abstract": "Preclinical and clinical evidence indicate that the proimmune effects of radiotherapy can be synergistically augmented with immunostimulatory mAbs to act both on irradiated tumor lesions and on distant, nonirradiated tumor sites. The combination of radiotherapy with immunostimulatory anti-PD1 and anti-CD137 mAbs was conducive to favorable effects on distant nonirradiated tumor lesions as observed in transplanted MC38 (colorectal cancer), B16OVA (melanoma), and 4T1 (breast cancer) models. The therapeutic activity was crucially performed by CD8 T cells, as found in selective depletion experiments. Moreover, the integrities of BATF-3-dependent dendritic cells specialized in crosspresentation/crosspriming of antigens to CD8+ T cells and of the type I IFN system were absolute requirements for the antitumor effects to occur. The irradiation regimen induced immune infiltrate changes in the irr\u2026"
     }
   },
@@ -2394,75 +2367,75 @@
       "cell": "CD4 CD8 double positive cells",
       "url": "https://chip-atlas.org/view?id=SRX7348146"
     },
-    "SRX7348143": {
-      "antigen": "Smc1a",
-      "cell": "CD4 CD8 double positive cells",
-      "url": "https://chip-atlas.org/view?id=SRX7348143"
+    "SRX10166889": {
+      "antigen": "Ikzf3",
+      "cell": "Thymocytes",
+      "url": "https://chip-atlas.org/view?id=SRX10166889"
     },
-    "SRX8694064": {
-      "antigen": "Nipbl",
-      "cell": "T cells",
-      "url": "https://chip-atlas.org/view?id=SRX8694064"
+    "SRX183960": {
+      "antigen": "Ep300",
+      "cell": "Th1 Cells",
+      "url": "https://chip-atlas.org/view?id=SRX183960"
+    },
+    "SRX390111": {
+      "antigen": "GFP",
+      "cell": "ES cells",
+      "url": "https://chip-atlas.org/view?id=SRX390111"
     },
     "SRX7348144": {
       "antigen": "Smc1a",
       "cell": "CD4 CD8 double positive cells",
       "url": "https://chip-atlas.org/view?id=SRX7348144"
     },
-    "SRX037909": {
-      "antigen": "Stat3",
-      "cell": "Th1 Cells",
-      "url": "https://chip-atlas.org/view?id=SRX037909"
+    "SRX2399084": {
+      "antigen": "Bcl11b",
+      "cell": "Thymocytes",
+      "url": "https://chip-atlas.org/view?id=SRX2399084"
     },
-    "SRX7348145": {
+    "SRX7348143": {
       "antigen": "Smc1a",
       "cell": "CD4 CD8 double positive cells",
-      "url": "https://chip-atlas.org/view?id=SRX7348145"
+      "url": "https://chip-atlas.org/view?id=SRX7348143"
     },
-    "SRX183951": {
+    "SRX20904786": {
+      "antigen": "Relb",
+      "cell": "Dendritic Cells",
+      "url": "https://chip-atlas.org/view?id=SRX20904786"
+    },
+    "SRX183957": {
       "antigen": "Ep300",
       "cell": "Th1 Cells",
-      "url": "https://chip-atlas.org/view?id=SRX183951"
+      "url": "https://chip-atlas.org/view?id=SRX183957"
     },
-    "SRX037910": {
-      "antigen": "Stat5a",
+    "SRX107338": {
+      "antigen": "Tbx21",
       "cell": "Th1 Cells",
-      "url": "https://chip-atlas.org/view?id=SRX037910"
+      "url": "https://chip-atlas.org/view?id=SRX107338"
+    },
+    "SRX390112": {
+      "antigen": "GFP",
+      "cell": "ES cells",
+      "url": "https://chip-atlas.org/view?id=SRX390112"
+    },
+    "SRX8694064": {
+      "antigen": "Nipbl",
+      "cell": "T cells",
+      "url": "https://chip-atlas.org/view?id=SRX8694064"
     },
     "SRX7726479": {
       "antigen": "Stat4",
       "cell": "Natural killer cells",
       "url": "https://chip-atlas.org/view?id=SRX7726479"
     },
-    "SRX4510927": {
-      "antigen": "Eomes",
-      "cell": "OT-1",
-      "url": "https://chip-atlas.org/view?id=SRX4510927"
-    },
-    "SRX7348142": {
-      "antigen": "Smc1a",
-      "cell": "Thymocytes",
-      "url": "https://chip-atlas.org/view?id=SRX7348142"
-    },
-    "SRX4510928": {
-      "antigen": "Eomes",
-      "cell": "OT-1",
-      "url": "https://chip-atlas.org/view?id=SRX4510928"
-    },
-    "SRX5056006": {
-      "antigen": "Kdm1a",
-      "cell": "Hematopoietic progenitors",
-      "url": "https://chip-atlas.org/view?id=SRX5056006"
-    },
-    "SRX2399084": {
-      "antigen": "Bcl11b",
-      "cell": "Thymocytes",
-      "url": "https://chip-atlas.org/view?id=SRX2399084"
-    },
-    "SRX1565831": {
+    "SRX183934": {
       "antigen": "Ep300",
-      "cell": "Natural killer cells",
-      "url": "https://chip-atlas.org/view?id=SRX1565831"
+      "cell": "Th1 Cells",
+      "url": "https://chip-atlas.org/view?id=SRX183934"
+    },
+    "SRX183950": {
+      "antigen": "Ep300",
+      "cell": "Th1 Cells",
+      "url": "https://chip-atlas.org/view?id=SRX183950"
     },
     "GSE166718": {
       "accession": "GSE166718",
@@ -2484,91 +2457,91 @@
       "tool": "peak_qc",
       "status": "ok",
       "rationale": "Baseline QC and cleaning before annotation.",
-      "time": "10:23:51"
+      "time": "01:22:48"
     },
     {
       "evidence": "E2",
       "tool": "annotate_peaks",
       "status": "ok",
       "rationale": "Default annotation (-2000/+500 bp promoter window).",
-      "time": "10:23:52"
+      "time": "01:22:50"
     },
     {
       "evidence": "E3",
       "tool": "chipatlas_submit",
       "status": "ok",
       "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
-      "time": "10:23:57"
+      "time": "01:22:52"
     },
     {
       "evidence": "E4",
       "tool": "enrich_pathways",
       "status": "ok",
       "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
-      "time": "10:24:02"
+      "time": "01:23:00"
     },
     {
       "evidence": "E5",
       "tool": "network_viz",
       "status": "ok",
       "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E6",
       "tool": "pathway_consensus",
       "status": "skipped",
       "rationale": "Independent engines on the same gene lists; consensus themes and key genes.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E7",
       "tool": "find_motifs",
       "status": "skipped",
       "rationale": "Known-motif enrichment at peak centres.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E8",
       "tool": "find_motifs",
       "status": "skipped",
       "rationale": "Enhancer motifs without promoter GC bias.",
-      "time": "10:24:08"
+      "time": "01:23:17"
     },
     {
       "evidence": "E9",
       "tool": "integrate_rnaseq",
       "status": "ok",
       "rationale": "Link binding to expression changes.",
-      "time": "10:24:08"
+      "time": "01:23:17"
     },
     {
       "evidence": "E10",
       "tool": "chipatlas_collect",
       "status": "ok",
       "rationale": "Collect public co-binding results.",
-      "time": "10:24:13"
+      "time": "01:23:50"
     },
     {
       "evidence": "E11",
       "tool": "check_expectations",
       "status": "ok",
       "rationale": "Positive controls from the user's known biology.",
-      "time": "10:24:13"
+      "time": "01:23:50"
     },
     {
       "evidence": "E12",
       "tool": "search_literature",
       "status": "ok",
       "rationale": "Most-cited papers on these factors in this cell type.",
-      "time": "10:24:29"
+      "time": "01:24:13"
     },
     {
       "evidence": "E13",
       "tool": "search_geo",
       "status": "ok",
       "rationale": "Comparable public datasets.",
-      "time": "10:24:29"
+      "time": "01:24:13"
     }
   ]
 }

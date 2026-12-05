@@ -33,6 +33,9 @@ ALIASES = {"msigdb_h": "hallmark", "msigdb_c2:cp:reactome": "reactome", "msigdb_
            "msigdb_c3:tft:gtrd": "tf_targets", "msigdb_c7:immunesigdb": "immunesigdb", "msigdb_c8": "cell_types",
            "msigdb_c5:go:bp": "go_bp", "msigdb_c5:go:mf": "go_mf", "msigdb_c5:go:cc": "go_cc"}
 METHODS = list(LIBRARIES) + ["custom"]
+# The collections tested when the caller names none: the same in the engine, the agent tool and the
+# fixed plan.
+DEFAULT_METHODS = ("go_bp", "kegg", "hallmark")
 
 
 def canonical_method(method: str) -> str:
@@ -123,7 +126,7 @@ def read_gene_sets(path: str) -> Dict[str, List[str]]:
     return {k: list(dict.fromkeys(v)) for k, v in groups.items()}
 
 
-def run_enrichment(gene_sets: str, out_dir, prefix: str, genome: str = "mm10", methods=("go_bp",),
+def run_enrichment(gene_sets: str, out_dir, prefix: str, genome: str = "mm10", methods=DEFAULT_METHODS,
                    universe: Optional[str] = None, groups=None, padj: float = 0.05, top: int = 8,
                    custom_gmt: Optional[str] = None, cache: Optional[str] = None) -> dict:
     from .networks import run_pathway_networks

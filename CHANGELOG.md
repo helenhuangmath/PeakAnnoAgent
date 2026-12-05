@@ -1,20 +1,54 @@
 # Changelog
 
-## 1.1.0 — add-features
+## 1.2.0 (2026-12-03)
 
-- **Interpretation without the agent**: runs with `--no-llm` now include an automated, rule-based
-  reading of the results (where the peaks are, pathway themes, candidate regulators, positive
-  controls, expression), each statement linked to its result.
-- **Interactive pathway views** in the web app and report show readable pathway names wrapped onto
-  several rows, keep labels apart and use the same colours and module names as the PDF figures.
-- **Sign in with the browser**: agent mode and the chat accept an `ant auth login` profile as well
-  as `ANTHROPIC_API_KEY`; messages say how to sign in when no credentials are found.
-- **Figures**: module names are written out ("Module 1: ...") and explained in the figure; long
-  names wrap and are never cut; gene-pathway networks grow to fit pathways with many genes.
-- **Lookups work on Python builds without root certificates** (python.org on macOS): the HTTP
-  helper falls back to the system certificate bundle; verification stays on.
-- **Documentation**: Tutorial 6 walks through a real ENCODE run with every figure; the bundled
-  without-agent demo is regenerated with the current engine.
+### Fixed in this release (open items of the 2026-12-02 round)
+
+- **Annotation windows for `run`.** `run` takes `--promoter-upstream`, `--promoter-downstream`,
+  `--downstream-bp` and `--distal-max-distance`, as `annotate` does. A value given on the command line is
+  fixed for the whole run: the fixed plan uses it, and in agent mode the agent is told and
+  `annotate_peaks` uses it whatever the agent passes. Options left out keep the defaults (or the agent's
+  choice). Negative values are rejected before any work (exit code 2).
+- **Peak files with Ensembl-style chromosome names** (`1`, `X`, `MT`) are read with the `chr` prefix
+  added (`chr1`, `chrX`, `chrM`) when no name in the file has it, and QC and annotation report this as a
+  warning. Before, the run failed with "No valid peaks remain after QC". Unplaced Ensembl contigs keep
+  their names and are removed by QC as non-standard.
+- **Feature pie legend.** A long label (for example `Downstream (<=1500bp) (1.71%)`) no longer runs past
+  the right edge: the figure is widened to fit the legend.
+- **Legacy key.** `EvidenceStore.add` no longer reads the `r_warnings` key of the R engine (removed in 1.1.0).
+- **Documentation figures.** `docs/demo/without_agent` was regenerated with 1.2.0, and the README figures
+  that come from it (`docs/figures/*.png` except `report.png`, and `docs/figures/demo/without_agent_*.png`)
+  were redrawn. Images of agent runs (`report.png`, `with_agent_*`, `docs/figures/web/*`) were not changed.
+
+### Fixed in the 2026-12-02 round (see `debug_120126.txt`)
+
+Behaviour changes:
+
+- **Default gene-set collections**: one default, `go_bp`, `kegg` and `hallmark`, for
+  `run_enrichment()`, the `enrich_pathways` tool and the fixed plan. `run_enrichment()` called
+  without `methods` used to test `go_bp` only and now tests the three libraries. The tool no longer
+  requires `methods`.
+- **Agent mode without credentials** stops at once with a message and exit code 2, in the command
+  line and in the web form, instead of logging an SDK error and running the fixed plan. When the
+  agent starts and then fails, the fixed plan still runs and the exit code is still 3, and the
+  report now says that the agent was requested but did not complete.
+- **Motif scan**: above `max_peaks` the highest-scoring peaks are scanned (BED column 5) instead
+  of the first peaks in file order. Peak scores are kept through QC, so the cleaned and
+  promoter/distal BED files have a fifth column when the input has a score.
+- **Positive controls**: expected TFs are reported as "not tested" when the run has neither a
+  motif nor a ChIP-Atlas result, instead of "0/N recovered".
+- **Window sizes** below zero are rejected with an error (exit code 2).
+- **Feature labels**: a downstream window that is not a whole number of kb is labelled in bp
+  (`Downstream (<=1500bp)`); promoter bins are sorted numerically.
+- **Peak files without the `chr` prefix**: `run` names the cause in its error (1.2.0: Ensembl-style
+  names are now given the prefix, see above); `annotate` no longer adds the "> 100 kb from any TSS"
+  warning for peaks that have no TSS at all.
+- New option `--downstream-bp` for `annotate`, `downstream_bp` in the `annotate_peaks` tool and in
+  the R function.
+
+Text corrections: the report Methods paragraph (nine feature labels and promoter bins, enrichment
+background, SimpNetworkViz cutoff actually used, ChIP-Atlas statistics attributed to the service),
+README, `docs/methods.md`, `docs/agent_design.md`, and the install line of the R interface.
 
 ## 1.1.0 — add-features
 
@@ -61,6 +95,22 @@ Removed or changed behaviour:
 - `--rscript`, `PEAKANNOAGENT_RSCRIPT` and the `chipseeker_crosscheck` tool argument are removed.
 - The repository layout is a standard Python project: `peakannoagent/`, `tests/`, `pyproject.toml`
   at the root; examples are bundled in `peakannoagent/examples/`.
+
+Later additions:
+
+- **Interpretation without the agent**: runs with `--no-llm` now include an automated, rule-based
+  reading of the results (where the peaks are, pathway themes, candidate regulators, positive
+  controls, expression), each statement linked to its result.
+- **Interactive pathway views** in the web app and report show readable pathway names wrapped onto
+  several rows, keep labels apart and use the same colours and module names as the PDF figures.
+- **Sign in with the browser**: agent mode and the chat accept an `ant auth login` profile as well
+  as `ANTHROPIC_API_KEY`; messages say how to sign in when no credentials are found.
+- **Figures**: module names are written out ("Module 1: ...") and explained in the figure; long
+  names wrap and are never cut; gene-pathway networks grow to fit pathways with many genes.
+- **Lookups work on Python builds without root certificates** (python.org on macOS): the HTTP
+  helper falls back to the system certificate bundle; verification stays on.
+- **Documentation**: Tutorial 6 walks through a real ENCODE run with every figure; the bundled
+  without-agent demo is regenerated with the current engine.
 
 ## 1.0.2 — update-network-plots
 

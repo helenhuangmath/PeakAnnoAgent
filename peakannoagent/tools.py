@@ -10,9 +10,10 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 from . import analysis, external, literature, public_data
-from .config import RunConfig
+from .config import WINDOW_DEFAULTS, RunConfig
 from .evidence import Evidence, EvidenceStore
-from .engine import ENRICH_METHODS as ENGINE_METHODS, Engine
+from .engine import DEFAULT_METHODS, ENRICH_METHODS as ENGINE_METHODS, Engine, read_peak_file
+from .engine.peaks import format_score
 
 RATIONALE = {"type": "string", "description": "One sentence: why this step, with these settings, for this "
                                               "dataset. Shown in the report's analysis log."}
@@ -84,7 +85,7 @@ def _skip(reason: str) -> dict:
     return {"status": "skipped", "error": reason}
 
 
-# ------------------------------------------------------------------ R-backed tools
+# ------------------------------------------------------------------ engine tools
 
 def peak_qc(ctx: RunContext, args: dict) -> Evidence:
     params = dict(ctx.base_params(), peaks=ctx.config.peaks, blacklist=ctx.config.blacklist)
@@ -95,11 +96,11 @@ def peak_qc(ctx: RunContext, args: dict) -> Evidence:
 
 
 def annotate_peaks(ctx: RunContext, args: dict) -> Evidence:
+    # windows set on the command line (RunConfig) are fixed; the others come from the tool call or the default
+    fixed = ctx.config.fixed_windows()
+    windows = {k: fixed[k] if k in fixed else int(args.get(k, default)) for k, default in WINDOW_DEFAULTS.items()}
     params = dict(ctx.base_params(), peaks=ctx.peaks, reference=ctx.config.reference, gtf=ctx.config.gtf,
-                  promoter_upstream=int(args.get("promoter_upstream", 2000)),
-                  promoter_downstream=int(args.get("promoter_downstream", 500)),
-                  distal_max_distance=int(args.get("distal_max_distance", 100000)),
-                  gene_types=args.get("gene_types", "auto"))
+                  **windows, gene_types=args.get("gene_types", "auto"))
     outcome = ctx.bridge.run("annotate_peaks", params)
     source = ""
     if outcome.get("status") == "ok":
@@ -113,7 +114,7 @@ def annotate_peaks(ctx: RunContext, args: dict) -> Evidence:
 def enrich_pathways(ctx: RunContext, args: dict) -> Evidence:
     if not ctx.state.get("gene_sets"):
         return _record(ctx, "enrich_pathways", "Pathway enrichment", args, _skip("Run annotate_peaks first."))
-    methods = list(args.get("methods") or ["go_bp", "msigdb_H", "kegg"])
+    methods = list(args.get("methods") or DEFAULT_METHODS)
     if "custom" in methods and not ctx.config.biology.custom_gmt:
         methods.remove("custom")
     n = ctx.state["n_enrich"] = ctx.state.get("n_enrich", 0) + 1
@@ -134,8 +135,19 @@ def _subset_bed(ctx: RunContext, regions: str) -> Optional[str]:
         return None
     keep = {"promoter": ("promoter",), "distal": ("distal", "distal_far")}[regions]
     rows = [r for r in analysis.read_table(table) if r.get("region_class") in keep]
+    # The annotation table has no score; take it from the peak file so that the subset still
+    # carries it (the motif scan picks the strongest peaks). All rows or none get a fifth column.
+    scores = {}
+    try:
+        peaks = read_peak_file(ctx.peaks)
+        if peaks.score is not None:
+            scores = dict(zip(peaks.ids, peaks.score))
+    except (OSError, ValueError):
+        pass
+    with_score = bool(rows) and all(r["PeakID"] in scores for r in rows)
     path = ctx.tables_dir / f"{ctx.config.prefix}_{regions}_peaks.bed"
-    path.write_text("".join(f"{r['Chr']}\t{r['Start']}\t{r['End']}\t{r['PeakID']}\n" for r in rows))
+    path.write_text("".join(f"{r['Chr']}\t{r['Start']}\t{r['End']}\t{r['PeakID']}"
+                            + (f"\t{format_score(scores[r['PeakID']])}" if with_score else "") + "\n" for r in rows))
     return str(path)
 
 
@@ -389,7 +401,8 @@ TOOLS: Dict[str, Tool] = {t.name: t for t in [
     Tool("annotate_peaks", "Peak annotation against the run's gene models (GENCODE by default; RefSeq, UCSC or a "
          "GTF if the user chose one). For every peak: the nearest TSS and its gene, all genes whose promoter "
          "window the peak overlaps (bidirectional and alternative promoters), and one genomic feature by "
-         "priority (promoter, 5' UTR, 3' UTR, exon, intron, downstream, distal intergenic). Returns the "
+         "priority (promoter (in 1-kb distance bins when the window is wider than 1 kb), 5' UTR, 3' UTR, first "
+         "exon, other exon, first intron, other intron, downstream, distal intergenic). Returns the "
          "feature-type proportions (feature_pct) and region distribution, classifies peaks as promoter / distal "
          "/ distal_far and builds gene sets (promoter, distal, all) plus a genome background for enrichment. "
          "Draws the feature-type pie chart, feature bar, distance-to-TSS bars, feature-overlap upset plot, "
@@ -401,6 +414,9 @@ TOOLS: Dict[str, Tool] = {t.name: t for t in [
           "distal_max_distance": {"type": "integer",
                                   "description": "Distal peaks further than this from any TSS are not linked "
                                                  "to a gene (default 100000)"},
+          "downstream_bp": {"type": "integer",
+                            "description": "Width of the 'downstream' feature after a transcript end, bp "
+                                           "(default 300)"},
           "gene_types": {"type": "string", "enum": ["auto", "protein_coding", "all"],
                          "description": "Genes to annotate against: protein-coding only (default) or all, "
                                         "including lncRNAs and pseudogenes"}},
@@ -413,10 +429,11 @@ TOOLS: Dict[str, Tool] = {t.name: t for t in [
          "method: an enrichment map (terms linked by shared genes, grouped into modules - returned as "
          "pathway_modules) and a gene-pathway network (hub genes shared by several top pathways - returned as "
          "hub_genes). Interpret modules rather than redundant individual terms.",
-         {"methods": {"type": "array", "items": {"type": "string"}},
+         {"methods": {"type": "array", "items": {"type": "string"},
+                      "description": "Collections to test (default: " + ", ".join(DEFAULT_METHODS) + ")"},
           "groups": {"type": "array", "items": {"type": "string", "enum": ["promoter", "distal", "all"]}},
           "padj": {"type": "number"}, "top": {"type": "integer", "description": "Top terms per group to return"}},
-         enrich_pathways, required=["methods"]),
+         enrich_pathways),
     Tool("network_viz", "Draw EnrichmentMap/AutoAnnotate-style networks from this run's enrichment results "
          "(SimpNetworkViz): pathways linked by shared genes, clustered into labelled themes, plus a gene-pathway "
          "network; interactive HTML and Cytoscape files. Run after enrich_pathways. Pick the collection and peak "
@@ -444,7 +461,10 @@ TOOLS: Dict[str, Tool] = {t.name: t for t in [
          "for broad histone domains.",
          {"regions": {"type": "string", "enum": ["all", "promoter", "distal"]},
           "size": {"type": "integer", "description": "Window around peak centre, bp (default 200)"},
-          "max_peaks": {"type": "integer", "description": "Cap on peaks scanned (default 5000)"},
+          "max_peaks": {"type": "integer",
+                        "description": "Cap on peaks scanned (default 5000). Above the cap the highest-scoring "
+                                       "peaks are used (BED column 5); without a score column, the first "
+                                       "peaks in file order"},
           "padj": {"type": "number"}}, find_motifs),
     Tool("chipatlas_submit", "Submit the peaks to ChIP-Atlas Enrichment Analysis: overlap with every public "
          "ChIP-seq/ATAC-seq experiment for this genome, vs random permutation. Identifies TFs/marks that co-bind "

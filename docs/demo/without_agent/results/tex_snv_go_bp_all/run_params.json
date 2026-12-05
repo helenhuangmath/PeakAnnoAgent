@@ -1,12 +1,12 @@
 {
-  "simpnetworkviz": "0.2.0",
-  "date": "2026-11-18T10:24:07",
+  "simpnetworkviz": "1.0.0",
+  "date": "2026-12-03T01:23:16",
   "genes": null,
   "enrichment": "<table with 2469 rows>",
   "pathways": null,
   "conditions": null,
   "gene_sets": null,
-  "outdir": "/work/demo_no_agent/results/tex_snv_go_bp_all",
+  "outdir": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/results/tex_snv_go_bp_all",
   "background": null,
   "method": "ora",
   "fdr_cutoff": 0.05,
@@ -41,6 +41,5 @@
   },
   "enrich_kwargs": {},
   "pathway_map": null,
-  "species": "human",
-  "f": "png"
+  "species": "human"
 }

@@ -7,7 +7,7 @@ from peakannoagent.agent import Agent, execute, fixed_plan_queries, initial_mess
 from peakannoagent.config import BiologyContext, RunConfig
 from peakannoagent.tools import RunContext, tool_schemas
 
-from helpers import EXAMPLE_PEAKS, FakeBridge, ScriptedClient, block, response
+from helpers import EXAMPLE_PEAKS, FakeBridge, ScriptedClient, block, response, temp_dir
 
 
 def make_config(tmp, **kw):
@@ -19,7 +19,7 @@ def make_config(tmp, **kw):
 
 class AgentLoopTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = temp_dir(self)
 
     def test_agent_runs_tools_and_rejects_unknown_citations_once(self):
         cfg = make_config(self.tmp)
@@ -108,7 +108,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(fixed_plan_queries(BiologyContext()), ("", ""))
 
     def test_deterministic_plan_with_fake_engine(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         cfg = make_config(tmp, use_llm=False)
         ctx = RunContext(config=cfg, bridge=FakeBridge(tmp), log=lambda m: None)
         run_pipeline(ctx)

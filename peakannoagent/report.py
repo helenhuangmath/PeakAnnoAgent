@@ -257,7 +257,22 @@ def evidence_card(ev: Evidence, report_dir: Path) -> str:
 
 # ------------------------------------------------------------------ methods text
 
-def methods_text(store: EvidenceStore, config) -> str:
+FEATURE_PRIORITY = ("promoter (in 1-kb distance bins when the window is wider than 1 kb), 5' UTR, 3' UTR, first exon, "
+                    "other exon, first intron, other intron, downstream{within}, distal intergenic")
+
+
+def _downstream_text(bp) -> str:
+    try:
+        bp = int(bp)
+    except (TypeError, ValueError):
+        return ""
+    return f" within {bp // 1000} kb" if bp >= 1000 and bp % 1000 == 0 else f" within {bp} bp"
+
+
+def methods_text(store: EvidenceStore, config, agent_error: Optional[str] = None,
+                 fixed_plan_fallback: bool = False) -> str:
+    """Methods paragraph and software versions. `agent_error` is set when agent mode was asked for
+    but the agent did not finish; `fixed_plan_fallback` when the fixed plan then ran instead."""
     versions = {}
     for ev in store.items.values():
         versions.update(ev.versions or {})
@@ -276,20 +291,27 @@ def methods_text(store: EvidenceStore, config) -> str:
         s.append(f"Peaks were annotated with PeakAnnoAgent against {models} gene models{scope}: each peak was "
                  f"assigned the gene of its nearest TSS (signed distance from the peak centre), every gene with a "
                  f"TSS window (-{w.get('upstream', 2000)}/+{w.get('downstream', 500)} bp) overlapping the peak was "
-                 f"recorded as a promoter target, and each peak received one genomic feature by priority "
-                 f"(promoter, 5' UTR, 3' UTR, exon, intron, downstream within 300 bp, distal intergenic).")
+                 f"recorded as a promoter target, and each peak received one genomic feature by priority ("
+                 + FEATURE_PRIORITY.format(within=_downstream_text(ann.summary.get("downstream_bp", 300))) + ").")
     enr = store.latest("enrich_pathways")
     if enr and enr.status == "ok":
         sources = sorted(set((enr.summary.get("gene_set_sources") or {}).values()))
         s.append("Over-representation of peak-linked genes was tested with the hypergeometric test against the "
-                 "annotated genes of the same gene models as background, with Benjamini-Hochberg correction"
+                 "annotated genes that occur in each library as background (all annotated genes for custom "
+                 "signatures), with Benjamini-Hochberg correction"
                  + (f" (gene sets: {', '.join(sources)})." if sources else ".")
                  + " Enrichment maps link terms by shared genes (Jaccard >= 0.25) and group them into modules by "
                    "greedy modularity clustering.")
     nv = store.latest("network_viz")
     if nv:
+        cutoff, basis = nv.summary.get("similarity_cutoff"), nv.summary.get("similarity_genes")
+        if cutoff is not None and basis:
+            linked = (f"by the similarity of their {'full gene sets' if 'full' in str(basis) else 'hit genes'} "
+                      f"(combined Jaccard/overlap similarity ≥ {cutoff})")
+        else:                                   # evidence files written before the cutoff was recorded
+            linked = "by gene-set similarity (combined Jaccard/overlap)"
         s.append(f"Pathway networks were drawn with SimpNetworkViz{v('SimpNetworkViz')}: enriched terms were linked "
-                 "by shared hit genes (combined Jaccard/overlap similarity ≥ 0.375), clustered with Markov clustering "
+                 f"{linked}, clustered with Markov clustering "
                  "and labelled automatically, following EnrichmentMap and AutoAnnotate.")
     pc = store.latest("pathway_consensus")
     if pc:
@@ -299,11 +321,17 @@ def methods_text(store: EvidenceStore, config) -> str:
                  "their membership in supported themes.")
     mot = store.latest("find_motifs")
     if mot and mot.status == "ok":
+        n_seq, rule = mot.summary.get("n_sequences"), mot.summary.get("selection")
+        chosen = {"top score": f" (the {n_seq} peaks with the highest score in the peak file)",
+                  "file order": f" (the first {n_seq} peaks in file order; the peak file has no score column)"
+                  }.get(rule, "")
         s.append(f"Known-motif enrichment used HOMER findMotifsGenome.pl on {mot.summary.get('window_bp')} bp "
-                 "windows centred on peaks.")
+                 f"windows centred on peaks{chosen}.")
     if ok("chipatlas_collect"):
-        s.append("Overlap with public ChIP-seq/ATAC-seq experiments was tested with ChIP-Atlas Enrichment "
-                 "Analysis (random-permutation background, Fisher's exact test, BH-adjusted).")
+        s.append("Overlap with public ChIP-seq/ATAC-seq experiments was taken from ChIP-Atlas Enrichment "
+                 "Analysis; fold enrichment, p-values and Q-values are those reported by the service (Fisher's "
+                 "exact test against a random-permutation background, Benjamini-Hochberg correction, computed "
+                 "remotely).")
     if ok("chipatlas_target_genes"):
         s.append("Known TF target genes were taken from ChIP-Atlas target-gene tables; overlap was assessed "
                  "with a hypergeometric test.")
@@ -312,11 +340,22 @@ def methods_text(store: EvidenceStore, config) -> str:
                  "assessed with a hypergeometric test over all tested genes.")
     if ok("search_literature") or ok("search_geo"):
         s.append("Related literature was retrieved from Europe PMC and related datasets from NCBI GEO.")
-    if config.use_llm:
+    if config.use_llm and agent_error:
+        s.append(f"An LLM agent ({config.model}) was requested but did not complete. "
+                 + ("The analysis steps followed the fixed plan instead" if fixed_plan_fallback else
+                    "The steps run before it stopped were chosen by the agent")
+                 + "; the summary and interpretation are automated and rule-based, not written by the agent.")
+    elif config.use_llm:
         s.append(f"Analysis steps were selected and results interpreted by an LLM agent ({config.model}); all "
                  "statistics come from the tools above and every claim in the narrative is linked to its "
                  "source result.")
     return " ".join(s), versions
+
+
+AGENT_FAILED_CAVEAT = ("The LLM agent was requested but did not complete, so this report was generated without "
+                       "its interpretation: {steps}, and the interpretation is an automated, rule-based reading of "
+                       "the numbers. It does not weigh the biology of your experiment or the literature, and it "
+                       "proposes no hypotheses.")
 
 
 # ------------------------------------------------------------------ auto narrative (no LLM)
@@ -401,12 +440,16 @@ def auto_interpretation(store: EvidenceStore) -> List[dict]:
         missing = [g["gene"] for g in genes if not g.get("bound")]
         tfs = exp.summary.get("tfs") or []
         found = [t["tf"] for t in tfs if t.get("chipatlas_rank") or t.get("motif_rank")]
+        untested = exp.summary.get("tfs_tested") is False      # key absent in older evidence files
         parts = []
         if genes:
             parts.append(f"{len(bound)} of {len(genes)} expected genes have a peak"
                          + (f" ({', '.join(bound[:12])})" if bound else "")
                          + (f"; without a peak: {', '.join(missing[:12])}" if missing else "") + f" [{exp.id}].")
-        if tfs:
+        if tfs and untested:
+            parts.append(f"The expected factors ({', '.join(t['tf'] for t in tfs)}) were not tested: this run has "
+                         f"no motif or public-data result to check them against [{exp.id}].")
+        elif tfs:
             parts.append(f"{len(found)} of {len(tfs)} expected factors appear among the regulator results"
                          + (f" ({', '.join(found)})" if found else "") + f" [{exp.id}].")
         if genes and len(bound) * 2 >= len(genes):
@@ -465,8 +508,11 @@ def auto_narrative(store: EvidenceStore) -> dict:
         facts.append(f"- Public ChIP-seq most overlapping these peaks: {names} [{ca.id}].")
     exp = store.latest("check_expectations")
     if exp:
+        tf_text = ("expected TFs not tested (no motif or public-data result in this run)"
+                   if exp.summary.get("tfs_tested") is False
+                   else f"expected TFs recovered {exp.summary.get('tfs_recovered')}")
         facts.append(f"- Positive controls: expected genes bound {exp.summary.get('genes_recovered')}, "
-                     f"expected TFs recovered {exp.summary.get('tfs_recovered')} [{exp.id}].")
+                     f"{tf_text} [{exp.id}].")
     return {
         "title": "Peak annotation report",
         "executive_summary": "Automated summary (no LLM interpretation was run). Key results:\n\n" + "\n".join(facts),
@@ -644,7 +690,16 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
     """Write the HTML report. Returns {'path', 'unverified_citations'}."""
     out = Path(out_path)
     report_dir = out.parent
-    narrative = narrative or auto_narrative(store)
+    agent_error = (state or {}).get("agent_error")
+    fallback = bool((state or {}).get("fixed_plan_fallback"))
+    if narrative is None:
+        narrative = auto_narrative(store)
+        if config.use_llm and agent_error:      # agent mode was asked for; say what happened instead
+            narrative["executive_summary"] = narrative["executive_summary"].replace(
+                "(no LLM interpretation was run)", "(the LLM agent was requested but did not complete)")
+            narrative["caveats"] = [AGENT_FAILED_CAVEAT.format(
+                steps="the steps followed the fixed plan" if fallback else
+                "the steps run before it stopped were chosen by the agent")]
     all_text = " ".join([narrative.get("executive_summary", "")] +
                         [s.get("body", "") for s in narrative.get("sections", [])] +
                         [h.get("statement", "") + " " + " ".join(f"[{e}]" for e in h.get("evidence", []))
@@ -670,7 +725,10 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
     meta = [("Peaks", f"{Path(config.peaks).name} ({n_peaks})"), ("Genome", config.genome),
             ("Assay", bio.assay or "-"), ("Target", bio.target or "-"), ("Cell type", bio.cell_type or "-"),
             ("Condition", bio.condition or "-"),
-            ("Mode", f"agent ({config.model})" if config.use_llm else "deterministic (no LLM)")]
+            ("Mode", "deterministic (no LLM)" if not config.use_llm else
+             (f"agent ({config.model}) requested, not completed"
+              + ("; fixed plan used" if fallback else "; automated summary") if agent_error
+              else f"agent ({config.model})"))]
     p.append("<div class='meta'>" + "".join(f"<div><b>{esc(k)}</b>{esc(v)}</div>" for k, v in meta) + "</div>")
     nav = ["summary", "hypotheses", "interpretation", "results", "browser", "references", "methods", "log"]
     p.append("<nav>" + "".join(f"<a href='#{n}'>{n.capitalize()}</a>" for n in nav) + "</nav>")
@@ -732,7 +790,7 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
             f"<li><a href='{esc(d.get('url'))}' target='_blank' rel='noopener'>{esc(k)}</a> - "
             f"{esc(d.get('antigen'))}, {esc(d.get('cell'))}</li>" for k, d in exps) + "</ul>")
 
-    text, versions = methods_text(store, config)
+    text, versions = methods_text(store, config, agent_error, fallback)
     p.append(f"<h2 id='methods'>Methods</h2><p>{esc(text)}</p>")
     if versions:
         p.append("<details><summary>Software versions</summary>" +

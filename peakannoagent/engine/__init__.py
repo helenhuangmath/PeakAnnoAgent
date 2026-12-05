@@ -13,7 +13,7 @@ from typing import Optional
 from .annotate import annotate_peaks, run_annotation
 from . import common
 from .common import PALETTE_OPTIONS, SkipTool, cache_dir, resolve_palette, set_palette
-from .enrich import METHODS as ENRICH_METHODS, run_enrichment
+from .enrich import DEFAULT_METHODS, METHODS as ENRICH_METHODS, run_enrichment
 from .motifs import run_motifs
 from .peaks import Peaks, read_peak_file
 from .qc import run_peak_qc
@@ -21,6 +21,7 @@ from .reference import GENOMES, REFERENCE_OPTIONS, Reference, build_reference, n
 
 __all__ = ["Engine", "Peaks", "Reference", "annotate_peaks", "build_reference", "read_peak_file", "run_annotation",
            "run_enrichment", "run_motifs", "run_peak_qc", "resolve_reference", "REFERENCE_OPTIONS", "ENRICH_METHODS",
+           "DEFAULT_METHODS",
            "GENOMES", "PALETTE_OPTIONS", "resolve_palette", "set_palette"]
 
 
@@ -40,7 +41,7 @@ def _annotate(p: dict) -> dict:
 
 def _enrich(p: dict) -> dict:
     return run_enrichment(p["gene_sets"], p["out_dir"], p.get("prefix", "run"), genome=p.get("genome", "mm10"),
-                          methods=p.get("methods") or ["go_bp"], universe=p.get("universe"), groups=p.get("groups"),
+                          methods=p.get("methods") or list(DEFAULT_METHODS), universe=p.get("universe"), groups=p.get("groups"),
                           padj=float(p.get("padj", 0.05)), top=int(p.get("top", 8)), custom_gmt=p.get("custom_gmt"),
                           cache=p.get("cache_dir"))
 

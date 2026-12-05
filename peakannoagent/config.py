@@ -69,6 +69,10 @@ class BiologyContext:
                         self.expected_genes, self.expected_tfs])
 
 
+WINDOW_DEFAULTS = {"promoter_upstream": 2000, "promoter_downstream": 500, "downstream_bp": 300,
+                   "distal_max_distance": 100000}
+
+
 @dataclass
 class RunConfig:
     peaks: str
@@ -87,6 +91,11 @@ class RunConfig:
     effort: str = "high"
     max_turns: int = 40
     chipatlas_wait_min: float = 25.0
+    # annotation windows given by the user (None: the default, or the agent's choice); fixed for the run
+    promoter_upstream: Optional[int] = None
+    promoter_downstream: Optional[int] = None
+    downstream_bp: Optional[int] = None
+    distal_max_distance: Optional[int] = None
     started_at: str = field(default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
 
     def __post_init__(self):
@@ -95,6 +104,10 @@ class RunConfig:
         if self.max_turns < 1 or self.chipatlas_wait_min < 0:
             raise ValueError("max_turns must be positive and chipatlas_wait_min must be non-negative.")
         self.genome = normalize_genome(self.genome)
+        windows = self.fixed_windows()
+        if windows:
+            from .engine.annotate import check_windows
+            check_windows(**{**WINDOW_DEFAULTS, **windows})
         self.peaks = str(Path(self.peaks).expanduser().resolve())
         self.out_dir = str(Path(self.out_dir).expanduser().resolve())
         if not Path(self.peaks).is_file():
@@ -123,6 +136,10 @@ class RunConfig:
                 if not path.is_file():
                     raise FileNotFoundError(f"{attr} file not found: {path}")
                 setattr(self.biology, attr, str(path))
+
+    def fixed_windows(self) -> dict:
+        """The annotation windows the user set, as ints (empty when none was set)."""
+        return {k: int(getattr(self, k)) for k in WINDOW_DEFAULTS if getattr(self, k) is not None}
 
     @property
     def organism(self) -> str:
