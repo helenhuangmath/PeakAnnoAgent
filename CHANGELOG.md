@@ -1,8 +1,34 @@
 # Changelog
 
-## 1.2.0 (2026-12-03)
+## Unreleased
 
-### Fixed in this release (open items of the 2026-12-02 round)
+### Added
+
+- **Sign in with Claude.** Agent mode and the chat no longer need an API key to be found and copied.
+  The web app shows a **Sign in with Claude** button wherever credentials are missing (the "How to run"
+  step and the chat), and `peakanno-agent login` does the same from a terminal; `peakanno-agent run`
+  offers the sign-in when it is started in a terminal without credentials. The sign-in opens the Claude
+  Console in the browser and is carried out by Anthropic's `ant` program (`ant auth login`), whose login
+  profile the Anthropic SDK reads by itself. PeakAnnoAgent never reads or stores the tokens.
+- **The sign-in program is fetched on request.** When `ant` is not installed, PeakAnnoAgent asks first
+  and then downloads the build for the computer (macOS, Linux or Windows; Intel or ARM) from
+  github.com/anthropics/anthropic-cli into its cache, after checking the SHA-256 published with the
+  release. `PEAKANNOAGENT_ANT` points at a copy of your own. Apache Ant (the Java build tool with the
+  same name) is recognised and not used.
+- **A refused or expired sign-in is explained.** When the Claude API rejects the credentials, the run
+  log, the report and the chat say to sign in again instead of showing the raw error.
+
+### Limits
+
+- The button works only for a browser on the computer that runs the web app (opened as
+  `http://127.0.0.1` or `http://localhost`). In Docker or on a remote server it says so; set
+  `ANTHROPIC_API_KEY` there.
+- A Claude Console account with credits is still needed. Usage is billed to that account, not to a
+  claude.ai chat plan.
+
+## 1.2.0
+
+### Fixed in this release
 
 - **Annotation windows for `run`.** `run` takes `--promoter-upstream`, `--promoter-downstream`,
   `--downstream-bp` and `--distal-max-distance`, as `annotate` does. A value given on the command line is

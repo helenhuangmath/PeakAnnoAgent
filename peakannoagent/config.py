@@ -195,6 +195,17 @@ def anthropic_credentials() -> Optional[str]:
     return None
 
 
-CREDENTIALS_HELP = ("Sign in once in a terminal with `ant auth login` (opens the browser; install the CLI with "
-                    "`brew install anthropics/tap/ant`), or set ANTHROPIC_API_KEY (keys are created at "
-                    "console.anthropic.com). Then restart this program.")
+CREDENTIALS_HELP = ("Sign in with the browser: run `peakanno-agent login` in a terminal, or click "
+                    "\"Sign in with Claude\" in the web app (no key to copy; needs a Claude Console account). "
+                    "Or set ANTHROPIC_API_KEY (keys are created at platform.claude.com/settings/keys) and "
+                    "restart this program.")
+SIGNIN_EXPIRED_HELP = ("The Claude API did not accept the stored credentials; a browser sign-in runs out after "
+                       "some weeks. Sign in again (`peakanno-agent login`, or \"Sign in with Claude\" in the web "
+                       "app). If ANTHROPIC_API_KEY is set, that key is the one being refused.")
+
+
+def describe_api_error(err: Exception) -> str:
+    """One line for a failed Claude API call; a refused credential gets the way to fix it."""
+    if type(err).__name__ in ("AuthenticationError", "PermissionDeniedError") or getattr(err, "status_code", None) == 401:
+        return f"{type(err).__name__}: {SIGNIN_EXPIRED_HELP}"
+    return f"{type(err).__name__}: {err}"

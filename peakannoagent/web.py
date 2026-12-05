@@ -343,6 +343,8 @@ def create_app(runs_dir: str = "runs", model: str = DEFAULT_MODEL,
     app.config["MAX_CONTENT_LENGTH"] = 512 * 1024 * 1024
     manager = JobManager(Path(runs_dir).expanduser().resolve())
     app.manager = manager          # type: ignore[attr-defined]
+    from .signin import SignIn
+    app.signin = SignIn()          # type: ignore[attr-defined]
 
     def get_job(job_id: str) -> Job:
         job = manager.jobs.get(job_id)
@@ -600,6 +602,42 @@ def create_app(runs_dir: str = "runs", model: str = DEFAULT_MODEL,
     @app.get("/api/environment")
     def api_env():
         return jsonify(environment())
+
+    # -- browser sign-in ---------------------------------------------------
+    # The sign-in opens a browser on the machine that runs this server, so it is offered only to a
+    # browser on that same machine: a loopback client, a loopback Host (no DNS rebinding) and, for the
+    # calls that start or stop something, a same-origin JSON request (no cross-site form post).
+    LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "[::1]"}
+    NOT_LOCAL = ("The browser sign-in works only when PeakAnnoAgent runs directly on your own computer and "
+                 "you open it as http://127.0.0.1 or http://localhost. Here (Docker, a remote server), set "
+                 "ANTHROPIC_API_KEY before starting the program.")
+
+    def signin_refusal(changes: bool):
+        host = request.host or ""
+        host = host.split("]")[0] + "]" if host.startswith("[") else host.rsplit(":", 1)[0]
+        if request.remote_addr not in ("127.0.0.1", "::1") or host not in LOCAL_HOSTS:
+            return jsonify({"error": NOT_LOCAL}), 403
+        if changes:
+            origin = request.headers.get("Origin")
+            if not request.is_json or (origin and origin.split("://", 1)[-1] != request.host):
+                return jsonify({"error": "Sign-in requests must come from this page."}), 403
+        return None
+
+    @app.get("/api/signin")
+    def api_signin_status():
+        return signin_refusal(False) or jsonify(app.signin.status())
+
+    @app.post("/api/signin")
+    def api_signin_start():
+        refused = signin_refusal(True)
+        if refused:
+            return refused
+        install = bool((request.get_json(silent=True) or {}).get("install"))
+        return jsonify(app.signin.start(install=install))
+
+    @app.delete("/api/signin")
+    def api_signin_cancel():
+        return signin_refusal(True) or jsonify(app.signin.cancel())
 
     return app
 

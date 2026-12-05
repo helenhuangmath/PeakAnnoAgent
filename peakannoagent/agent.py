@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from .config import WINDOW_DEFAULTS, RunConfig
+from .config import WINDOW_DEFAULTS, RunConfig, describe_api_error
 from .artifacts import write_json
 from .engine import DEFAULT_METHODS
 from .evidence import EvidenceStore
@@ -264,8 +264,8 @@ def execute(config: RunConfig, client=None, log=None) -> dict:
             agent = Agent(ctx, client=client)
             narrative = agent.run()
         except Exception as err:  # keep the analysis even if the model call fails
-            agent_error = f"{type(err).__name__}: {err}"
-            ctx.log(f"  agent error: {type(err).__name__}: {err}")
+            agent_error = describe_api_error(err)
+            ctx.log(f"  agent error: {agent_error}")
         if narrative is None:
             agent_error = agent_error or "Requested LLM interpretation was not produced."
             ctx.log("  no narrative from the agent; the report will use the automated summary")

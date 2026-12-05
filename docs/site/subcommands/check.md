@@ -25,7 +25,8 @@ Cache: /home/you/.cache/peakannoagent (2 gene-model reference(s) built)
 SimpNetworkViz: not found (optional)
 PathwayAgent: not found (optional)
 anthropic SDK: not installed (needed for agent mode; --no-llm works without it)
-ant CLI: not found; ANTHROPIC_API_KEY: not set
+Sign-in helper (ant): not installed (`peakanno-agent login` offers to download it)
+Anthropic credentials: none (run `peakanno-agent login` or set ANTHROPIC_API_KEY)
 Europe PMC: reachable
 NCBI E-utilities: reachable
 ChIP-Atlas: reachable

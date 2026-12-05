@@ -5,7 +5,7 @@
 ### Do I need an API key?
 
 No. `--no-llm` runs a fixed analysis plan and writes a factual report with no model involved. An
-`ANTHROPIC_API_KEY` is needed only for agent mode (Claude plans and interprets) and for the chat
+Claude API sign-in (the **Sign in with Claude** button, `peakanno-agent login`, or `ANTHROPIC_API_KEY`) is needed only for agent mode (Claude plans and interprets) and for the chat
 in the web app.
 
 ### Can it run without internet access?
