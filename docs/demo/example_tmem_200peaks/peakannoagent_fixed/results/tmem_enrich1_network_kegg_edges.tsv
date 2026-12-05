@@ -1,0 +1,50 @@
+from	to	jaccard
+Th17 cell differentiation	Th1 and Th2 cell differentiation	0.522
+Th17 cell differentiation	Inflammatory bowel disease (IBD)	0.292
+Th17 cell differentiation	Hepatitis B	0.36
+Th17 cell differentiation	Human T-cell leukemia virus 1 infection	0.458
+T cell receptor signaling pathway	Th1 and Th2 cell differentiation	0.35
+T cell receptor signaling pathway	Primary immunodeficiency	0.4
+T cell receptor signaling pathway	Cell adhesion molecules (CAMs)	0.316
+T cell receptor signaling pathway	Rheumatoid arthritis	0.25
+Th1 and Th2 cell differentiation	Measles	0.333
+Th1 and Th2 cell differentiation	Human T-cell leukemia virus 1 infection	0.444
+JAK-STAT signaling pathway	Prolactin signaling pathway	0.375
+JAK-STAT signaling pathway	MicroRNAs in cancer	0.278
+Inflammatory bowel disease (IBD)	AGE-RAGE signaling pathway in diabetic complications	0.25
+AGE-RAGE signaling pathway in diabetic complications	Hepatitis B	0.643
+AGE-RAGE signaling pathway in diabetic complications	Acute myeloid leukemia	0.267
+AGE-RAGE signaling pathway in diabetic complications	Human T-cell leukemia virus 1 infection	0.412
+AGE-RAGE signaling pathway in diabetic complications	FoxO signaling pathway	0.333
+AGE-RAGE signaling pathway in diabetic complications	Chronic myeloid leukemia	0.417
+Primary immunodeficiency	Hematopoietic cell lineage	0.308
+Colorectal cancer	Apoptosis	0.267
+Colorectal cancer	FoxO signaling pathway	0.286
+Colorectal cancer	Chagas disease (American trypanosomiasis)	0.417
+Colorectal cancer	Adherens junction	0.556
+Colorectal cancer	Gastric cancer	0.6
+Hepatitis B	Measles	0.438
+Hepatitis B	Human T-cell leukemia virus 1 infection	0.562
+Hepatitis B	Osteoclast differentiation	0.312
+Hepatitis B	Prolactin signaling pathway	0.267
+Hepatitis B	Chagas disease (American trypanosomiasis)	0.429
+Hepatitis B	Chronic myeloid leukemia	0.385
+Acute myeloid leukemia	Prolactin signaling pathway	0.25
+Acute myeloid leukemia	Chronic myeloid leukemia	0.273
+Measles	Prolactin signaling pathway	0.286
+Measles	Epstein-Barr virus infection	0.4
+Human T-cell leukemia virus 1 infection	Osteoclast differentiation	0.375
+Human T-cell leukemia virus 1 infection	Chagas disease (American trypanosomiasis)	0.4
+Apoptosis	TNF signaling pathway	0.286
+Apoptosis	Epstein-Barr virus infection	0.25
+Osteoclast differentiation	Chagas disease (American trypanosomiasis)	0.308
+Osteoclast differentiation	TNF signaling pathway	0.308
+FoxO signaling pathway	Adherens junction	0.273
+Chagas disease (American trypanosomiasis)	TNF signaling pathway	0.333
+Chagas disease (American trypanosomiasis)	Rheumatoid arthritis	0.273
+MicroRNAs in cancer	Epstein-Barr virus infection	0.286
+TNF signaling pathway	Rheumatoid arthritis	0.273
+Natural killer cell mediated cytotoxicity	NF-kappa B signaling pathway	0.25
+Adherens junction	Gastric cancer	0.714
+Adherens junction	Chronic myeloid leukemia	0.375
+Gastric cancer	Chronic myeloid leukemia	0.3

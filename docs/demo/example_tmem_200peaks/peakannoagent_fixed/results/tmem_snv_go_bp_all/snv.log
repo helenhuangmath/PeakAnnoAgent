@@ -1,0 +1,17 @@
+$ /work/github/PeakAnnoAgent_work/sbatch/snv_wrapper.sh run --enrichment /work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/enrichment_input.csv -o /work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all --max-pathways 40 --gene-network cnet --formats png,pdf,html,csv,cyjs --title go_bp · all peaks --cutoff 0.6 --similarity-genes hits
+
+--- stdout ---
+Pathway network: 40 pathways, 153 edges, 6 clusters
+  [ 1] Leukocyte activation adhesion  (19 pathways)
+  [ 2] Alpha beta differentiation  (6 pathways)
+  [ 3] Leukocyte lymphocyte apoptotic  (6 pathways)
+  [ 4] Adaptive immune response  (4 pathways)
+  [ 5] Immune system development  (2 pathways)
+  [ 6] Gamma delta t cell activation  (2 pathways)
+Gene network: 95 genes, 373 edges
+
+Results written to /work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/
+  open pathway_network.html in a browser for the interactive view;
+  import *.cyjs into Cytoscape (File > Import > Network from File) with *_style.xml.
+
+--- stderr ---

@@ -1,0 +1,31 @@
+term	module	module_label	padj	count	groups	genes	x	y
+Th17 cell differentiation	1	Th17 cell differentiation	5.5436784550100436e-18	22	all;distal;promoter	Cd3e;Fos;Hif1a;Il21r;Il2rb;Il6ra;Il6st;Lat;Lck;Nfatc1;Rora;Runx1;Smad3;Stat3;Stat5a;Tbx21;Tgfbr1;Tgfbr2;Zap70;Gata3;Jun;Stat5b	6.197	-2.043
+Th1 and Th2 cell differentiation	1	Th17 cell differentiation	2.0378117148495318e-08	13	all;distal;promoter	Cd3e;Fos;Il2rb;Lat;Lck;Nfatc1;Runx3;Stat5a;Tbx21;Zap70;Gata3;Jun;Stat5b	8.145	-2.47
+Inflammatory bowel disease (IBD)	1	Th17 cell differentiation	4.260441204876433e-06	9	all;distal;promoter	Il18r1;Il18rap;Il21r;Nfatc1;Rora;Smad3;Stat3;Tbx21;Jun	4.302	-0.927
+AGE-RAGE signaling pathway in diabetic complications	1	Th17 cell differentiation	7.066814945892546e-06	11	all;distal;promoter	Bcl2;Foxo1;Nfatc1;Pim1;Smad3;Stat3;Stat5a;Tgfbr1;Tgfbr2;Jun;Stat5b	3.011	-3.312
+Hepatitis B	1	Th17 cell differentiation	8.684943420442332e-05	12	all;distal;promoter	Bcl2;Egr2;Fas;Fos;Nfatc1;Smad3;Stat3;Stat5a;Tgfbr1;Tgfbr2;Jun;Stat5b	4.846	-4.052
+Acute myeloid leukemia	1	Th17 cell differentiation	0.00010601889383459418	8	all;distal;promoter	Lef1;Pim1;Runx1;Stat3;Stat5a;Tcf7;Bcl2a1c;Stat5b	1.035	-4.282
+Human T-cell leukemia virus 1 infection	1	Th17 cell differentiation	0.000488677544384064	13	all;promoter	Cd3e;Egr2;Ets1;Fos;Il2rb;Lck;Nfatc1;Smad3;Stat5a;Tgfbr1;Tgfbr2;Jun;Stat5b	6.58	-3.563
+Chronic myeloid leukemia	1	Th17 cell differentiation	0.006745552766446018	6	all;promoter	Runx1;Smad3;Stat5a;Tgfbr1;Tgfbr2;Stat5b	2.822	-5.03
+Cytokine-cytokine receptor interaction	2	Cytokine-cytokine receptor interaction	9.19342251667242e-10	21	all;promoter	Ccl5;Cd27;Cx3cr1;Cxcr3;Cxcr5;Fas;Il10ra;Il18r1;Il18rap;Il1rn;Il21r;Il2rb;Il6ra;Il6st;Il7r;Ltb;Tgfbr1;Tgfbr2;Tnfsf8;Xcl1;Il1rl1	10.84	-13.579
+T cell receptor signaling pathway	3	T cell receptor signaling pathway	2.0168062983995596e-08	14	all;distal;promoter	Cd28;Cd3e;Cd8b1;Ctla4;Fos;Itk;Lat;Lck;Nfatc1;Ptprc;Zap70;Cd8a;Jun;Pdcd1	11.023	-10.397
+Primary immunodeficiency	3	T cell receptor signaling pathway	1.5335995906373673e-05	7	all;distal;promoter	Cd3e;Cd8b1;Il7r;Lck;Ptprc;Zap70;Cd8a	9.498	-8.871
+Hematopoietic cell lineage	3	T cell receptor signaling pathway	1.6377262344631027e-05	10	all;distal;promoter	Cd2;Cd38;Cd3e;Cd44;Cd8b1;Il6ra;Il7r;Itga4;Cd55b;Cd8a	8.033	-7.405
+Cell adhesion molecules (CAMs)	3	T cell receptor signaling pathway	0.0002896974509440301	11	all;distal;promoter	Cd2;Cd28;Cd6;Cd8b1;Ctla4;Itga4;Itgb1;Ptprc;Tigit;Cd8a;Pdcd1	12.481	-11.857
+JAK-STAT signaling pathway	4	JAK-STAT signaling pathway	8.486711914070415e-08	15	all;distal;promoter	Bcl2;Cish;Il10ra;Il21r;Il2rb;Il6ra;Il6st;Il7r;Mcl1;Pim1;Socs1;Socs3;Stat3;Stat5a;Stat5b	11.143	-2.622
+Measles	4	JAK-STAT signaling pathway	0.00010601889383459418	11	all;distal;promoter	Bcl2;Cd28;Cd3e;Fas;Fos;Il2rb;Stat3;Stat5a;Jun;Oas2;Stat5b	14.422	-1.514
+Prolactin signaling pathway	4	JAK-STAT signaling pathway	0.0008953676842409751	7	all;promoter	Cish;Fos;Socs1;Socs3;Stat3;Stat5a;Stat5b	12.347	-0.907
+MicroRNAs in cancer	4	JAK-STAT signaling pathway	0.001019060774756923	8	all;promoter	Bcl2;Bcl2l11;Cd44;Mcl1;Pim1;Socs1;Stat3;Zeb1	12.472	-4.331
+Epstein-Barr virus infection	4	JAK-STAT signaling pathway	0.009371555649566762	10	all;promoter	Bcl2;Bcl2l11;Cd3e;Cd44;Entpd1;Fas;Runx3;Stat3;Jun;Oas2	14.498	-3.57
+Transcriptional misregulation in cancer	5	Transcriptional misregulation in cancer	1.9993434351619298e-05	13	all;distal;promoter	Bcl11b;Foxo1;Gzmb;Il2rb;Klf3;Lyl1;Runx1;Tgfbr2;Traf1;Zeb1;Bcl2a1c;Bcl6;Nr4a3	13.185	-13.524
+Colorectal cancer	6	Colorectal cancer	7.319415349607851e-05	9	all;promoter	Bcl2;Bcl2l11;Fos;Lef1;Smad3;Tcf7;Tgfbr1;Tgfbr2;Jun	3.357	-16.076
+FoxO signaling pathway	6	Colorectal cancer	0.0008016092827747922	9	all;distal;promoter	Bcl2l11;Foxo1;Il7r;Klf2;Smad3;Stat3;Tgfbr1;Tgfbr2;Bcl6	2.532	-14.272
+Adherens junction	6	Colorectal cancer	0.006085406842864822	5	all;promoter	Lef1;Smad3;Tcf7;Tgfbr1;Tgfbr2	1.249	-15.907
+Gastric cancer	6	Colorectal cancer	0.0062281423581828105	7	all;promoter	Bcl2;Fgf2;Lef1;Smad3;Tcf7;Tgfbr1;Tgfbr2	2.067	-17.438
+Apoptosis	7	Apoptosis	0.0004906324595287106	10	all;distal;promoter	Bcl2;Bcl2l11;Fas;Fos;Gzmb;Mcl1;Traf1;Bcl2a1c;Jun;Prf1	5.409	-9.107
+Osteoclast differentiation	7	Apoptosis	0.000517522010042135	9	all;promoter	Fos;Junb;Lck;Nfatc1;Socs1;Socs3;Tgfbr1;Tgfbr2;Jun	1.83	-7.396
+Chagas disease (American trypanosomiasis)	7	Apoptosis	0.0009519795995401357	8	all;promoter	Ccl5;Cd3e;Fas;Fos;Smad3;Tgfbr1;Tgfbr2;Jun	1.196	-9.082
+TNF signaling pathway	7	Apoptosis	0.0012191002407577008	8	all;promoter	Ccl5;Fas;Fos;Il18r1;Junb;Socs3;Traf1;Jun	3.076	-9.095
+Rheumatoid arthritis	7	Apoptosis	0.00872623624478787	6	all;promoter	Ccl5;Cd28;Ctla4;Fos;Ltb;Jun	1.787	-10.809
+Natural killer cell mediated cytotoxicity	8	Natural killer cell mediated cytotoxicity	0.0013786311632477653	8	all;promoter	Cd48;Fas;Gzmb;Lat;Lck;Nfatc1;Zap70;Prf1	8.303	-14.546
+NF-kappa B signaling pathway	8	Natural killer cell mediated cytotoxicity	0.00343587742151601	7	all;promoter	Bcl2;Lat;Lck;Ltb;Traf1;Zap70;Bcl2a1c	6.355	-14.546

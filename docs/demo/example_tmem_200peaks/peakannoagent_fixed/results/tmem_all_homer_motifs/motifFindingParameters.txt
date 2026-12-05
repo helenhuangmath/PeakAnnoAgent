@@ -1,0 +1,1 @@
+cmd = /work/tmem_200peaks/peakannoagent_fixed/results/tmem_all_homer_motifs/input_peaks.bed mm10 /work/tmem_200peaks/peakannoagent_fixed/results/tmem_all_homer_motifs -size 200 -p 4 -nomotif
