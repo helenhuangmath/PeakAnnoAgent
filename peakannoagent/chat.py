@@ -12,7 +12,7 @@ from typing import List, Optional
 
 from . import literature
 from .analysis import read_table
-from .config import DEFAULT_MODEL
+from .config import DEFAULT_MODEL, describe_api_error
 from .search import KINDS, Run, RunIndex
 
 CHAT_SYSTEM = """You are PeakAnnoAgent's assistant for one finished analysis run of a genomic peak set. \
@@ -274,7 +274,7 @@ class ChatSession:
             else:
                 error = "Stopped after too many tool calls without a final answer."
         except Exception as err:
-            error = f"{type(err).__name__}: {err}"
+            error = describe_api_error(err)
             # keep the API history consistent: drop the user turn that produced no answer
             while self.messages and self.messages[-1]["role"] == "assistant":
                 self.messages.pop()

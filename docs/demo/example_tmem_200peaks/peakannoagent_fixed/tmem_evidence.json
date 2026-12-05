@@ -1,0 +1,2445 @@
+{
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "tool": "peak_qc",
+      "title": "Peak QC",
+      "status": "ok",
+      "params": {},
+      "summary": {
+        "n_peaks": 200,
+        "n_clean_peaks": 200,
+        "width": {
+          "min": 250.0,
+          "q25": 310.0,
+          "median": 370.0,
+          "q75": 430.0,
+          "max": 500.0
+        },
+        "n_duplicated": 0,
+        "n_nonstandard_chrom": 0,
+        "n_blacklisted": 0,
+        "top_chromosomes": [
+          {
+            "Chr": "chr1",
+            "N": 27,
+            "Pct": 13.5
+          },
+          {
+            "Chr": "chr11",
+            "N": 19,
+            "Pct": 9.5
+          },
+          {
+            "Chr": "chr3",
+            "N": 17,
+            "Pct": 8.5
+          },
+          {
+            "Chr": "chr9",
+            "N": 17,
+            "Pct": 8.5
+          },
+          {
+            "Chr": "chr2",
+            "N": 15,
+            "Pct": 7.5
+          }
+        ],
+        "clean_peaks": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_qc_clean_peaks.bed"
+      },
+      "tables": {
+        "chromosomes": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_qc_chromosomes.tsv"
+      },
+      "figures": {
+        "width": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_qc_peak_width.pdf",
+        "chromosomes": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_qc_chromosomes.pdf"
+      },
+      "error": null,
+      "warnings": [],
+      "rationale": "Baseline QC and cleaning before annotation.",
+      "elapsed_sec": 3.5,
+      "versions": {}
+    },
+    "E2": {
+      "id": "E2",
+      "tool": "annotate_peaks",
+      "title": "Peak annotation - GENCODE vM25 basic",
+      "status": "ok",
+      "params": {},
+      "summary": {
+        "reference": {
+          "genome": "mm10",
+          "source": "GENCODE vM25 basic",
+          "genes": 55401,
+          "transcripts": 81540,
+          "gene_types": "protein_coding",
+          "genes_used": 21833,
+          "cached": true
+        },
+        "n_peaks": 200,
+        "region_class_counts": {
+          "promoter": 98,
+          "distal": 102
+        },
+        "feature_pct": {
+          "Promoter (<=1kb)": 47.0,
+          "Promoter (1-2kb)": 2.0,
+          "3' UTR": 1.5,
+          "Other Exon": 2.0,
+          "1st Intron": 7.5,
+          "Other Intron": 15.0,
+          "Distal Intergenic": 25.0
+        },
+        "region_distribution_pct": {
+          "Promoters": 49.0,
+          "immediateDownstream": 0.0,
+          "fiveUTRs": 0.0,
+          "threeUTRs": 1.5,
+          "Exons": 2.0,
+          "Introns": 22.5,
+          "Intergenic.Region": 25.0
+        },
+        "median_abs_distance_to_tss": 1943.0,
+        "gene_set_sizes": {
+          "promoter": 102,
+          "distal": 92,
+          "all": 164
+        },
+        "example_promoter_genes": [
+          "Zap70",
+          "Il18r1",
+          "Il18rap",
+          "Cd28",
+          "Ctla4",
+          "Ikzf2",
+          "Bcl2",
+          "Chit1",
+          "Ptprc",
+          "Xcl1",
+          "Cd48",
+          "Myb",
+          "Egr2",
+          "Ikzf1",
+          "Itk",
+          "Tcf7",
+          "Itgae",
+          "Ccl5",
+          "Tbx21",
+          "Igfbp4",
+          "Stat5a",
+          "Stat3",
+          "Socs3",
+          "Hif1a",
+          "Fos",
+          "Bcl11b",
+          "Il6st",
+          "Gzmk",
+          "Gzmb",
+          "Il7r",
+          "Ly6a",
+          "Il2rb",
+          "Krt71",
+          "Socs1",
+          "Tigit",
+          "Sidt1",
+          "Runx1",
+          "Pim1",
+          "Aif1",
+          "Ltb"
+        ],
+        "promoter_window": {
+          "upstream": 2000,
+          "downstream": 500
+        },
+        "downstream_bp": 300,
+        "timing_sec": {
+          "reference": 0.07,
+          "annotation": 0.02,
+          "tables_and_figures": 2.32
+        },
+        "gene_sets": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_peak_gene_sets.tsv",
+        "universe": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_gene_universe.tsv"
+      },
+      "tables": {
+        "peak_genes": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_peak_genes.tsv",
+        "feature_distribution": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_feature_distribution.tsv",
+        "region_distribution": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_region_distribution.tsv",
+        "tss_distance_bins": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_tss_distance_bins.tsv"
+      },
+      "figures": {
+        "feature_pie": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_feature_pie.pdf",
+        "feature_bar": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_feature_bar.pdf",
+        "tss_distance_bins": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_tss_distance_bins.pdf",
+        "feature_upset": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_feature_upset.pdf",
+        "region_distribution": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_region_distribution.pdf",
+        "tss_profile": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_tss_profile.pdf",
+        "tss_distance": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_tss_distance.pdf",
+        "chromosome_coverage": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_chromosome_coverage.pdf"
+      },
+      "error": null,
+      "warnings": [],
+      "rationale": "Default annotation (-2000/+500 bp promoter window).",
+      "elapsed_sec": 2.4,
+      "versions": {
+        "annotation": "gencode.vM25.basic"
+      }
+    },
+    "E3": {
+      "id": "E3",
+      "tool": "chipatlas_submit",
+      "title": "ChIP-Atlas submission (TFs and others, All cell types)",
+      "status": "ok",
+      "params": {
+        "antigen_class": "TFs and others"
+      },
+      "summary": {
+        "request_id": "wabi_chipatlas_2026-1206-0645-24-148-040553",
+        "antigen_class": "TFs and others",
+        "cell_class": "All cell types",
+        "regions": "all",
+        "note": "Job queued on the DDBJ supercomputer (typically 5-30 min). Continue with other analyses and call chipatlas_collect later."
+      },
+      "tables": {},
+      "figures": {},
+      "error": null,
+      "warnings": [],
+      "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
+      "elapsed_sec": 1.2,
+      "versions": {}
+    },
+    "E4": {
+      "id": "E4",
+      "tool": "enrich_pathways",
+      "title": "Pathway enrichment (go_bp, kegg, hallmark)",
+      "status": "ok",
+      "params": {
+        "methods": [
+          "go_bp",
+          "kegg",
+          "hallmark"
+        ],
+        "groups": [
+          "promoter",
+          "distal",
+          "all"
+        ]
+      },
+      "summary": {
+        "methods": [
+          "go_bp",
+          "kegg",
+          "hallmark"
+        ],
+        "failed_methods": {},
+        "gene_set_sources": {
+          "go_bp": "MSigDB m5.go.bp.v2024.1.Mm.symbols.gmt",
+          "kegg": "Enrichr KEGG_2019_Mouse",
+          "hallmark": "MSigDB mh.all.v2024.1.Mm.symbols.gmt"
+        },
+        "groups": {
+          "promoter": 102,
+          "distal": 92,
+          "all": 164
+        },
+        "universe_size": 21833,
+        "n_significant": [
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "N": 652
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "N": 344
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "N": 600
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "N": 41
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "N": 16
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "N": 36
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "N": 10
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "N": 6
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "N": 8
+          }
+        ],
+        "top_terms": [
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_T_CELL_DIFFERENTIATION",
+            "padj": 2.12e-30,
+            "count": 35,
+            "genes": "Bcl11b;Bcl2;Cd27;Cd28;Cd3e;Cd44;Ctla4;Fas;Foxp1;Gimap5;Ikzf1;Il18r1"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+            "padj": 3.91e-26,
+            "count": 27,
+            "genes": "Bcl11b;Bcl2;Cd160;Cd28;Cd3e;Cd44;Foxp1;Gimap5;Il18r1;Il6ra;Itk;Lef1"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
+            "padj": 1.56e-23,
+            "count": 31,
+            "genes": "Aif1;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd6;Ctla4;Fas;Gimap5;Il6st"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_LEUKOCYTE_CELL_CELL_ADHESION",
+            "padj": 1.6e-22,
+            "count": 31,
+            "genes": "Aif1;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd6;Ctla4;Cx3cr1;Ets1;Gimap5"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
+            "padj": 7.03e-21,
+            "count": 21,
+            "genes": "Bcl11b;Bcl2;Foxp1;Gimap5;Il18r1;Il6ra;Itk;Lef1;Myb;Rora;Runx1;Runx3"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_REGULATION_OF_HEMOPOIESIS",
+            "padj": 1.14e-20,
+            "count": 30,
+            "genes": "Ccl5;Cd27;Cd28;Cd44;Ctla4;Ets1;Fas;Fos;Foxp1;Gimap5;Hif1a;Ikzf1"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_REGULATION_OF_CELL_CELL_ADHESION",
+            "padj": 1.86e-20,
+            "count": 31,
+            "genes": "Aif1;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd6;Ctla4;Ets1;Gimap5;Il1rn"
+          },
+          {
+            "method": "go_bp",
+            "group": "promoter",
+            "term": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+            "padj": 6.11e-20,
+            "count": 20,
+            "genes": "Cd160;Cd28;Cd3e;Cd44;Foxp1;Gimap5;Il18r1;Il6ra;Lef1;Myb;Rora;Runx1"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_T_CELL_DIFFERENTIATION",
+            "padj": 9.73e-10,
+            "count": 17,
+            "genes": "Bcl11b;Bcl2;Bcl6;Cd28;Cd44;Cd8a;Ctla4;Gata3;Il18r1;Il7r;Prdm1;Ptprc"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_ADAPTIVE_IMMUNE_RESPONSE",
+            "padj": 9.74e-09,
+            "count": 18,
+            "genes": "Bach2;Bcl6;Cd28;Cd44;Cd55b;Cd8a;Ctla4;Gata3;Il18r1;Il18rap;Il1rl1;Il7r"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+            "padj": 9.74e-09,
+            "count": 13,
+            "genes": "Bcl11b;Bcl2;Bcl6;Cd28;Cd44;Cd55b;Cdh26;Gata3;Il18r1;Prdm1;Ptprc;Smad7"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_REGULATION_OF_LEUKOCYTE_APOPTOTIC_PROCESS",
+            "padj": 6.34e-08,
+            "count": 10,
+            "genes": "Bcl11b;Bcl2;Cd44;Gimap8;Hif1a;Il7r;Nr4a3;Pdcd1;Stat5a;Tsc22d3"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_LYMPHOCYTE_MEDIATED_IMMUNITY",
+            "padj": 2.86e-07,
+            "count": 14,
+            "genes": "Bcl6;Cd2;Cd28;Cd55b;Cd8a;Gata3;Il18r1;Il18rap;Il7r;Prf1;Ptprc;Smad7"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_ADAPTIVE_IMMUNE_RESPONSE_BASED_ON_SOMATIC_RECOMBINATION_OF_IMMUNE_RECEPTORS_BUILT_FROM_IMMUNOGLOBULIN_SUPERFAMILY_DOMAINS",
+            "padj": 3.11e-07,
+            "count": 14,
+            "genes": "Bach2;Bcl6;Cd28;Cd55b;Cd8a;Gata3;Il18r1;Il18rap;Il1rl1;Il7r;Prf1;Ptprc"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_LEUKOCYTE_APOPTOTIC_PROCESS",
+            "padj": 3.11e-07,
+            "count": 10,
+            "genes": "Bcl11b;Bcl2;Cd44;Gimap8;Hif1a;Il7r;Nr4a3;Pdcd1;Stat5a;Tsc22d3"
+          },
+          {
+            "method": "go_bp",
+            "group": "distal",
+            "term": "GOBP_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
+            "padj": 3.11e-07,
+            "count": 12,
+            "genes": "Bcl6;Cd28;Cd44;Ctla4;Gata3;Il7r;Prdm1;Ptprc;Smad7;Smarce1;Stat5a;Stat5b"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_T_CELL_DIFFERENTIATION",
+            "padj": 6.1e-31,
+            "count": 41,
+            "genes": "Bcl11b;Bcl2;Bcl6;Cd27;Cd28;Cd3e;Cd44;Cd8a;Ctla4;Fas;Foxp1;Gata3"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+            "padj": 9.87e-28,
+            "count": 32,
+            "genes": "Bcl11b;Bcl2;Bcl6;Cd160;Cd28;Cd3e;Cd44;Cd55b;Cdh26;Foxp1;Gata3;Gimap5"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
+            "padj": 2.45e-24,
+            "count": 37,
+            "genes": "Aif1;Bcl6;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd55b;Cd6;Ctla4;Fas"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_LEUKOCYTE_CELL_CELL_ADHESION",
+            "padj": 3.99e-23,
+            "count": 37,
+            "genes": "Aif1;Bcl6;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd55b;Cd6;Ctla4;Cx3cr1"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+            "padj": 1.63e-21,
+            "count": 24,
+            "genes": "Bcl6;Cd160;Cd28;Cd3e;Cd44;Cd55b;Cdh26;Foxp1;Gata3;Gimap5;Il18r1;Il6ra"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_REGULATION_OF_HEMOPOIESIS",
+            "padj": 2.9e-21,
+            "count": 36,
+            "genes": "Bcl6;Ccl5;Cd27;Cd28;Cd44;Ctla4;Ets1;Fas;Fos;Foxp1;Gata3;Gimap5"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
+            "padj": 3.51e-21,
+            "count": 24,
+            "genes": "Bcl11b;Bcl2;Bcl6;Foxp1;Gata3;Gimap5;Il18r1;Il6ra;Itk;Lef1;Myb;Prdm1"
+          },
+          {
+            "method": "go_bp",
+            "group": "all",
+            "term": "GOBP_REGULATION_OF_CELL_CELL_ADHESION",
+            "padj": 1.02e-20,
+            "count": 37,
+            "genes": "Aif1;Bcl6;Ccl5;Cd160;Cd27;Cd28;Cd3e;Cd44;Cd55b;Cd6;Ctla4;Ets1"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "Th17 cell differentiation",
+            "padj": 6.3e-17,
+            "count": 19,
+            "genes": "Cd3e;Fos;Hif1a;Il21r;Il2rb;Il6ra;Il6st;Lat;Lck;Nfatc1;Rora;Runx1"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "Cytokine-cytokine receptor interaction",
+            "padj": 9.19e-10,
+            "count": 20,
+            "genes": "Ccl5;Cd27;Cx3cr1;Cxcr3;Cxcr5;Fas;Il10ra;Il18r1;Il18rap;Il1rn;Il21r;Il2rb"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "JAK-STAT signaling pathway",
+            "padj": 8.49e-08,
+            "count": 14,
+            "genes": "Bcl2;Cish;Il10ra;Il21r;Il2rb;Il6ra;Il6st;Il7r;Mcl1;Pim1;Socs1;Socs3"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "T cell receptor signaling pathway",
+            "padj": 3.42e-07,
+            "count": 11,
+            "genes": "Cd28;Cd3e;Cd8b1;Ctla4;Fos;Itk;Lat;Lck;Nfatc1;Ptprc;Zap70"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "Th1 and Th2 cell differentiation",
+            "padj": 7.18e-07,
+            "count": 10,
+            "genes": "Cd3e;Fos;Il2rb;Lat;Lck;Nfatc1;Runx3;Stat5a;Tbx21;Zap70"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "Inflammatory bowel disease (IBD)",
+            "padj": 4.26e-06,
+            "count": 8,
+            "genes": "Il18r1;Il18rap;Il21r;Nfatc1;Rora;Smad3;Stat3;Tbx21"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "AGE-RAGE signaling pathway in diabetic complications",
+            "padj": 2.71e-05,
+            "count": 9,
+            "genes": "Bcl2;Foxo1;Nfatc1;Pim1;Smad3;Stat3;Stat5a;Tgfbr1;Tgfbr2"
+          },
+          {
+            "method": "kegg",
+            "group": "promoter",
+            "term": "Primary immunodeficiency",
+            "padj": 3.24e-05,
+            "count": 6,
+            "genes": "Cd3e;Cd8b1;Il7r;Lck;Ptprc;Zap70"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "AGE-RAGE signaling pathway in diabetic complications",
+            "padj": 0.000798,
+            "count": 7,
+            "genes": "Bcl2;Foxo1;Jun;Smad3;Stat3;Stat5a;Stat5b"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Th17 cell differentiation",
+            "padj": 0.000798,
+            "count": 7,
+            "genes": "Gata3;Hif1a;Jun;Smad3;Stat3;Stat5a;Stat5b"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Hematopoietic cell lineage",
+            "padj": 0.00285,
+            "count": 6,
+            "genes": "Cd2;Cd44;Cd55b;Cd8a;Il7r;Itga4"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Inflammatory bowel disease (IBD)",
+            "padj": 0.00285,
+            "count": 5,
+            "genes": "Il18r1;Il18rap;Jun;Smad3;Stat3"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Measles",
+            "padj": 0.00285,
+            "count": 7,
+            "genes": "Bcl2;Cd28;Jun;Oas2;Stat3;Stat5a;Stat5b"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "T cell receptor signaling pathway",
+            "padj": 0.00285,
+            "count": 6,
+            "genes": "Cd28;Cd8a;Ctla4;Jun;Pdcd1;Ptprc"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Cell adhesion molecules (CAMs)",
+            "padj": 0.0042,
+            "count": 7,
+            "genes": "Cd2;Cd28;Cd8a;Ctla4;Itga4;Pdcd1;Ptprc"
+          },
+          {
+            "method": "kegg",
+            "group": "distal",
+            "term": "Transcriptional misregulation in cancer",
+            "padj": 0.00498,
+            "count": 7,
+            "genes": "Bcl11b;Bcl2a1c;Bcl6;Foxo1;Lyl1;Nr4a3;Traf1"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "Th17 cell differentiation",
+            "padj": 5.54e-18,
+            "count": 22,
+            "genes": "Cd3e;Fos;Gata3;Hif1a;Il21r;Il2rb;Il6ra;Il6st;Jun;Lat;Lck;Nfatc1"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "T cell receptor signaling pathway",
+            "padj": 2.02e-08,
+            "count": 14,
+            "genes": "Cd28;Cd3e;Cd8a;Cd8b1;Ctla4;Fos;Itk;Jun;Lat;Lck;Nfatc1;Pdcd1"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "Th1 and Th2 cell differentiation",
+            "padj": 2.04e-08,
+            "count": 13,
+            "genes": "Cd3e;Fos;Gata3;Il2rb;Jun;Lat;Lck;Nfatc1;Runx3;Stat5a;Stat5b;Tbx21"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "Cytokine-cytokine receptor interaction",
+            "padj": 4.13e-08,
+            "count": 21,
+            "genes": "Ccl5;Cd27;Cx3cr1;Cxcr3;Cxcr5;Fas;Il10ra;Il18r1;Il18rap;Il1rl1;Il1rn;Il21r"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "JAK-STAT signaling pathway",
+            "padj": 5.86e-07,
+            "count": 15,
+            "genes": "Bcl2;Cish;Il10ra;Il21r;Il2rb;Il6ra;Il6st;Il7r;Mcl1;Pim1;Socs1;Socs3"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "Inflammatory bowel disease (IBD)",
+            "padj": 4.88e-06,
+            "count": 9,
+            "genes": "Il18r1;Il18rap;Il21r;Jun;Nfatc1;Rora;Smad3;Stat3;Tbx21"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "AGE-RAGE signaling pathway in diabetic complications",
+            "padj": 7.07e-06,
+            "count": 11,
+            "genes": "Bcl2;Foxo1;Jun;Nfatc1;Pim1;Smad3;Stat3;Stat5a;Stat5b;Tgfbr1;Tgfbr2"
+          },
+          {
+            "method": "kegg",
+            "group": "all",
+            "term": "Primary immunodeficiency",
+            "padj": 1.53e-05,
+            "count": 7,
+            "genes": "Cd3e;Cd8a;Cd8b1;Il7r;Lck;Ptprc;Zap70"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_ALLOGRAFT_REJECTION",
+            "padj": 2.69e-09,
+            "count": 19,
+            "genes": "Ccl5;Cd2;Cd28;Cd3e;Cd8b1;Cxcr3;Ets1;Fas;Gzmb;Hif1a;Il18rap;Il2rb"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_IL2_STAT5_SIGNALING",
+            "padj": 1.27e-06,
+            "count": 16,
+            "genes": "Bcl2;Cd44;Cd48;Cish;Ctla4;Ikzf2;Il10ra;Il18r1;Il2rb;Irf8;Itgae;Ltb"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+            "padj": 1.27e-06,
+            "count": 11,
+            "genes": "Cd38;Cd44;Fas;Il18r1;Il6st;Itga4;Ltb;Pim1;Socs1;Socs3;Stat3"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+            "padj": 4.87e-06,
+            "count": 15,
+            "genes": "Ccl5;Cd44;Cd69;Egr2;Fos;Ier2;Il6st;Il7r;Junb;Klf2;Mcl1;Smad3"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+            "padj": 1.05e-05,
+            "count": 14,
+            "genes": "Ccl5;Cd38;Cd69;Fas;Hif1a;Il10ra;Il2rb;Irf8;Pim1;Socs1;Socs3;Stat3"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_APOPTOSIS",
+            "padj": 0.000402,
+            "count": 11,
+            "genes": "Bcl2l11;Cd2;Cd38;Cd44;Cd69;Fas;Lef1;Mcl1;Satb1;Smad7;Txnip"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_INFLAMMATORY_RESPONSE",
+            "padj": 0.00775,
+            "count": 10,
+            "genes": "Ccl5;Cd48;Cd69;Hif1a;Il10ra;Il18r1;Il18rap;Il2rb;Il7r;Lck"
+          },
+          {
+            "method": "hallmark",
+            "group": "promoter",
+            "term": "HALLMARK_TGF_BETA_SIGNALING",
+            "padj": 0.00809,
+            "count": 5,
+            "genes": "Id3;Junb;Smad3;Smad7;Tgfbr1"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+            "padj": 5.19e-06,
+            "count": 12,
+            "genes": "Bcl6;Cd44;Cd69;Il7r;Jun;Klf2;Mcl1;Nr4a2;Nr4a3;Smad3;Stat5a;Traf1"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_IL2_STAT5_SIGNALING",
+            "padj": 0.00127,
+            "count": 9,
+            "genes": "Bcl2;Cd44;Cd48;Ctla4;Ikzf2;Il18r1;Il1rl1;Itgae;Traf1"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_ALLOGRAFT_REJECTION",
+            "padj": 0.00296,
+            "count": 8,
+            "genes": "Cd2;Cd28;Cd8a;Cxcr3;Hif1a;Il18rap;Prf1;Ptprc"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_APOPTOSIS",
+            "padj": 0.00562,
+            "count": 7,
+            "genes": "Cd2;Cd44;Cd69;Jun;Mcl1;Prf1;Smad7"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+            "padj": 0.00625,
+            "count": 5,
+            "genes": "Cd44;Il18r1;Itga4;Jun;Stat3"
+          },
+          {
+            "method": "hallmark",
+            "group": "distal",
+            "term": "HALLMARK_INFLAMMATORY_RESPONSE",
+            "padj": 0.0117,
+            "count": 7,
+            "genes": "Cd48;Cd69;Hif1a;Il18r1;Il18rap;Il7r;Ly6e"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_ALLOGRAFT_REJECTION",
+            "padj": 2.05e-09,
+            "count": 21,
+            "genes": "Ccl5;Cd2;Cd28;Cd3e;Cd8a;Cd8b1;Cxcr3;Ets1;Fas;Gzmb;Hif1a;Il18rap"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+            "padj": 1.48e-07,
+            "count": 19,
+            "genes": "Bcl6;Ccl5;Cd44;Cd69;Egr2;Fos;Ier2;Il6st;Il7r;Jun;Junb;Klf2"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+            "padj": 1.03e-06,
+            "count": 12,
+            "genes": "Cd38;Cd44;Fas;Il18r1;Il6st;Itga4;Jun;Ltb;Pim1;Socs1;Socs3;Stat3"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_IL2_STAT5_SIGNALING",
+            "padj": 3.3e-06,
+            "count": 17,
+            "genes": "Bcl2;Cd44;Cd48;Cish;Ctla4;Ikzf2;Il10ra;Il18r1;Il1rl1;Il2rb;Irf8;Itgae"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_INTERFERON_GAMMA_RESPONSE",
+            "padj": 4.75e-06,
+            "count": 16,
+            "genes": "Ccl5;Cd38;Cd69;Fas;Hif1a;Il10ra;Il2rb;Irf8;Ly6e;Oas2;Pim1;Socs1"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_APOPTOSIS",
+            "padj": 0.000126,
+            "count": 13,
+            "genes": "Bcl2l11;Cd2;Cd38;Cd44;Cd69;Fas;Jun;Lef1;Mcl1;Prf1;Satb1;Smad7"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_INFLAMMATORY_RESPONSE",
+            "padj": 0.011,
+            "count": 11,
+            "genes": "Ccl5;Cd48;Cd69;Hif1a;Il10ra;Il18r1;Il18rap;Il2rb;Il7r;Lck;Ly6e"
+          },
+          {
+            "method": "hallmark",
+            "group": "all",
+            "term": "HALLMARK_TGF_BETA_SIGNALING",
+            "padj": 0.0195,
+            "count": 5,
+            "genes": "Id3;Junb;Smad3;Smad7;Tgfbr1"
+          }
+        ],
+        "pathway_modules": {
+          "go_bp": [
+            {
+              "module": 1,
+              "lead_term": "GOBP_T_CELL_DIFFERENTIATION",
+              "n_terms": 7,
+              "best_padj": 6.1e-31,
+              "other_terms": "GOBP_REGULATION_OF_HEMOPOIESIS; GOBP_REGULATION_OF_LEUKOCYTE_DIFFERENTIATION; GOBP_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION"
+            },
+            {
+              "module": 2,
+              "lead_term": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+              "n_terms": 7,
+              "best_padj": 9.87e-28,
+              "other_terms": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION; GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION; GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION"
+            },
+            {
+              "module": 3,
+              "lead_term": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
+              "n_terms": 8,
+              "best_padj": 2.45e-24,
+              "other_terms": "GOBP_LEUKOCYTE_CELL_CELL_ADHESION; GOBP_REGULATION_OF_CELL_CELL_ADHESION; GOBP_POSITIVE_REGULATION_OF_CELL_CELL_ADHESION"
+            },
+            {
+              "module": 4,
+              "lead_term": "GOBP_ADAPTIVE_IMMUNE_RESPONSE",
+              "n_terms": 4,
+              "best_padj": 3.07e-20,
+              "other_terms": "GOBP_ADAPTIVE_IMMUNE_RESPONSE_BASED_ON_SOMATIC_RECOMBINATION_OF_IMMUNE_RECEPTORS_BUILT_FROM_IMMUNOGLOBULIN_SUPERFAMILY_DOMAINS; GOBP_LYMPHOCYTE_MEDIATED_IMMUNITY; GOBP_LEUKOCYTE_MEDIATED_IMMUNITY"
+            },
+            {
+              "module": 5,
+              "lead_term": "GOBP_IMMUNE_SYSTEM_DEVELOPMENT",
+              "n_terms": 3,
+              "best_padj": 6.45e-19,
+              "other_terms": "GOBP_B_CELL_ACTIVATION; GOBP_HEMATOPOIETIC_OR_LYMPHOID_ORGAN_DEVELOPMENT"
+            },
+            {
+              "module": 6,
+              "lead_term": "GOBP_REGULATION_OF_LEUKOCYTE_APOPTOTIC_PROCESS",
+              "n_terms": 1,
+              "best_padj": 1.49e-10,
+              "other_terms": ""
+            }
+          ],
+          "kegg": [
+            {
+              "module": 1,
+              "lead_term": "Th17 cell differentiation",
+              "n_terms": 8,
+              "best_padj": 5.54e-18,
+              "other_terms": "Th1 and Th2 cell differentiation; Inflammatory bowel disease (IBD); AGE-RAGE signaling pathway in diabetic complications"
+            },
+            {
+              "module": 2,
+              "lead_term": "Cytokine-cytokine receptor interaction",
+              "n_terms": 1,
+              "best_padj": 9.19e-10,
+              "other_terms": ""
+            },
+            {
+              "module": 3,
+              "lead_term": "T cell receptor signaling pathway",
+              "n_terms": 4,
+              "best_padj": 2.02e-08,
+              "other_terms": "Primary immunodeficiency; Hematopoietic cell lineage; Cell adhesion molecules (CAMs)"
+            },
+            {
+              "module": 4,
+              "lead_term": "JAK-STAT signaling pathway",
+              "n_terms": 5,
+              "best_padj": 8.49e-08,
+              "other_terms": "Measles; Prolactin signaling pathway; MicroRNAs in cancer"
+            },
+            {
+              "module": 5,
+              "lead_term": "Transcriptional misregulation in cancer",
+              "n_terms": 1,
+              "best_padj": 2e-05,
+              "other_terms": ""
+            },
+            {
+              "module": 6,
+              "lead_term": "Colorectal cancer",
+              "n_terms": 4,
+              "best_padj": 7.32e-05,
+              "other_terms": "FoxO signaling pathway; Adherens junction; Gastric cancer"
+            },
+            {
+              "module": 7,
+              "lead_term": "Apoptosis",
+              "n_terms": 5,
+              "best_padj": 0.000491,
+              "other_terms": "Osteoclast differentiation; Chagas disease (American trypanosomiasis); TNF signaling pathway"
+            },
+            {
+              "module": 8,
+              "lead_term": "Natural killer cell mediated cytotoxicity",
+              "n_terms": 2,
+              "best_padj": 0.00138,
+              "other_terms": "NF-kappa B signaling pathway"
+            }
+          ],
+          "hallmark": [
+            {
+              "module": 1,
+              "lead_term": "HALLMARK_ALLOGRAFT_REJECTION",
+              "n_terms": 1,
+              "best_padj": 2.05e-09,
+              "other_terms": ""
+            },
+            {
+              "module": 2,
+              "lead_term": "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+              "n_terms": 1,
+              "best_padj": 1.48e-07,
+              "other_terms": ""
+            },
+            {
+              "module": 3,
+              "lead_term": "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+              "n_terms": 3,
+              "best_padj": 1.03e-06,
+              "other_terms": "HALLMARK_INTERFERON_GAMMA_RESPONSE; HALLMARK_INFLAMMATORY_RESPONSE"
+            },
+            {
+              "module": 4,
+              "lead_term": "HALLMARK_IL2_STAT5_SIGNALING",
+              "n_terms": 1,
+              "best_padj": 1.27e-06,
+              "other_terms": ""
+            },
+            {
+              "module": 5,
+              "lead_term": "HALLMARK_APOPTOSIS",
+              "n_terms": 1,
+              "best_padj": 0.000126,
+              "other_terms": ""
+            },
+            {
+              "module": 6,
+              "lead_term": "HALLMARK_TGF_BETA_SIGNALING",
+              "n_terms": 1,
+              "best_padj": 0.00809,
+              "other_terms": ""
+            },
+            {
+              "module": 7,
+              "lead_term": "HALLMARK_ESTROGEN_RESPONSE_LATE",
+              "n_terms": 2,
+              "best_padj": 0.0172,
+              "other_terms": "HALLMARK_ESTROGEN_RESPONSE_EARLY"
+            }
+          ]
+        },
+        "hub_genes": {
+          "go_bp": [
+            {
+              "gene": "Cd28",
+              "n_pathways": 5
+            },
+            {
+              "gene": "Cd3e",
+              "n_pathways": 5
+            },
+            {
+              "gene": "Lef1",
+              "n_pathways": 5
+            },
+            {
+              "gene": "Ptprc",
+              "n_pathways": 5
+            },
+            {
+              "gene": "Cd44",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Fas",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Gimap5",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Il7r",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Runx1",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Tbx21",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Bcl11b",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Bcl2",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Cd160",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Ctla4",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Foxp1",
+              "n_pathways": 3
+            }
+          ],
+          "kegg": [
+            {
+              "gene": "Il2rb",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Il21r",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Il6ra",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Il6st",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Tgfbr2",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Cd3e",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Fos",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Il10ra",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Il7r",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Jun",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Lat",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Lck",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Nfatc1",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Runx1",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Stat3",
+              "n_pathways": 2
+            }
+          ],
+          "hallmark": [
+            {
+              "gene": "Cd44",
+              "n_pathways": 4
+            },
+            {
+              "gene": "Fas",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Jun",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Ltb",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Socs1",
+              "n_pathways": 3
+            },
+            {
+              "gene": "Ccl5",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Cd2",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Cd38",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Cd69",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Il18r1",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Il2rb",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Il6st",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Irf8",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Mcl1",
+              "n_pathways": 2
+            },
+            {
+              "gene": "Pim1",
+              "n_pathways": 2
+            }
+          ]
+        }
+      },
+      "tables": {
+        "enrichment": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_enrichment.tsv",
+        "network_nodes_go_bp": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_go_bp_nodes.tsv",
+        "network_edges_go_bp": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_go_bp_edges.tsv",
+        "network_nodes_kegg": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_kegg_nodes.tsv",
+        "network_edges_kegg": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_kegg_edges.tsv",
+        "network_nodes_hallmark": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_hallmark_nodes.tsv",
+        "network_edges_hallmark": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_hallmark_edges.tsv"
+      },
+      "figures": {
+        "go_bp": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_enrichment_go_bp_dotplot.pdf",
+        "kegg": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_enrichment_kegg_dotplot.pdf",
+        "hallmark": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_enrichment_hallmark_dotplot.pdf",
+        "map_go_bp": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_go_bp.pdf",
+        "cnet_go_bp": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_cnet_go_bp.pdf",
+        "map_kegg": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_kegg.pdf",
+        "cnet_kegg": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_cnet_kegg.pdf",
+        "map_hallmark": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_network_hallmark.pdf",
+        "cnet_hallmark": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_enrich1_cnet_hallmark.pdf"
+      },
+      "error": null,
+      "warnings": [],
+      "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
+      "elapsed_sec": 7.9,
+      "versions": {
+        "go_bp": "MSigDB m5.go.bp.v2024.1.Mm.symbols.gmt",
+        "kegg": "Enrichr KEGG_2019_Mouse",
+        "hallmark": "MSigDB mh.all.v2024.1.Mm.symbols.gmt"
+      }
+    },
+    "E5": {
+      "id": "E5",
+      "tool": "network_viz",
+      "title": "Pathway network (go_bp, all peaks)",
+      "status": "ok",
+      "params": {},
+      "summary": {
+        "method": "go_bp",
+        "group": "all",
+        "n_input_terms": 2553,
+        "similarity_cutoff": 0.6,
+        "similarity_genes": "hit genes",
+        "n_pathways": 40,
+        "n_edges": 153,
+        "n_clusters": 6,
+        "clusters": [
+          {
+            "cluster": "1",
+            "label": "Leukocyte activation adhesion",
+            "n_pathways": "19",
+            "best_fdr": "2.4500810520169902e-24",
+            "members": "GOBP_REGULATION_OF_T_CELL_ACTIVATION; GOBP_LEUKOCYTE_CELL_CELL_ADHESION; GOBP_REGULATION_OF_HEMOPOIESIS; GOBP_REGULATION_OF_CELL_CELL_ADHESION; GOBP_POSITIVE_REGULATION_OF_CELL_CELL_ADHESION \u2026"
+          },
+          {
+            "cluster": "2",
+            "label": "Alpha beta differentiation",
+            "n_pathways": "6",
+            "best_fdr": "6.104811097822962e-31",
+            "members": "GOBP_T_CELL_DIFFERENTIATION; GOBP_ALPHA_BETA_T_CELL_ACTIVATION; GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION; GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION; GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_DIFFERENTIATION \u2026"
+          },
+          {
+            "cluster": "3",
+            "label": "Leukocyte lymphocyte apoptotic",
+            "n_pathways": "6",
+            "best_fdr": "1.487629245632052e-10",
+            "members": "GOBP_REGULATION_OF_LEUKOCYTE_APOPTOTIC_PROCESS; GOBP_LEUKOCYTE_APOPTOTIC_PROCESS; GOBP_REGULATION_OF_LYMPHOCYTE_APOPTOTIC_PROCESS; GOBP_LYMPHOCYTE_APOPTOTIC_PROCESS; GOBP_NEGATIVE_REGULATION_OF_LYMPHOCYTE_APOPTOTIC_PROCESS \u2026"
+          },
+          {
+            "cluster": "4",
+            "label": "Adaptive immune response",
+            "n_pathways": "4",
+            "best_fdr": "3.074615070743171e-20",
+            "members": "GOBP_ADAPTIVE_IMMUNE_RESPONSE; GOBP_ADAPTIVE_IMMUNE_RESPONSE_BASED_ON_SOMATIC_RECOMBINATION_OF_IMMUNE_RECEPTORS_BUILT_FROM_IMMUNOGLOBULIN_SUPERFAMILY_DOMAINS; GOBP_LYMPHOCYTE_MEDIATED_IMMUNITY; GOBP_LEUKOCYTE_MEDIATED_IMMUNITY"
+          },
+          {
+            "cluster": "5",
+            "label": "Immune system development",
+            "n_pathways": "2",
+            "best_fdr": "6.453374123529596e-19",
+            "members": "GOBP_IMMUNE_SYSTEM_DEVELOPMENT; GOBP_HEMATOPOIETIC_OR_LYMPHOID_ORGAN_DEVELOPMENT"
+          },
+          {
+            "cluster": "6",
+            "label": "Gamma delta t cell activation",
+            "n_pathways": "2",
+            "best_fdr": "1.0626908004007388e-09",
+            "members": "GOBP_GAMMA_DELTA_T_CELL_ACTIVATION; GOBP_REGULATION_OF_GAMMA_DELTA_T_CELL_ACTIVATION"
+          }
+        ],
+        "gene_network": {
+          "type": "cnet",
+          "n_nodes": 95,
+          "n_edges": 373
+        },
+        "interactive": {
+          "pathway_network": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network.html",
+          "gene_network": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/gene_network.html"
+        },
+        "cytoscape": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network.cyjs"
+      },
+      "tables": {
+        "clusters": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network_clusters.csv",
+        "pathway_nodes": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network_nodes.csv",
+        "pathway_edges": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network_edges.csv",
+        "gene_nodes": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/gene_network_nodes.csv"
+      },
+      "figures": {
+        "pathway_network": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/pathway_network.png",
+        "gene_network": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/gene_network.png",
+        "cluster_barplot": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_snv_go_bp_all/cluster_barplot.png"
+      },
+      "error": null,
+      "warnings": [],
+      "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
+      "elapsed_sec": 22.0,
+      "versions": {
+        "SimpNetworkViz": "1.1.0"
+      }
+    },
+    "E6": {
+      "id": "E6",
+      "tool": "pathway_consensus",
+      "title": "Pathway consensus (PathwayAgent)",
+      "status": "skipped",
+      "params": {},
+      "summary": {},
+      "tables": {},
+      "figures": {},
+      "error": "PathwayAgent is not installed (clone https://github.com/helenhuangmath/PathwayAgent next to this repository and run its setup, or set PEAKANNOAGENT_PATHWAYAGENT to its `pathwayagent` command).",
+      "warnings": [],
+      "rationale": "Independent engines on the same gene lists; consensus themes and key genes.",
+      "elapsed_sec": 0.0,
+      "versions": {}
+    },
+    "E7": {
+      "id": "E7",
+      "tool": "find_motifs",
+      "title": "Known-motif enrichment (all peaks)",
+      "status": "ok",
+      "params": {
+        "regions": "all"
+      },
+      "summary": {
+        "backend": "HOMER",
+        "database": "HOMER known motifs",
+        "n_sequences": 200,
+        "n_input_peaks": 200,
+        "selection": "all peaks",
+        "window_bp": 200,
+        "n_significant": 0,
+        "top_motifs": [],
+        "top_nominal": [
+          {
+            "tf": "Elf4",
+            "log2_enrichment": 0.792,
+            "pvalue": 0.001,
+            "padj": 0.3473
+          },
+          {
+            "tf": "Elk1",
+            "log2_enrichment": 1.038,
+            "pvalue": 0.001,
+            "padj": 0.3473
+          },
+          {
+            "tf": "ELF1",
+            "log2_enrichment": 1.016,
+            "pvalue": 0.01,
+            "padj": 0.3473
+          },
+          {
+            "tf": "Hoxa11",
+            "log2_enrichment": 0.433,
+            "pvalue": 0.01,
+            "padj": 0.7338
+          },
+          {
+            "tf": "ETS1",
+            "log2_enrichment": 0.617,
+            "pvalue": 0.01,
+            "padj": 0.8782
+          },
+          {
+            "tf": "HOXB13",
+            "log2_enrichment": 0.625,
+            "pvalue": 0.1,
+            "padj": 0.8782
+          },
+          {
+            "tf": "Pit1",
+            "log2_enrichment": 0.637,
+            "pvalue": 0.1,
+            "padj": 0.8782
+          },
+          {
+            "tf": "RUNX2",
+            "log2_enrichment": 0.663,
+            "pvalue": 0.1,
+            "padj": 0.8782
+          },
+          {
+            "tf": "Ets1-distal",
+            "log2_enrichment": 1.058,
+            "pvalue": 0.1,
+            "padj": 0.8782
+          },
+          {
+            "tf": "ETV1",
+            "log2_enrichment": 0.495,
+            "pvalue": 0.1,
+            "padj": 0.8782
+          }
+        ]
+      },
+      "tables": {
+        "motifs": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_all_motifs_homer.tsv"
+      },
+      "figures": {},
+      "error": null,
+      "warnings": [
+        "No motif passed the adjusted p-value cutoff; top_nominal lists the best motifs by raw p-value (not significant)."
+      ],
+      "rationale": "Known-motif enrichment at peak centres.",
+      "elapsed_sec": 291.8,
+      "versions": {}
+    },
+    "E8": {
+      "id": "E8",
+      "tool": "chipatlas_collect",
+      "title": "ChIP-Atlas co-binding enrichment",
+      "status": "ok",
+      "params": {
+        "wait_minutes": 25.0
+      },
+      "summary": {
+        "request_id": "wabi_chipatlas_2026-1206-0645-24-148-040553",
+        "ready": true,
+        "n_experiments_tested": 13974,
+        "antigen_class": "TFs and others",
+        "cell_class": "All cell types",
+        "regions": "all",
+        "top_antigens": [
+          {
+            "antigen": "Ep300",
+            "best_log10_q": -19.82,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX183951",
+            "best_cell": "Th1 Cells",
+            "n_significant_experiments": 127,
+            "n_experiments": 232,
+            "cells": [
+              "3134",
+              "As4.1",
+              "AtT-20",
+              "B cells",
+              "Brain",
+              "Brown preadipocytes"
+            ]
+          },
+          {
+            "antigen": "Bcl11b",
+            "best_log10_q": -19.72,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX3660779",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 28,
+            "n_experiments": 33,
+            "cells": [
+              "Bone Marrow Cells",
+              "CD4 CD8 double negative cells",
+              "CD4+ T cells",
+              "CD8+ T cells",
+              "Thymocytes",
+              "Thymus"
+            ]
+          },
+          {
+            "antigen": "Hdac2",
+            "best_log10_q": -19.5,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX3660760",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 17,
+            "n_experiments": 35,
+            "cells": [
+              "3T3-L1",
+              "B cells",
+              "Bone Marrow Cells",
+              "Brown adipose tissue",
+              "CD4 CD8 double negative cells",
+              "Scid.adh.2c2"
+            ]
+          },
+          {
+            "antigen": "Nipbl",
+            "best_log10_q": -19.43,
+            "best_fold_enrichment": 71.0,
+            "best_experiment": "SRX8694064",
+            "best_cell": "T cells",
+            "n_significant_experiments": 78,
+            "n_experiments": 92,
+            "cells": [
+              "B cells",
+              "CD4 CD8 double positive cells",
+              "CH12",
+              "CH12F3",
+              "ES cells",
+              "Neutrophils"
+            ]
+          },
+          {
+            "antigen": "Runx1",
+            "best_log10_q": -19.43,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX3195539",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 63,
+            "n_experiments": 93,
+            "cells": [
+              "416B",
+              "B cells",
+              "Bone Marrow Cells",
+              "CD4 CD8 double negative cells",
+              "CD4+ T cells",
+              "EML"
+            ]
+          },
+          {
+            "antigen": "Kdm1a",
+            "best_log10_q": -18.83,
+            "best_fold_enrichment": 69.0,
+            "best_experiment": "SRX3660772",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 27,
+            "n_experiments": 70,
+            "cells": [
+              "3T3-L1",
+              "Bone Marrow Cells",
+              "C2C12",
+              "CD4 CD8 double negative cells",
+              "ES cells",
+              "EpiLC"
+            ]
+          },
+          {
+            "antigen": "Eomes",
+            "best_log10_q": -18.48,
+            "best_fold_enrichment": 68.0,
+            "best_experiment": "SRX4510927",
+            "best_cell": "OT-1",
+            "n_significant_experiments": 9,
+            "n_experiments": 18,
+            "cells": [
+              "Natural killer cells",
+              "OT-1",
+              "Trophoblast stem cells"
+            ]
+          },
+          {
+            "antigen": "Foxp3",
+            "best_log10_q": -18.16,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX2341417",
+            "best_cell": "Treg",
+            "n_significant_experiments": 39,
+            "n_experiments": 64,
+            "cells": [
+              "CD4+ T cells",
+              "Treg",
+              "iTreg",
+              "nTreg"
+            ]
+          },
+          {
+            "antigen": "Cbfb",
+            "best_log10_q": -17.82,
+            "best_fold_enrichment": 66.0,
+            "best_experiment": "SRX2389672",
+            "best_cell": "Thymocytes",
+            "n_significant_experiments": 15,
+            "n_experiments": 17,
+            "cells": [
+              "CD4+ T cells",
+              "CD8+ T cells",
+              "Embryonic liver",
+              "ILC2",
+              "L8057",
+              "Thymocytes"
+            ]
+          },
+          {
+            "antigen": "Smc1a",
+            "best_log10_q": -17.55,
+            "best_fold_enrichment": 65.0,
+            "best_experiment": "SRX7348145",
+            "best_cell": "CD4 CD8 double positive cells",
+            "n_significant_experiments": 51,
+            "n_experiments": 144,
+            "cells": [
+              "AtT-20",
+              "CD4 CD8 double positive cells",
+              "Cerebellum",
+              "Dendritic Cells",
+              "ES cells",
+              "MEF"
+            ]
+          },
+          {
+            "antigen": "Ikzf3",
+            "best_log10_q": -17.55,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX10166889",
+            "best_cell": "Thymocytes",
+            "n_significant_experiments": 8,
+            "n_experiments": 10,
+            "cells": [
+              "Thymocytes"
+            ]
+          },
+          {
+            "antigen": "Kdm6b",
+            "best_log10_q": -17.55,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX621429",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 5,
+            "n_experiments": 9,
+            "cells": [
+              "CD4+ T cells",
+              "Embryonic brains",
+              "Muscle satellite cells"
+            ]
+          },
+          {
+            "antigen": "Rag2",
+            "best_log10_q": -16.3,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX1046541",
+            "best_cell": "Thymocytes",
+            "n_significant_experiments": 9,
+            "n_experiments": 10,
+            "cells": [
+              "B cells",
+              "Thymocytes"
+            ]
+          },
+          {
+            "antigen": "Smarca4",
+            "best_log10_q": -15.66,
+            "best_fold_enrichment": 59.0,
+            "best_experiment": "SRX1815508",
+            "best_cell": "B cells",
+            "n_significant_experiments": 80,
+            "n_experiments": 171,
+            "cells": [
+              "3134",
+              "3617",
+              "Acute myeloid leukemia",
+              "Adipocytes",
+              "B cells",
+              "Brown preadipocytes"
+            ]
+          },
+          {
+            "antigen": "Satb1",
+            "best_log10_q": -15.66,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX13440924",
+            "best_cell": "Thymus",
+            "n_significant_experiments": 16,
+            "n_experiments": 25,
+            "cells": [
+              "CD4+ T cells",
+              "Scid.adh.2c2",
+              "Thymocytes",
+              "Thymus"
+            ]
+          },
+          {
+            "antigen": "Runx3",
+            "best_log10_q": -15.34,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX7554475",
+            "best_cell": "CD8+ T cells",
+            "n_significant_experiments": 14,
+            "n_experiments": 33,
+            "cells": [
+              "CD8+ T cells",
+              "Chondrosarcoma, Mesenchymal",
+              "Dendritic Cells",
+              "Dorsal root ganglia",
+              "ILC2",
+              "Natural killer cells"
+            ]
+          },
+          {
+            "antigen": "Kmt2a",
+            "best_log10_q": -14.98,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX17605403",
+            "best_cell": "Granulocytic-monocytic progenitors",
+            "n_significant_experiments": 23,
+            "n_experiments": 38,
+            "cells": [
+              "B cells",
+              "Granulocytic-monocytic progenitors",
+              "Leukemia",
+              "Monocytes",
+              "Myeloid Progenitor Cells"
+            ]
+          },
+          {
+            "antigen": "Stat4",
+            "best_log10_q": -14.82,
+            "best_fold_enrichment": 30.0,
+            "best_experiment": "SRX7726478",
+            "best_cell": "Natural killer cells",
+            "n_significant_experiments": 10,
+            "n_experiments": 12,
+            "cells": [
+              "CD4+ T cells",
+              "Natural killer cells",
+              "Th1 Cells"
+            ]
+          },
+          {
+            "antigen": "Stat5a",
+            "best_log10_q": -14.65,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX15950931",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 67,
+            "n_experiments": 192,
+            "cells": [
+              "CD4+ T cells",
+              "CD8+ T cells",
+              "Leukemia",
+              "MEF",
+              "Mammary glands",
+              "Monocytes"
+            ]
+          },
+          {
+            "antigen": "Brd9",
+            "best_log10_q": -14.65,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX5689483",
+            "best_cell": "nTreg",
+            "n_significant_experiments": 8,
+            "n_experiments": 26,
+            "cells": [
+              "ES cells",
+              "Macrophages",
+              "Monocytes",
+              "nTreg"
+            ]
+          },
+          {
+            "antigen": "Jund",
+            "best_log10_q": -14.5,
+            "best_fold_enrichment": 29.5,
+            "best_experiment": "SRX172347",
+            "best_cell": "Th17 Cells",
+            "n_significant_experiments": 18,
+            "n_experiments": 32,
+            "cells": [
+              "CD4+ T cells",
+              "CD8+ T cells",
+              "Embryonic brains",
+              "MEF",
+              "MEL",
+              "Macrophages"
+            ]
+          },
+          {
+            "antigen": "Stat3",
+            "best_log10_q": -14.34,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX865031",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 48,
+            "n_experiments": 88,
+            "cells": [
+              "AtT-20",
+              "B cells",
+              "CD4+ T cells",
+              "Cortical oligodendrocyte progenitor",
+              "ES cells",
+              "Hepatocytes"
+            ]
+          },
+          {
+            "antigen": "Kdm2b",
+            "best_log10_q": -14.34,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX22719877",
+            "best_cell": "Leukemia",
+            "n_significant_experiments": 27,
+            "n_experiments": 38,
+            "cells": [
+              "ES cells",
+              "Leukemia",
+              "Trophoblast stem cells",
+              "iPS cells"
+            ]
+          },
+          {
+            "antigen": "Stat2",
+            "best_log10_q": -14.34,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX2647492",
+            "best_cell": "CD4+ T cells",
+            "n_significant_experiments": 9,
+            "n_experiments": 23,
+            "cells": [
+              "CD4+ T cells",
+              "Macrophages"
+            ]
+          },
+          {
+            "antigen": "Mta2",
+            "best_log10_q": -14.34,
+            "best_fold_enrichment": 100.0,
+            "best_experiment": "SRX1205896",
+            "best_cell": "CD4 CD8 double negative cells",
+            "n_significant_experiments": 8,
+            "n_experiments": 17,
+            "cells": [
+              "Bone Marrow Cells",
+              "CD4 CD8 double negative cells",
+              "G1E-ER4+E2",
+              "Scid.adh.2c2"
+            ]
+          }
+        ],
+        "top_experiments": [
+          {
+            "experiment": "SRX183951",
+            "antigen": "Ep300",
+            "cell": "Th1 Cells",
+            "log10_q": -19.823,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "70/200"
+          },
+          {
+            "experiment": "SRX3660779",
+            "antigen": "Bcl11b",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -19.7215,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "69/200"
+          },
+          {
+            "experiment": "SRX3660760",
+            "antigen": "Hdac2",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -19.497,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "68/200"
+          },
+          {
+            "experiment": "SRX3195539",
+            "antigen": "Runx1",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -19.4276,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "67/200"
+          },
+          {
+            "experiment": "SRX3660776",
+            "antigen": "Runx1",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -19.4276,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "67/200"
+          },
+          {
+            "experiment": "SRX2399084",
+            "antigen": "Bcl11b",
+            "cell": "Thymocytes",
+            "log10_q": -19.4276,
+            "fold_enrichment": 71.0,
+            "overlaps_user": "71/200"
+          },
+          {
+            "experiment": "SRX8694064",
+            "antigen": "Nipbl",
+            "cell": "T cells",
+            "log10_q": -19.4276,
+            "fold_enrichment": 71.0,
+            "overlaps_user": "71/200"
+          },
+          {
+            "experiment": "SRX3660780",
+            "antigen": "Bcl11b",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -19.1277,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "66/200"
+          },
+          {
+            "experiment": "SRX3195537",
+            "antigen": "Runx1",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -18.8315,
+            "fold_enrichment": 69.0,
+            "overlaps_user": "69/200"
+          },
+          {
+            "experiment": "SRX3660772",
+            "antigen": "Kdm1a",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -18.8315,
+            "fold_enrichment": 69.0,
+            "overlaps_user": "69/200"
+          },
+          {
+            "experiment": "SRX3660775",
+            "antigen": "Runx1",
+            "cell": "CD4 CD8 double negative cells",
+            "log10_q": -18.8315,
+            "fold_enrichment": 69.0,
+            "overlaps_user": "69/200"
+          },
+          {
+            "experiment": "SRX4510927",
+            "antigen": "Eomes",
+            "cell": "OT-1",
+            "log10_q": -18.4762,
+            "fold_enrichment": 68.0,
+            "overlaps_user": "68/200"
+          },
+          {
+            "experiment": "SRX2341417",
+            "antigen": "Foxp3",
+            "cell": "Treg",
+            "log10_q": -18.1602,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "63/200"
+          },
+          {
+            "experiment": "SRX2341414",
+            "antigen": "Foxp3",
+            "cell": "Treg",
+            "log10_q": -17.8333,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "62/200"
+          },
+          {
+            "experiment": "SRX8694063",
+            "antigen": "Nipbl",
+            "cell": "T cells",
+            "log10_q": -17.8333,
+            "fold_enrichment": 100.0,
+            "overlaps_user": "62/200"
+          }
+        ]
+      },
+      "tables": {
+        "chipatlas": "/work/tmem_200peaks/peakannoagent_fixed/results/tmem_chipatlas_040553.tsv"
+      },
+      "figures": {},
+      "error": null,
+      "warnings": [],
+      "rationale": "Collect public co-binding results.",
+      "elapsed_sec": 3.7,
+      "versions": {}
+    },
+    "E9": {
+      "id": "E9",
+      "tool": "check_expectations",
+      "title": "Positive-control check",
+      "status": "ok",
+      "params": {},
+      "summary": {
+        "genes": [
+          {
+            "gene": "Il7r",
+            "bound": true,
+            "n_peaks": 3,
+            "classes": [
+              "distal",
+              "promoter"
+            ],
+            "min_abs_distance": 0
+          },
+          {
+            "gene": "Sell",
+            "bound": false
+          },
+          {
+            "gene": "Ccr7",
+            "bound": false
+          },
+          {
+            "gene": "Tcf7",
+            "bound": true,
+            "n_peaks": 2,
+            "classes": [
+              "promoter"
+            ],
+            "min_abs_distance": 0
+          },
+          {
+            "gene": "Lef1",
+            "bound": true,
+            "n_peaks": 2,
+            "classes": [
+              "promoter"
+            ],
+            "min_abs_distance": 0
+          },
+          {
+            "gene": "Bcl2",
+            "bound": true,
+            "n_peaks": 3,
+            "classes": [
+              "distal",
+              "promoter"
+            ],
+            "min_abs_distance": 0
+          },
+          {
+            "gene": "Klf2",
+            "bound": true,
+            "n_peaks": 3,
+            "classes": [
+              "distal",
+              "promoter"
+            ],
+            "min_abs_distance": 0
+          },
+          {
+            "gene": "S1pr1",
+            "bound": false
+          }
+        ],
+        "tfs": [],
+        "genes_recovered": "5/8",
+        "tfs_tested": true,
+        "tfs_recovered": "0/0"
+      },
+      "tables": {},
+      "figures": {},
+      "error": null,
+      "warnings": [],
+      "rationale": "Positive controls from the user's known biology.",
+      "elapsed_sec": 0.0,
+      "versions": {}
+    },
+    "E10": {
+      "id": "E10",
+      "tool": "search_literature",
+      "title": "Literature: TITLE_ABS:(\"memory T cells\") AND TITLE_ABS:(Il7r OR Sell OR Ccr7 OR Tcf7)",
+      "status": "ok",
+      "params": {
+        "query": "TITLE_ABS:(\"memory T cells\") AND TITLE_ABS:(Il7r OR Sell OR Ccr7 OR Tcf7)",
+        "max_results": 8
+      },
+      "summary": {
+        "query": "TITLE_ABS:(\"memory T cells\") AND TITLE_ABS:(Il7r OR Sell OR Ccr7 OR Tcf7)",
+        "papers": [
+          {
+            "pmid": "10537110",
+            "id": "PMID:10537110",
+            "title": "Two subsets of memory T lymphocytes with distinct homing potentials and effector functions.",
+            "authors": "Sallusto F, Lenig D, F\u00f6rster R, Lipp M, Lanzavecchia A.",
+            "journal": "Nature",
+            "year": "1999",
+            "doi": "10.1038/44385",
+            "preprint": false,
+            "cited_by": 4527,
+            "abstract": "Naive T lymphocytes travel to T-cell areas of secondary lymphoid organs in search of antigen presented by dendritic cells. Once activated, they proliferate vigorously, generating effector cells that can migrate to B-cell areas or to inflamed tissues. A fraction of primed T lymphocytes persists as circulating memory cells that can confer protection and give, upon secondary challenge, a qualitatively different and quantitatively enhanced response. The nature of the cells that mediate the different facets of immunological memory remains unresolved. Here we show that expression of CCR7, a chemokine receptor that controls homing to secondary lymphoid organs, divides human memory T cells into two functionally distinct subsets. CCR7- memory cells express receptors for migration to inflamed tissues and display immediate effector function. In contrast, CCR7+ memory cells express lymph-node homin\u2026"
+          },
+          {
+            "pmid": "31942071",
+            "id": "PMID:31942071",
+            "title": "Tertiary lymphoid structures improve immunotherapy and survival in melanoma.",
+            "authors": "Cabrita R, Lauss M, Sanna A, Donia M, Skaarup Larsen M, Mitra S, Johansson I, Phung B, Harbst K, Vallon-Christersson J,\u2026",
+            "journal": "Nature",
+            "year": "2020",
+            "doi": "10.1038/s41586-019-1914-8",
+            "preprint": false,
+            "cited_by": 2138,
+            "abstract": "Checkpoint blockade therapies that reactivate tumour-associated T cells can induce durable tumour control and result in the long-term survival of patients with advanced cancers1. Current predictive biomarkers for therapy response include high levels of intratumour immunological activity, a high tumour mutational burden and specific characteristics of the gut microbiota2,3. Although the role of T cells in antitumour responses has thoroughly been studied, other immune cells remain insufficiently explored. Here we use clinical samples of metastatic melanomas to investigate the role of B\u00a0cells in antitumour responses, and find that the co-occurrence of tumour-associated CD8+ T cells and CD20+ B\u00a0cells is associated with improved survival, independently of other clinical variables. Immunofluorescence staining of CXCR5 and CXCL13 in combination with CD20 reveals the formation of tertiary lymph\u2026"
+          },
+          {
+            "pmid": "16371631",
+            "id": "PMID:16371631",
+            "title": "Effector memory T cells, early metastasis, and survival in colorectal cancer.",
+            "authors": "Pag\u00e8s F, Berger A, Camus M, Sanchez-Cabo F, Costes A, Molidor R, Mlecnik B, Kirilovsky A, Nilsson M, Damotte D, Meatchi\u2026",
+            "journal": "The New England journal of medicine",
+            "year": "2005",
+            "doi": "10.1056/nejmoa051424",
+            "preprint": false,
+            "cited_by": 1643,
+            "abstract": "BackgroundThe role of tumor-infiltrating immune cells in the early metastatic invasion of colorectal cancer is unknown.MethodsWe studied pathological signs of early metastatic invasion (venous emboli and lymphatic and perineural invasion) in 959 specimens of resected colorectal cancer. The local immune response within the tumor was studied by flow cytometry (39 tumors), low-density-array real-time polymerase-chain-reaction assay (75 tumors), and tissue microarrays (415 tumors).ResultsUnivariate analysis showed significant differences in disease-free and overall survival according to the presence or absence of histologic signs of early metastatic invasion (PConclusionsSigns of an immune response within colorectal cancers are associated with the absence of pathological evidence of early metastatic invasion and with prolonged survival."
+          },
+          {
+            "pmid": "33958794",
+            "id": "PMID:33958794",
+            "title": "A single-cell map of intratumoral changes during anti-PD1 treatment of patients with breast cancer.",
+            "authors": "Bassez A, Vos H, Van Dyck L, Floris G, Arijs I, Desmedt C, Boeckx B, Vanden Bempt M, Nevelsteen I, Lambein K, Punie K,\u2026",
+            "journal": "Nature medicine",
+            "year": "2021",
+            "doi": "10.1038/s41591-021-01323-8",
+            "preprint": false,
+            "cited_by": 810,
+            "abstract": "Immune-checkpoint blockade (ICB) combined with neoadjuvant chemotherapy improves pathological complete response in breast cancer. To understand why only a subset of tumors respond to ICB, patients with hormone receptor-positive or triple-negative breast cancer were treated with anti-PD1 before surgery. Paired pre- versus on-treatment biopsies from treatment-naive patients receiving anti-PD1 (n\u2009=\u200929) or patients receiving neoadjuvant chemotherapy before anti-PD1 (n\u2009=\u200911) were subjected to single-cell transcriptome, T cell receptor and proteome profiling. One-third of tumors contained PD1-expressing T cells, which clonally expanded upon anti-PD1 treatment, irrespective of tumor subtype. Expansion mainly involved CD8+ T cells with pronounced expression of cytotoxic-activity (PRF1, GZMB), immune-cell homing (CXCL13) and exhaustion markers (HAVCR2, LAG3), and CD4+ T cells characterized by ex\u2026"
+          },
+          {
+            "pmid": "11242051",
+            "id": "PMID:11242051",
+            "title": "Skewed maturation of memory HIV-specific CD8 T lymphocytes.",
+            "authors": "Champagne P, Ogg GS, King AS, Knabenhans C, Ellefsen K, Nobile M, Appay V, Rizzardi GP, Fleury S, Lipp M, F\u00f6rster R, Ro\u2026",
+            "journal": "Nature",
+            "year": "2001",
+            "doi": "10.1038/35065118",
+            "preprint": false,
+            "cited_by": 744,
+            "abstract": "Understanding the lineage differentiation of memory T cells is a central question in immunology. We investigated this issue by analysing the expression of the chemokine receptor CCR7, which defines distinct subsets of naive and memory T lymphocytes with different homing and effector capacities and antiviral immune responses to HIV and cytomegalovirus. Ex vivo analysis of the expression of CD45RA and CCR7 antigens, together with in vitro analysis of the cell-division capacity of different memory CD8+ T-cell populations, identified four subsets of HIV- and CMV-specific CD8+ T lymphocytes, and indicated the following lineage differentiation pattern: CD45RA+ CCR7+ --> CD45RA- CCR7+ --> CD45RA- CCR7- --> CD45RA+ CCR7-. Here we demonstrate through analysis of cell division (predominantly restricted to the CCR7+ CD8+ T-cell subsets) that the differentiation of antigen-specific CD8+ T cells is\u2026"
+          },
+          {
+            "pmid": "12165524",
+            "id": "PMID:12165524",
+            "title": "Cytomegalovirus seropositivity drives the CD8 T cell repertoire toward greater clonality in healthy elderly individuals.",
+            "authors": "Khan N, Shariff N, Cobbold M, Bruton R, Ainsworth JA, Sinclair AJ, Nayak L, Moss PA.",
+            "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+            "year": "2002",
+            "doi": "10.4049/jimmunol.169.4.1984",
+            "preprint": false,
+            "cited_by": 549,
+            "abstract": "The deterioration in immune function with aging is thought to make a major contribution to the increased morbidity and mortality from infectious disease in old age. One aspect of immune senescence is the reduction in CD8 T cell repertoire as due to the accumulation of oligoclonal, memory T cells and a reduction in the naive T cell pool. CD8 T cell clonal expansions accumulate with age, but their antigenic specificity remains unknown. In this study, we show that in elderly individuals seropositivity for human CMV leads to the development of oligoclonal populations of CMV-specific CTL that can constitute up to one-quarter of the total CD8 T cell population. Furthermore, CMV-specific CTL have a highly polarized membrane phenotype that is typical of effector memory cells (CD28(-), CD57(+), CCR7(-)). TCR analyses show that CMV-specific CTL have highly restricted clonality with greater restri\u2026"
+          },
+          {
+            "pmid": "25787765",
+            "id": "PMID:25787765",
+            "title": "Human skin is protected by four functionally and phenotypically discrete populations of resident and recirculating memory T cells.",
+            "authors": "Watanabe R, Gehad A, Yang C, Scott LL, Teague JE, Schlapbach C, Elco CP, Huang V, Matos TR, Kupper TS, Clark RA.",
+            "journal": "Science translational medicine",
+            "year": "2015",
+            "doi": "10.1126/scitranslmed.3010302",
+            "preprint": false,
+            "cited_by": 480,
+            "abstract": "The skin of an adult human contains about 20 billion memory T cells. Epithelial barrier tissues are infiltrated by a combination of resident and recirculating T cells in mice, but the relative proportions and functional activities of resident versus recirculating T cells have not been evaluated in human skin. We discriminated resident from recirculating T cells in human-engrafted mice and lymphoma patients using alemtuzumab, a medication that depletes recirculating T cells from skin, and then analyzed these T cell populations in healthy human skin. All nonrecirculating resident memory T cells (TRM) expressed CD69, but most were CD4(+), CD103(-), and located in the dermis, in contrast to studies in mice. Both CD4(+) and CD8(+) CD103(+) TRM were enriched in the epidermis, had potent effector functions, and had a limited proliferative capacity compared to CD103(-) TRM. TRM of both types ha\u2026"
+          },
+          {
+            "pmid": "17088564",
+            "id": "PMID:17088564",
+            "title": "Kv1.3 channels are a therapeutic target for T cell-mediated autoimmune diseases.",
+            "authors": "Beeton C, Wulff H, Standifer NE, Azam P, Mullen KM, Pennington MW, Kolski-Andreaco A, Wei E, Grino A, Counts DR, Wang P\u2026",
+            "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+            "year": "2006",
+            "doi": "10.1073/pnas.0605136103",
+            "preprint": false,
+            "cited_by": 460,
+            "abstract": "Autoreactive memory T lymphocytes are implicated in the pathogenesis of autoimmune diseases. Here we demonstrate that disease-associated autoreactive T cells from patients with type-1 diabetes mellitus or rheumatoid arthritis (RA) are mainly CD4+ CCR7- CD45RA- effector memory T cells (T(EM) cells) with elevated Kv1.3 potassium channel expression. In contrast, T cells with other antigen specificities from these patients, or autoreactive T cells from healthy individuals and disease controls, express low levels of Kv1.3 and are predominantly na\u00efve or central-memory (T(CM)) cells. In T(EM) cells, Kv1.3 traffics to the immunological synapse during antigen presentation where it colocalizes with Kvbeta2, SAP97, ZIP, p56(lck), and CD4. Although Kv1.3 inhibitors [ShK(L5)-amide (SL5) and PAP1] do not prevent immunological synapse formation, they suppress Ca2+-signaling, cytokine production, and p\u2026"
+          }
+        ],
+        "note": "Cite papers as [PMID:n]. Only claims supported by these abstracts may be cited."
+      },
+      "tables": {},
+      "figures": {},
+      "error": null,
+      "warnings": [],
+      "rationale": "Most-cited papers on these factors in this cell type.",
+      "elapsed_sec": 1.2,
+      "versions": {}
+    },
+    "E11": {
+      "id": "E11",
+      "tool": "search_geo",
+      "title": "GEO datasets: Il7r memory T cells",
+      "status": "ok",
+      "params": {
+        "query": "Il7r memory T cells",
+        "max_results": 8
+      },
+      "summary": {
+        "query": "Il7r memory T cells",
+        "datasets": [],
+        "note": "Cite datasets by accession, e.g. [GSE12345]."
+      },
+      "tables": {},
+      "figures": {},
+      "error": null,
+      "warnings": [],
+      "rationale": "Comparable public datasets.",
+      "elapsed_sec": 0.1,
+      "versions": {}
+    }
+  },
+  "references": {
+    "PMID:10537110": {
+      "pmid": "10537110",
+      "id": "PMID:10537110",
+      "title": "Two subsets of memory T lymphocytes with distinct homing potentials and effector functions.",
+      "authors": "Sallusto F, Lenig D, F\u00f6rster R, Lipp M, Lanzavecchia A.",
+      "journal": "Nature",
+      "year": "1999",
+      "doi": "10.1038/44385",
+      "preprint": false,
+      "cited_by": 4527,
+      "abstract": "Naive T lymphocytes travel to T-cell areas of secondary lymphoid organs in search of antigen presented by dendritic cells. Once activated, they proliferate vigorously, generating effector cells that can migrate to B-cell areas or to inflamed tissues. A fraction of primed T lymphocytes persists as circulating memory cells that can confer protection and give, upon secondary challenge, a qualitatively different and quantitatively enhanced response. The nature of the cells that mediate the different facets of immunological memory remains unresolved. Here we show that expression of CCR7, a chemokine receptor that controls homing to secondary lymphoid organs, divides human memory T cells into two functionally distinct subsets. CCR7- memory cells express receptors for migration to inflamed tissues and display immediate effector function. In contrast, CCR7+ memory cells express lymph-node homin\u2026"
+    },
+    "PMID:31942071": {
+      "pmid": "31942071",
+      "id": "PMID:31942071",
+      "title": "Tertiary lymphoid structures improve immunotherapy and survival in melanoma.",
+      "authors": "Cabrita R, Lauss M, Sanna A, Donia M, Skaarup Larsen M, Mitra S, Johansson I, Phung B, Harbst K, Vallon-Christersson J,\u2026",
+      "journal": "Nature",
+      "year": "2020",
+      "doi": "10.1038/s41586-019-1914-8",
+      "preprint": false,
+      "cited_by": 2138,
+      "abstract": "Checkpoint blockade therapies that reactivate tumour-associated T cells can induce durable tumour control and result in the long-term survival of patients with advanced cancers1. Current predictive biomarkers for therapy response include high levels of intratumour immunological activity, a high tumour mutational burden and specific characteristics of the gut microbiota2,3. Although the role of T cells in antitumour responses has thoroughly been studied, other immune cells remain insufficiently explored. Here we use clinical samples of metastatic melanomas to investigate the role of B\u00a0cells in antitumour responses, and find that the co-occurrence of tumour-associated CD8+ T cells and CD20+ B\u00a0cells is associated with improved survival, independently of other clinical variables. Immunofluorescence staining of CXCR5 and CXCL13 in combination with CD20 reveals the formation of tertiary lymph\u2026"
+    },
+    "PMID:16371631": {
+      "pmid": "16371631",
+      "id": "PMID:16371631",
+      "title": "Effector memory T cells, early metastasis, and survival in colorectal cancer.",
+      "authors": "Pag\u00e8s F, Berger A, Camus M, Sanchez-Cabo F, Costes A, Molidor R, Mlecnik B, Kirilovsky A, Nilsson M, Damotte D, Meatchi\u2026",
+      "journal": "The New England journal of medicine",
+      "year": "2005",
+      "doi": "10.1056/nejmoa051424",
+      "preprint": false,
+      "cited_by": 1643,
+      "abstract": "BackgroundThe role of tumor-infiltrating immune cells in the early metastatic invasion of colorectal cancer is unknown.MethodsWe studied pathological signs of early metastatic invasion (venous emboli and lymphatic and perineural invasion) in 959 specimens of resected colorectal cancer. The local immune response within the tumor was studied by flow cytometry (39 tumors), low-density-array real-time polymerase-chain-reaction assay (75 tumors), and tissue microarrays (415 tumors).ResultsUnivariate analysis showed significant differences in disease-free and overall survival according to the presence or absence of histologic signs of early metastatic invasion (PConclusionsSigns of an immune response within colorectal cancers are associated with the absence of pathological evidence of early metastatic invasion and with prolonged survival."
+    },
+    "PMID:33958794": {
+      "pmid": "33958794",
+      "id": "PMID:33958794",
+      "title": "A single-cell map of intratumoral changes during anti-PD1 treatment of patients with breast cancer.",
+      "authors": "Bassez A, Vos H, Van Dyck L, Floris G, Arijs I, Desmedt C, Boeckx B, Vanden Bempt M, Nevelsteen I, Lambein K, Punie K,\u2026",
+      "journal": "Nature medicine",
+      "year": "2021",
+      "doi": "10.1038/s41591-021-01323-8",
+      "preprint": false,
+      "cited_by": 810,
+      "abstract": "Immune-checkpoint blockade (ICB) combined with neoadjuvant chemotherapy improves pathological complete response in breast cancer. To understand why only a subset of tumors respond to ICB, patients with hormone receptor-positive or triple-negative breast cancer were treated with anti-PD1 before surgery. Paired pre- versus on-treatment biopsies from treatment-naive patients receiving anti-PD1 (n\u2009=\u200929) or patients receiving neoadjuvant chemotherapy before anti-PD1 (n\u2009=\u200911) were subjected to single-cell transcriptome, T cell receptor and proteome profiling. One-third of tumors contained PD1-expressing T cells, which clonally expanded upon anti-PD1 treatment, irrespective of tumor subtype. Expansion mainly involved CD8+ T cells with pronounced expression of cytotoxic-activity (PRF1, GZMB), immune-cell homing (CXCL13) and exhaustion markers (HAVCR2, LAG3), and CD4+ T cells characterized by ex\u2026"
+    },
+    "PMID:11242051": {
+      "pmid": "11242051",
+      "id": "PMID:11242051",
+      "title": "Skewed maturation of memory HIV-specific CD8 T lymphocytes.",
+      "authors": "Champagne P, Ogg GS, King AS, Knabenhans C, Ellefsen K, Nobile M, Appay V, Rizzardi GP, Fleury S, Lipp M, F\u00f6rster R, Ro\u2026",
+      "journal": "Nature",
+      "year": "2001",
+      "doi": "10.1038/35065118",
+      "preprint": false,
+      "cited_by": 744,
+      "abstract": "Understanding the lineage differentiation of memory T cells is a central question in immunology. We investigated this issue by analysing the expression of the chemokine receptor CCR7, which defines distinct subsets of naive and memory T lymphocytes with different homing and effector capacities and antiviral immune responses to HIV and cytomegalovirus. Ex vivo analysis of the expression of CD45RA and CCR7 antigens, together with in vitro analysis of the cell-division capacity of different memory CD8+ T-cell populations, identified four subsets of HIV- and CMV-specific CD8+ T lymphocytes, and indicated the following lineage differentiation pattern: CD45RA+ CCR7+ --> CD45RA- CCR7+ --> CD45RA- CCR7- --> CD45RA+ CCR7-. Here we demonstrate through analysis of cell division (predominantly restricted to the CCR7+ CD8+ T-cell subsets) that the differentiation of antigen-specific CD8+ T cells is\u2026"
+    },
+    "PMID:12165524": {
+      "pmid": "12165524",
+      "id": "PMID:12165524",
+      "title": "Cytomegalovirus seropositivity drives the CD8 T cell repertoire toward greater clonality in healthy elderly individuals.",
+      "authors": "Khan N, Shariff N, Cobbold M, Bruton R, Ainsworth JA, Sinclair AJ, Nayak L, Moss PA.",
+      "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+      "year": "2002",
+      "doi": "10.4049/jimmunol.169.4.1984",
+      "preprint": false,
+      "cited_by": 549,
+      "abstract": "The deterioration in immune function with aging is thought to make a major contribution to the increased morbidity and mortality from infectious disease in old age. One aspect of immune senescence is the reduction in CD8 T cell repertoire as due to the accumulation of oligoclonal, memory T cells and a reduction in the naive T cell pool. CD8 T cell clonal expansions accumulate with age, but their antigenic specificity remains unknown. In this study, we show that in elderly individuals seropositivity for human CMV leads to the development of oligoclonal populations of CMV-specific CTL that can constitute up to one-quarter of the total CD8 T cell population. Furthermore, CMV-specific CTL have a highly polarized membrane phenotype that is typical of effector memory cells (CD28(-), CD57(+), CCR7(-)). TCR analyses show that CMV-specific CTL have highly restricted clonality with greater restri\u2026"
+    },
+    "PMID:25787765": {
+      "pmid": "25787765",
+      "id": "PMID:25787765",
+      "title": "Human skin is protected by four functionally and phenotypically discrete populations of resident and recirculating memory T cells.",
+      "authors": "Watanabe R, Gehad A, Yang C, Scott LL, Teague JE, Schlapbach C, Elco CP, Huang V, Matos TR, Kupper TS, Clark RA.",
+      "journal": "Science translational medicine",
+      "year": "2015",
+      "doi": "10.1126/scitranslmed.3010302",
+      "preprint": false,
+      "cited_by": 480,
+      "abstract": "The skin of an adult human contains about 20 billion memory T cells. Epithelial barrier tissues are infiltrated by a combination of resident and recirculating T cells in mice, but the relative proportions and functional activities of resident versus recirculating T cells have not been evaluated in human skin. We discriminated resident from recirculating T cells in human-engrafted mice and lymphoma patients using alemtuzumab, a medication that depletes recirculating T cells from skin, and then analyzed these T cell populations in healthy human skin. All nonrecirculating resident memory T cells (TRM) expressed CD69, but most were CD4(+), CD103(-), and located in the dermis, in contrast to studies in mice. Both CD4(+) and CD8(+) CD103(+) TRM were enriched in the epidermis, had potent effector functions, and had a limited proliferative capacity compared to CD103(-) TRM. TRM of both types ha\u2026"
+    },
+    "PMID:17088564": {
+      "pmid": "17088564",
+      "id": "PMID:17088564",
+      "title": "Kv1.3 channels are a therapeutic target for T cell-mediated autoimmune diseases.",
+      "authors": "Beeton C, Wulff H, Standifer NE, Azam P, Mullen KM, Pennington MW, Kolski-Andreaco A, Wei E, Grino A, Counts DR, Wang P\u2026",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": "2006",
+      "doi": "10.1073/pnas.0605136103",
+      "preprint": false,
+      "cited_by": 460,
+      "abstract": "Autoreactive memory T lymphocytes are implicated in the pathogenesis of autoimmune diseases. Here we demonstrate that disease-associated autoreactive T cells from patients with type-1 diabetes mellitus or rheumatoid arthritis (RA) are mainly CD4+ CCR7- CD45RA- effector memory T cells (T(EM) cells) with elevated Kv1.3 potassium channel expression. In contrast, T cells with other antigen specificities from these patients, or autoreactive T cells from healthy individuals and disease controls, express low levels of Kv1.3 and are predominantly na\u00efve or central-memory (T(CM)) cells. In T(EM) cells, Kv1.3 traffics to the immunological synapse during antigen presentation where it colocalizes with Kvbeta2, SAP97, ZIP, p56(lck), and CD4. Although Kv1.3 inhibitors [ShK(L5)-amide (SL5) and PAP1] do not prevent immunological synapse formation, they suppress Ca2+-signaling, cytokine production, and p\u2026"
+    }
+  },
+  "datasets": {
+    "SRX183951": {
+      "antigen": "Ep300",
+      "cell": "Th1 Cells",
+      "url": "https://chip-atlas.org/view?id=SRX183951"
+    },
+    "SRX3660779": {
+      "antigen": "Bcl11b",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660779"
+    },
+    "SRX3660760": {
+      "antigen": "Hdac2",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660760"
+    },
+    "SRX3195539": {
+      "antigen": "Runx1",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3195539"
+    },
+    "SRX3660776": {
+      "antigen": "Runx1",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660776"
+    },
+    "SRX2399084": {
+      "antigen": "Bcl11b",
+      "cell": "Thymocytes",
+      "url": "https://chip-atlas.org/view?id=SRX2399084"
+    },
+    "SRX8694064": {
+      "antigen": "Nipbl",
+      "cell": "T cells",
+      "url": "https://chip-atlas.org/view?id=SRX8694064"
+    },
+    "SRX3660780": {
+      "antigen": "Bcl11b",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660780"
+    },
+    "SRX3195537": {
+      "antigen": "Runx1",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3195537"
+    },
+    "SRX3660772": {
+      "antigen": "Kdm1a",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660772"
+    },
+    "SRX3660775": {
+      "antigen": "Runx1",
+      "cell": "CD4 CD8 double negative cells",
+      "url": "https://chip-atlas.org/view?id=SRX3660775"
+    },
+    "SRX4510927": {
+      "antigen": "Eomes",
+      "cell": "OT-1",
+      "url": "https://chip-atlas.org/view?id=SRX4510927"
+    },
+    "SRX2341417": {
+      "antigen": "Foxp3",
+      "cell": "Treg",
+      "url": "https://chip-atlas.org/view?id=SRX2341417"
+    },
+    "SRX2341414": {
+      "antigen": "Foxp3",
+      "cell": "Treg",
+      "url": "https://chip-atlas.org/view?id=SRX2341414"
+    },
+    "SRX8694063": {
+      "antigen": "Nipbl",
+      "cell": "T cells",
+      "url": "https://chip-atlas.org/view?id=SRX8694063"
+    }
+  },
+  "trace": [
+    {
+      "evidence": "E1",
+      "tool": "peak_qc",
+      "status": "ok",
+      "rationale": "Baseline QC and cleaning before annotation.",
+      "time": "16:45:20"
+    },
+    {
+      "evidence": "E2",
+      "tool": "annotate_peaks",
+      "status": "ok",
+      "rationale": "Default annotation (-2000/+500 bp promoter window).",
+      "time": "16:45:23"
+    },
+    {
+      "evidence": "E3",
+      "tool": "chipatlas_submit",
+      "status": "ok",
+      "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
+      "time": "16:45:24"
+    },
+    {
+      "evidence": "E4",
+      "tool": "enrich_pathways",
+      "status": "ok",
+      "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
+      "time": "16:45:32"
+    },
+    {
+      "evidence": "E5",
+      "tool": "network_viz",
+      "status": "ok",
+      "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
+      "time": "16:45:54"
+    },
+    {
+      "evidence": "E6",
+      "tool": "pathway_consensus",
+      "status": "skipped",
+      "rationale": "Independent engines on the same gene lists; consensus themes and key genes.",
+      "time": "16:45:54"
+    },
+    {
+      "evidence": "E7",
+      "tool": "find_motifs",
+      "status": "ok",
+      "rationale": "Known-motif enrichment at peak centres.",
+      "time": "16:50:46"
+    },
+    {
+      "evidence": "E8",
+      "tool": "chipatlas_collect",
+      "status": "ok",
+      "rationale": "Collect public co-binding results.",
+      "time": "16:50:49"
+    },
+    {
+      "evidence": "E9",
+      "tool": "check_expectations",
+      "status": "ok",
+      "rationale": "Positive controls from the user's known biology.",
+      "time": "16:50:49"
+    },
+    {
+      "evidence": "E10",
+      "tool": "search_literature",
+      "status": "ok",
+      "rationale": "Most-cited papers on these factors in this cell type.",
+      "time": "16:50:51"
+    },
+    {
+      "evidence": "E11",
+      "tool": "search_geo",
+      "status": "ok",
+      "rationale": "Comparable public datasets.",
+      "time": "16:50:51"
+    }
+  ]
+}

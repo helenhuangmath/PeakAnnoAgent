@@ -1,4 +1,4 @@
-"""Command line: `peakanno-agent run|check|tools|web`."""
+"""Command line: `peakanno-agent run|annotate|check|login|tools|web`."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import argparse
 import json
 from pathlib import Path
 import os
-import shutil
 import sys
 
 from .config import CREDENTIALS_HELP, DEFAULT_MODEL, anthropic_credentials,SUPPORTED_GENOMES, RunConfig, build_biology, load_biology_file
@@ -86,6 +85,13 @@ def build_parser() -> argparse.ArgumentParser:
     chk.add_argument("--genome", default="mm10")
     chk.add_argument("--offline", action="store_true", help="Check local dependencies without contacting public services.")
 
+    login = sub.add_parser("login", help="Sign in to the Claude API with the browser (for agent mode and the "
+                                         "chat). No API key to copy.")
+    login.add_argument("--no-browser", action="store_true",
+                       help="Print the sign-in address instead of opening a browser (remote machines)")
+    login.add_argument("--yes", action="store_true",
+                       help="Download Anthropic's sign-in helper without asking, when it is not installed")
+
     sub.add_parser("tools", help="List the agent's tools.")
 
     web = sub.add_parser("web", help="Start the web app: submit runs, watch progress, search results, chat.")
@@ -118,6 +124,10 @@ def cmd_run(args) -> int:
             print("Agent mode needs the Anthropic SDK: pip install 'peakannoagent[agent]' (or use --no-llm).",
                   file=sys.stderr)
             return 2
+        if anthropic_credentials() is None and sys.stdin.isatty() and sys.stderr.isatty():
+            answer = input("Agent mode needs a Claude API sign-in. Sign in with the browser now? [Y/n] ")
+            if answer.strip().lower() in ("", "y", "yes"):
+                sign_in(no_browser=False, assume_yes=False)
         if anthropic_credentials() is None:
             # stop before any work: without credentials the agent cannot start, and the fallback
             # (the fixed plan) is not what the user asked for
@@ -175,8 +185,10 @@ def cmd_check(args) -> int:
         print(f"anthropic SDK: {anthropic.__version__}")
     except ImportError:
         print("anthropic SDK: not installed (needed for agent mode; --no-llm works without it)")
-    print(f"ant CLI: {'found' if shutil.which('ant') else 'not found'}; "
-          f"Anthropic credentials: {anthropic_credentials() or 'none (run `ant auth login` or set ANTHROPIC_API_KEY)'}")
+    from .signin import find_ant
+    print(f"Sign-in helper (ant): {find_ant() or 'not installed (`peakanno-agent login` offers to download it)'}")
+    print(f"Anthropic credentials: "
+          f"{anthropic_credentials() or 'none (run `peakanno-agent login` or set ANTHROPIC_API_KEY)'}")
     if args.offline:
         return 0 if ready else 1
     from .http import get_text
@@ -189,6 +201,38 @@ def cmd_check(args) -> int:
         except Exception as err:
             print(f"{name}: unreachable ({err})")
     return 0 if ready else 1
+
+
+def sign_in(no_browser: bool, assume_yes: bool) -> int:
+    """Browser sign-in with Anthropic's `ant`, downloading it first when the user agrees."""
+    from . import signin
+    ant = signin.find_ant()
+    if ant is None:
+        if not assume_yes:
+            if not sys.stdin.isatty():
+                print("The sign-in needs Anthropic's `ant` program, which is not installed. Run "
+                      "`peakanno-agent login --yes` to download it, or set ANTHROPIC_API_KEY.", file=sys.stderr)
+                return 2
+            answer = input(f"The sign-in uses Anthropic's `ant` program, which is not installed. Download it "
+                           f"(about 15 MB, from {signin.HELPER_SOURCE}) into the PeakAnnoAgent cache? [Y/n] ")
+            if answer.strip().lower() not in ("", "y", "yes"):
+                print("Nothing was downloaded.", file=sys.stderr)
+                return 2
+        ant = signin.install_ant(lambda msg: print(msg, file=sys.stderr))
+    code = signin.login_in_terminal(ant, no_browser=no_browser)
+    found = anthropic_credentials()
+    if code == 0 and found:
+        print(f"Signed in: {found}. Agent mode and the chat are ready.", file=sys.stderr)
+        return 0
+    print("The sign-in did not finish. Run `peakanno-agent login` again, or set ANTHROPIC_API_KEY.", file=sys.stderr)
+    return code or 1
+
+
+def cmd_login(args) -> int:
+    if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        print("Note: ANTHROPIC_API_KEY (or ANTHROPIC_AUTH_TOKEN) is set and takes priority over a browser "
+              "sign-in. Unset it to use the sign-in.", file=sys.stderr)
+    return sign_in(no_browser=args.no_browser, assume_yes=args.yes)
 
 
 def cmd_tools(_args) -> int:
@@ -212,7 +256,8 @@ def cmd_web(args) -> int:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return {"run": cmd_run, "annotate": cmd_annotate, "check": cmd_check, "tools": cmd_tools, "web": cmd_web}[args.command](args)
+        return {"run": cmd_run, "annotate": cmd_annotate, "check": cmd_check, "login": cmd_login,
+                "tools": cmd_tools, "web": cmd_web}[args.command](args)
     except (FileNotFoundError, ValueError, RuntimeError, json.JSONDecodeError) as err:
         print(f"error: {err}", file=sys.stderr)
         return 2

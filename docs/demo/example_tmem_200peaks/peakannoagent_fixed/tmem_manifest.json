@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "0-based-half-open",
+  "version": "1.2.0",
+  "status": "success",
+  "required_steps": [
+    "peak_qc",
+    "annotate_peaks",
+    "enrich_pathways",
+    "find_motifs"
+  ],
+  "missing_steps": [],
+  "unsuccessful_steps": [],
+  "reasons": [],
+  "inputs": {
+    "peaks": {
+      "path": "/work/tmem_200peaks/input/tmem_peaks_mm10.bed",
+      "bytes": 8573,
+      "sha256": "d26cf07a09cd3583bd1154aa5cd2eed7e131df494cb41be6b46a471d17ae0834"
+    }
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-117-generic-x86_64-with-glibc2.39",
+    "tools": {
+      "E2": {
+        "annotation": "gencode.vM25.basic"
+      },
+      "E4": {
+        "go_bp": "MSigDB m5.go.bp.v2024.1.Mm.symbols.gmt",
+        "kegg": "Enrichr KEGG_2019_Mouse",
+        "hallmark": "MSigDB mh.all.v2024.1.Mm.symbols.gmt"
+      },
+      "E5": {
+        "SimpNetworkViz": "1.1.0"
+      }
+    }
+  },
+  "config": {
+    "peaks": "/work/tmem_200peaks/input/tmem_peaks_mm10.bed",
+    "genome": "mm10",
+    "out_dir": "/work/tmem_200peaks/peakannoagent_fixed",
+    "prefix": "tmem",
+    "biology": {
+      "description": "200 test peaks: promoter and distal peaks placed near memory T cell genes, plus 30 background peaks.",
+      "assay": "",
+      "target": "",
+      "cell_type": "memory T cells",
+      "condition": "",
+      "expected_genes": [
+        "Il7r",
+        "Sell",
+        "Ccr7",
+        "Tcf7",
+        "Lef1",
+        "Bcl2",
+        "Klf2",
+        "S1pr1"
+      ],
+      "expected_tfs": [],
+      "custom_gmt": null,
+      "rnaseq": null
+    },
+    "blacklist": null,
+    "reference": "gencode",
+    "gtf": null,
+    "palette": "chippeakanno",
+    "keep_previews": false,
+    "offline": false,
+    "use_llm": false,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "max_turns": 40,
+    "chipatlas_wait_min": 25.0,
+    "promoter_upstream": null,
+    "promoter_downstream": null,
+    "downstream_bp": null,
+    "distal_max_distance": null,
+    "started_at": "2026-12-05T16:45:17"
+  },
+  "finished_at": "2026-12-05T16:50:51",
+  "report": "/work/tmem_200peaks/peakannoagent_fixed/tmem_report.html",
+  "unverified_citations": [],
+  "narrative": null,
+  "llm_usage": null,
+  "agent_error": null,
+  "fixed_plan_fallback": false,
+  "steps": [
+    {
+      "evidence": "E1",
+      "tool": "peak_qc",
+      "status": "ok",
+      "rationale": "Baseline QC and cleaning before annotation.",
+      "time": "16:45:20"
+    },
+    {
+      "evidence": "E2",
+      "tool": "annotate_peaks",
+      "status": "ok",
+      "rationale": "Default annotation (-2000/+500 bp promoter window).",
+      "time": "16:45:23"
+    },
+    {
+      "evidence": "E3",
+      "tool": "chipatlas_submit",
+      "status": "ok",
+      "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
+      "time": "16:45:24"
+    },
+    {
+      "evidence": "E4",
+      "tool": "enrich_pathways",
+      "status": "ok",
+      "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
+      "time": "16:45:32"
+    },
+    {
+      "evidence": "E5",
+      "tool": "network_viz",
+      "status": "ok",
+      "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
+      "time": "16:45:54"
+    },
+    {
+      "evidence": "E6",
+      "tool": "pathway_consensus",
+      "status": "skipped",
+      "rationale": "Independent engines on the same gene lists; consensus themes and key genes.",
+      "time": "16:45:54"
+    },
+    {
+      "evidence": "E7",
+      "tool": "find_motifs",
+      "status": "ok",
+      "rationale": "Known-motif enrichment at peak centres.",
+      "time": "16:50:46"
+    },
+    {
+      "evidence": "E8",
+      "tool": "chipatlas_collect",
+      "status": "ok",
+      "rationale": "Collect public co-binding results.",
+      "time": "16:50:49"
+    },
+    {
+      "evidence": "E9",
+      "tool": "check_expectations",
+      "status": "ok",
+      "rationale": "Positive controls from the user's known biology.",
+      "time": "16:50:49"
+    },
+    {
+      "evidence": "E10",
+      "tool": "search_literature",
+      "status": "ok",
+      "rationale": "Most-cited papers on these factors in this cell type.",
+      "time": "16:50:51"
+    },
+    {
+      "evidence": "E11",
+      "tool": "search_geo",
+      "status": "ok",
+      "rationale": "Comparable public datasets.",
+      "time": "16:50:51"
+    }
+  ]
+}

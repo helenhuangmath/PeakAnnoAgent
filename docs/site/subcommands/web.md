@@ -29,5 +29,5 @@ Then open <http://127.0.0.1:8766>. The page stays available while the command is
 - **Search and ask.** Search genes, peaks, pathways and motifs across the run, and ask Claude
   questions that are answered with cited evidence.
 
-Agent mode and the chat need `ANTHROPIC_API_KEY`. The deterministic mode needs nothing.
+Agent mode and the chat need a Claude API sign-in: click **Sign in with Claude** on the page (it opens the Claude Console in your browser; no key to copy), or set `ANTHROPIC_API_KEY` before starting. The button works only when the app runs on your own computer, not in Docker or on a remote server. The deterministic mode needs nothing.
 [Tutorial 3](../tutorials/web_app.md) walks through the page.

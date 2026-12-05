@@ -142,13 +142,14 @@
           <label class="choice {% if not env.anthropic_sdk %}off{% endif %}">
             <input type="radio" name="mode" value="agent" {% if env.anthropic_sdk %}checked{% else %}disabled{% endif %}>
             <b>Agent</b><span>Claude plans, runs the tools, interprets, proposes experiments</span>
-            {% if not env.anthropic_sdk %}<em>needs the Anthropic SDK</em>{% elif not env.api_key %}<em>not signed in: run <code>ant auth login</code> or set <code>ANTHROPIC_API_KEY</code></em>{% endif %}
+            {% if not env.anthropic_sdk %}<em>needs the Anthropic SDK</em>{% elif not env.api_key %}<em data-signin-hide>not signed in yet: use the button below</em>{% endif %}
           </label>
           <label class="choice">
             <input type="radio" name="mode" value="deterministic" {% if not env.anthropic_sdk %}checked{% endif %}>
             <b>Fixed plan</b><span>Same statistics, default settings, factual summary</span>
           </label>
         </div>
+        {% if env.anthropic_sdk and not env.api_key %}<div class="signin" data-signin></div>{% endif %}
         <details><summary>Advanced</summary>
           <div class="grid3">
             <label><span>Model</span><input name="model" value="{{ model }}"></label>
@@ -205,7 +206,7 @@
       <summary>Environment</summary>
       <ul class="plainlist">
         <li>Anthropic SDK: {% if env.anthropic_sdk %}{{ env.anthropic_sdk }}{% else %}<b>not installed</b>: pip install 'peakannoagent[agent]'{% endif %}</li>
-        <li>API credentials: {% if env.api_key %}{{ env.credentials }}{% else %}none: run <code>ant auth login</code> to sign in with the browser, or set <code>ANTHROPIC_API_KEY</code>{% endif %}</li>
+        <li>API credentials: {% if env.api_key %}{{ env.credentials }}{% else %}none: use <b>Sign in with Claude</b> under "How to run" (or <code>peakanno-agent login</code> in a terminal), or set <code>ANTHROPIC_API_KEY</code>{% endif %}</li>
         <li>HOMER: {% if env.homer %}found{% else %}not found, motif analysis is skipped{% endif %}</li>
         <li>SimpNetworkViz (pathway networks): {% if env.snv %}found{% else %}not found, step skipped{% endif %}</li>
         <li>PathwayAgent (consensus pathways): {% if env.pathwayagent %}found{% else %}not found, step skipped{% endif %}</li>
@@ -218,6 +219,7 @@
   <span>Hua Huang · <a href="mailto:helenhuang.math@gmail.com">helenhuang.math@gmail.com</a></span>
   <span><a href="https://github.com/helenhuangmath/PeakAnnoAgent/blob/main/LICENSE.md" target="_blank" rel="noopener">MIT licence</a> · © 2026</span>
 </footer>
+<script src="{{ url_for('static', filename='signin.js') }}"></script>
 <script>
 // Home tabs: one panel at a time, chosen by the URL hash (#new, #examples, #runs). Without JavaScript
 // every panel stays visible and the links are plain anchors.

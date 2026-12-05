@@ -91,7 +91,8 @@
               <button type="button">Are the expected genes bound? Which ones are not?</button>
             </div>
             {% if not env.anthropic_sdk %}<p class="flag">The Anthropic SDK is not installed, so the chat is disabled: <code>pip install 'peakannoagent[agent]'</code></p>
-            {% elif not env.api_key %}<p class="flag">No API credentials found: set <code>ANTHROPIC_API_KEY</code> or run <code>ant auth login</code>.</p>{% endif %}
+            {% elif not env.api_key %}<p class="flag" data-signin-hide>The chat needs a Claude API sign-in.</p>
+            <div class="signin" data-signin></div>{% endif %}
           </div>
         </div>
         <form id="chatform" class="chatform">
@@ -108,5 +109,6 @@
 </div>
 <script src="{{ url_for('static', filename='explore.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='signin.js') }}"></script>
 </body>
 </html>

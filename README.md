@@ -1,5 +1,7 @@
 # PeakAnnoAgent
 
+## PeakAnnoAgent: AI-Enabled Automation of Epigenomic Annotation and Functional Interpretation
+
 **PeakAnnoAgent is an AI agent that turns a ChIP-seq, ATAC-seq, CUT&RUN or CUT&Tag peak file into an
 evidence-linked biological report: annotation, pathways, motifs, regulators and literature in one run.**
 
@@ -18,10 +20,33 @@ HTML report with testable hypotheses, in which **every statement links to the re
 
 You can run it in four ways:
 
-- as a **web app**, where you upload peaks, watch the agent work, then search the results and ask Claude about them;
-- as an **LLM agent** from the command line, where Claude plans the analysis and interprets the results;
-- as a **fixed, deterministic pipeline** that needs no API key;
-- as a **fast annotator** only (`peakanno-agent annotate`), from the command line, Python or R.
+- as a **web app**, where you upload peaks, watch the agent work, then search the results and ask Claude about them:
+
+  ```bash
+  peakanno-agent web --open            # opens http://127.0.0.1:8766
+  ```
+
+- as an **LLM agent** from the command line, where Claude plans the analysis and interprets the results:
+
+  ```bash
+  peakanno-agent login                 # once: sign in with the browser (or set ANTHROPIC_API_KEY)
+  peakanno-agent run --peaks peaks.bed --genome mm10 --out results/agent
+  ```
+
+- as a **fixed, deterministic pipeline** that needs no sign-in and no API key:
+
+  ```bash
+  peakanno-agent run --peaks peaks.bed --genome mm10 --out results/fixed --no-llm
+  ```
+
+- as a **fast annotator** only, from the command line, Python or R:
+
+  ```bash
+  peakanno-agent annotate --peaks peaks.bed --genome mm10 --out results/annotation
+  ```
+
+Each `run` writes `<out>/run_report.html`; add what you know (`--assay`, `--target`, `--cell-type`,
+`--expected-genes`, …) to steer it. Details are under [Quick start](#quick-start).
 
 <p align="left">
   <img src="docs/figures/report.png" width="760" alt="PeakAnnoAgent HTML report">
@@ -56,7 +81,7 @@ docker run --rm -p 127.0.0.1:8766:8766 -v "$PWD/runs:/work/runs" \
   -e ANTHROPIC_API_KEY peakannoagent web --host 0.0.0.0
 ```
 
-Then open the same run page. `ANTHROPIC_API_KEY` is only needed for agent mode and the chat.
+Then open the same run page. `ANTHROPIC_API_KEY` is only needed for agent mode and the chat. (The browser sign-in below needs a browser on the same machine, so inside Docker use the key.)
 
 ## Highlights
 
@@ -98,7 +123,7 @@ build) and cached in `~/.cache/peakannoagent`; set `PEAKANNOAGENT_CACHE` to move
 <details>
 <summary><b>Optional tools</b></summary>
 
-- **Claude API access** for agent mode and the chat. Sign in with the browser (`brew install anthropics/tap/ant`, then `ant auth login`), or set `ANTHROPIC_API_KEY`.
+- **Claude API access** for agent mode and the chat. Sign in with the browser: click **Sign in with Claude** in the web app, or run `peakanno-agent login`. There is no API key to find or copy; you need a [Claude Console](https://platform.claude.com) account with credits (usage is billed there, not to a claude.ai chat plan). The sign-in is done by Anthropic's `ant` program; if it is not installed, PeakAnnoAgent asks before downloading it (about 15 MB, checksum verified) into its cache. On a server or in Docker, set `ANTHROPIC_API_KEY` instead.
 - [HOMER](http://homer.ucsd.edu/homer/) with its genome package, and `findMotifsGenome.pl` on `PATH`,
   for motif enrichment. Without it the motif step is skipped.
 - [SimpNetworkViz](https://github.com/helenhuangmath/SimpNetworkViz) (`pip install git+https://github.com/helenhuangmath/SimpNetworkViz`), for the clustered pathway networks.
@@ -208,20 +233,20 @@ Finished runs from the command line can be opened in the app too (*Open an exist
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/figures/web/home.png" alt="Three-step form"><br><sub><b>Submit.</b> Peaks, what you know, how to run.</sub></td>
-    <td width="50%"><img src="docs/figures/web/run_overview.png" alt="Run overview"><br><sub><b>Overview.</b> Key numbers, the lead of the summary, and what the agent did and why.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/home.png" width="380" alt="Three-step form"><br><sub><b>Submit.</b> Peaks, what you know, how to run.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_overview.png" width="380" alt="Run overview"><br><sub><b>Overview.</b> Key numbers, the lead of the summary, and what the agent did and why.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/figures/web/run_hypotheses.png" alt="Hypotheses"><br><sub><b>Suggestions.</b> Each with confidence, evidence badges and a next experiment.</sub></td>
-    <td width="50%"><img src="docs/figures/web/run_annotation.png" alt="Annotation cards"><br><sub><b>Result cards.</b> Statistics, figures and tables per step.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_hypotheses.png" width="380" alt="Hypotheses"><br><sub><b>Suggestions.</b> Each with confidence, evidence badges and a next experiment.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_annotation.png" width="380" alt="Annotation cards"><br><sub><b>Result cards.</b> Statistics, figures and tables per step.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/figures/web/run_pathway_network.png" alt="Interactive pathway explorer"><br><sub><b>Pathway explorer.</b> Clickable top terms, a draggable pathway network and a gene–pathway map; click a pathway for its genes, a gene for its pathways. Downloads as SVG, PNG or TSV.</sub></td>
-    <td width="50%"><img src="docs/figures/web/run_pathway_consensus.png" alt="PathwayAgent consensus card"><br><sub><b>Pathway consensus.</b> PathwayAgent themes, tiers and key genes per gene list.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_pathway_network.png" width="380" alt="Interactive pathway explorer"><br><sub><b>Pathway explorer.</b> Clickable top terms, a draggable pathway network and a gene–pathway map; click a pathway for its genes, a gene for its pathways. Downloads as SVG, PNG or TSV.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_pathway_consensus.png" width="380" alt="PathwayAgent consensus card"><br><sub><b>Pathway consensus.</b> PathwayAgent themes, tiers and key genes per gene list.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/figures/web/run_search.png" alt="Search"><br><sub><b>Search.</b> "Batf" across controls, expression, genes, hypotheses and motifs.</sub></td>
-    <td width="50%"><img src="docs/figures/web/run_chat.png" alt="Ask Claude"><br><sub><b>Ask.</b> Questions about the run, answered with cited evidence.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_search.png" width="380" alt="Search"><br><sub><b>Search.</b> "Batf" across controls, expression, genes, hypotheses and motifs.</sub></td>
+    <td width="50%" valign="top"><img src="docs/figures/web/run_chat.png" width="380" alt="Ask Claude"><br><sub><b>Ask.</b> Questions about the run, answered with cited evidence.</sub></td>
   </tr>
 </table>
 
@@ -229,8 +254,8 @@ Finished runs from the command line can be opened in the app too (*Open an exist
 
 | Mode | Command | Needs |
 |---|---|---|
-| **Web app**: form, live log, report, search, chat | `peakanno-agent web` | Flask; `ANTHROPIC_API_KEY` for agent mode and chat |
-| **Agent**: Claude plans, runs tools and interprets | `peakanno-agent run …` | `ANTHROPIC_API_KEY` |
+| **Web app**: form, live log, report, search, chat | `peakanno-agent web` | Flask; browser sign-in or `ANTHROPIC_API_KEY` for agent mode and chat |
+| **Agent**: Claude plans, runs tools and interprets | `peakanno-agent run …` | `peakanno-agent login` (browser sign-in) or `ANTHROPIC_API_KEY` |
 | **Deterministic**: fixed plan with a factual summary | `peakanno-agent run … --no-llm` | nothing |
 | **Offline**: no ChIP-Atlas, Europe PMC or GEO calls | add `--offline` | nothing |
 | **Claude Code / Desktop as the agent** | `claude mcp add peakanno -- python -m peakannoagent.mcp_server` | MCP |
@@ -293,7 +318,7 @@ quantitative annotation or overlap results.
 | **Report** | [open in browser](https://raw.githack.com/helenhuangmath/PeakAnnoAgent/main/docs/demo/with_agent/tex_report.html) · [file](docs/demo/with_agent/tex_report.html) | [open in browser](https://raw.githack.com/helenhuangmath/PeakAnnoAgent/main/docs/demo/without_agent/tex_report.html) · [file](docs/demo/without_agent/tex_report.html) |
 | **Evidence** | [tex_evidence.json](docs/demo/with_agent/tex_evidence.json) | [tex_evidence.json](docs/demo/without_agent/tex_evidence.json) · [tex_manifest.json](docs/demo/without_agent/tex_manifest.json) |
 | **Figures and tables** | [results/](docs/demo/with_agent/results/) | [results/](docs/demo/without_agent/results/) |
-| **Needs** | `ANTHROPIC_API_KEY` | nothing |
+| **Needs** | browser sign-in or `ANTHROPIC_API_KEY` | nothing |
 | **Plan** | Claude chooses steps and settings from the known biology (22 steps) | Fixed plan with default settings (13 steps) |
 | **Promoter window** | −1000/+500 bp, chosen for sharp ATAC peaks | −2000/+500 bp default |
 | **Gene sets** | GO BP, Hallmark, **ImmuneSigDB** (CD8 T-cell system) and the user's exhaustion signatures, promoter vs distal | GO BP, **KEGG**, Hallmark and the user's signatures, all/promoter/distal |
@@ -321,9 +346,9 @@ peakanno-agent run \
 
 <table>
   <tr>
-    <td width="50%"><a href="docs/demo/with_agent/results/tex_enrich1_enrichment_msigdb_C7-IMMUNESIGDB_dotplot.pdf"><img src="docs/figures/demo/with_agent_immunesigdb_dotplot.png" alt="ImmuneSigDB dot plot"></a><br>
+    <td width="50%" valign="top"><a href="docs/demo/with_agent/results/tex_enrich1_enrichment_msigdb_C7-IMMUNESIGDB_dotplot.pdf"><img src="docs/figures/demo/with_agent_immunesigdb_dotplot.png" width="380" alt="ImmuneSigDB dot plot"></a><br>
       <sub><b>ImmuneSigDB.</b> The agent added this immune-specific collection because the cell type is CD8 T cells, and compared promoter with distal peaks.</sub></td>
-    <td width="50%"><a href="docs/demo/with_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf"><img src="docs/figures/demo/with_agent_signatures_dotplot.png" alt="Exhaustion signature dot plot"></a><br>
+    <td width="50%" valign="top"><a href="docs/demo/with_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf"><img src="docs/figures/demo/with_agent_signatures_dotplot.png" width="380" alt="Exhaustion signature dot plot"></a><br>
       <sub><b>User signatures.</b> Terminal exhaustion is strongest at promoters; progenitor and effector-like signatures appear in both groups.</sub></td>
   </tr>
 </table>
@@ -345,9 +370,9 @@ peakanno-agent run \
 
 <table>
   <tr>
-    <td width="50%"><a href="docs/demo/without_agent/results/tex_enrich1_enrichment_kegg_dotplot.pdf"><img src="docs/figures/demo/without_agent_kegg_dotplot.png" alt="KEGG dot plot"></a><br>
+    <td width="50%" valign="top"><a href="docs/demo/without_agent/results/tex_enrich1_enrichment_kegg_dotplot.pdf"><img src="docs/figures/demo/without_agent_kegg_dotplot.png" width="380" alt="KEGG dot plot"></a><br>
       <sub><b>KEGG.</b> The fixed plan runs the default GO, KEGG and Hallmark collections for all, promoter and distal peaks.</sub></td>
-    <td width="50%"><a href="docs/demo/without_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf"><img src="docs/figures/demo/without_agent_signatures_dotplot.png" alt="Exhaustion signature dot plot"></a><br>
+    <td width="50%" valign="top"><a href="docs/demo/without_agent/results/tex_enrich1_enrichment_custom_dotplot.pdf"><img src="docs/figures/demo/without_agent_signatures_dotplot.png" width="380" alt="Exhaustion signature dot plot"></a><br>
       <sub><b>User signatures.</b> Same statistics as the agent run: the enrichment is computed by the same engine in both modes.</sub></td>
   </tr>
 </table>
@@ -366,21 +391,21 @@ These figures come from the bundled example, analysed without the agent (`docs/d
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/figures/enrichment_map.png" alt="Pathway enrichment map"><br>
+    <td width="50%" valign="top"><img src="docs/figures/enrichment_map.png" width="380" alt="Pathway enrichment map"><br>
       <sub><b>Pathway enrichment map.</b> GO terms are linked by shared genes and grouped into named modules, each in its own outline.</sub></td>
-    <td width="50%"><img src="docs/figures/gene_pathway_network.png" alt="Gene-pathway network"><br>
+    <td width="50%" valign="top"><img src="docs/figures/gene_pathway_network.png" width="380" alt="Gene-pathway network"><br>
       <sub><b>Gene–pathway network.</b> Module-lead pathways and their genes; genes shared by several pathways are hubs.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/figures/dotplot.png" alt="Signature dot plot"><br>
+    <td width="50%" valign="top"><img src="docs/figures/dotplot.png" width="380" alt="Signature dot plot"><br>
       <sub><b>Signature enrichment</b> (your own gene signatures) in promoter vs distal peaks.</sub></td>
-    <td><img src="docs/figures/region_distribution.png" alt="Genomic region distribution"><br>
+    <td width="50%" valign="top"><img src="docs/figures/region_distribution.png" width="380" alt="Genomic region distribution"><br>
       <sub><b>Genomic distribution</b> of peaks.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/figures/feature_pie.png" alt="Feature-type pie chart"><br>
+    <td width="50%" valign="top"><img src="docs/figures/feature_pie.png" width="380" alt="Feature-type pie chart"><br>
       <sub><b>Feature types</b> of peaks: the share of peaks at promoters (in 1-kb distance bins when the promoter window is wider than 1 kb), 5' and 3' UTRs, first and other exons, first and other introns, downstream and distal intergenic regions.</sub></td>
-    <td><img src="docs/figures/feature_upset.png" alt="Feature overlap upset plot"><br>
+    <td width="50%" valign="top"><img src="docs/figures/feature_upset.png" width="380" alt="Feature overlap upset plot"><br>
       <sub><b>Feature overlaps.</b> Peaks by the combination of feature types they overlap.</sub></td>
   </tr>
 </table>
