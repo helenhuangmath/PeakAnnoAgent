@@ -35,7 +35,7 @@ options(peakannoagent.command = "/Users/you/venvs/peakanno/bin/peakanno-agent")
 
 ## Functions
 
-### `annotate_peaks(peaks, genome, out_dir, prefix, reference, gtf, promoter_upstream, promoter_downstream, distal_max_distance, gene_types, figures)`
+### `annotate_peaks(peaks, genome, out_dir, prefix, reference, gtf, promoter_upstream, promoter_downstream, distal_max_distance, downstream_bp, gene_types, figures)`
 
 Runs [`annotate`](../subcommands/annotate.md). `peaks` is a BED file path or a data frame with
 `Chr`, `Start`, `End` (zero-based, half-open) and optionally `PeakID`.

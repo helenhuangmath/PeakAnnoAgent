@@ -32,7 +32,7 @@ fills the form with it so you can change it.
 :alt: Home page with the three-step form
 ```
 
-The two demo runs in `docs/demo/` are listed automatically, so you can explore a finished run before R or
+The two demo runs in `docs/demo/` are listed automatically, so you can explore a finished run before HOMER or
 an API key is set up. *Open an existing result folder* adds any folder written by
 `peakanno-agent run`.
 

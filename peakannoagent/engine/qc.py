@@ -41,7 +41,7 @@ def run_peak_qc(peaks: Peaks, out_dir, prefix: str, blacklist: Optional[str] = N
     if n == 0:
         raise ValueError("The peak file contains no peaks.")
     width = peaks.end - peaks.start
-    warnings = []
+    warnings = list(peaks.notes)
     valid = (peaks.start >= 0) & (peaks.end > peaks.start)
     if (~valid).sum():
         warnings.append(f"{int((~valid).sum())} peaks have invalid BED coordinates (require 0 <= Start < End).")
@@ -79,6 +79,9 @@ def run_peak_qc(peaks: Peaks, out_dir, prefix: str, blacklist: Optional[str] = N
                            [(c, k, round(100 * k / n, 2)) for c, k in chrom])
     clean = peaks.subset(standard & valid & ~black & first)
     if not len(clean):
+        if not any(c.startswith("chr") for c in peaks.chrom):
+            raise ValueError(f"No valid peaks remain after QC: chromosome names lack the 'chr' prefix (found e.g. "
+                             f"'{peaks.chrom[0]}'); the gene models use chr1, chr2, ...")
         raise ValueError("No valid peaks remain after QC and blacklist filtering.")
     clean_path = clean.write_bed(out_dir / f"{prefix}_qc_clean_peaks.bed")
     figs = figures.qc_figures(width, q[2], [(c, k) for c, k in chrom if STANDARD.match(c)] or chrom, out_dir, prefix)

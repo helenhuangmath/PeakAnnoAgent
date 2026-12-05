@@ -1,12 +1,15 @@
 """Fast peak annotation on a cached gene-model reference (see reference.py).
 
-For every peak: one genomic feature by priority (promoter, 5' UTR, 3' UTR, exon, intron,
-downstream, distal intergenic - the ChIPseeker convention), the nearest transcription start
-site and its gene, and every gene whose promoter window the peak overlaps. `run_annotation`
-adds the tables, the gene sets for enrichment and the figure set.
+For every peak: one genomic feature by priority (promoter, 5' UTR, 3' UTR, first exon, other
+exon, first intron, other intron, downstream, distal intergenic - the ChIPseeker convention),
+the nearest transcription start site and its gene, and every gene whose promoter window the
+peak overlaps. When the promoter window is wider than 1 kb the promoter label is split into
+1-kb distance bins ("Promoter (<=1kb)", "Promoter (1-2kb)", ...). `run_annotation` adds the
+tables, the gene sets for enrichment and the figure set.
 """
 from __future__ import annotations
 
+import re
 import time
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -61,12 +64,27 @@ def promoter_label(gap: np.ndarray, window_bp: int) -> List[str]:
     return ["Promoter (<=1kb)" if k == 1 else f"Promoter ({k - 1}-{k}kb)" for k in kb]
 
 
+def check_windows(promoter_upstream, promoter_downstream, downstream_bp, distal_max_distance) -> None:
+    """The four distances are sizes in bp and cannot be negative."""
+    for name, value in (("promoter_upstream", promoter_upstream), ("promoter_downstream", promoter_downstream),
+                        ("downstream_bp", downstream_bp), ("distal_max_distance", distal_max_distance)):
+        if int(value) < 0:
+            raise ValueError(f"{name} must be 0 or more (got {value}).")
+
+
+def downstream_label(downstream_bp: int) -> str:
+    """"Downstream (<=300bp)", "Downstream (<=3kb)"; kb only for whole kilobases (1500 -> "<=1500bp")."""
+    bp = int(downstream_bp)
+    return f"Downstream (<={bp // 1000}kb)" if bp >= 1000 and bp % 1000 == 0 else f"Downstream (<={bp}bp)"
+
+
 def annotate_peaks(peaks: Peaks, reference: Reference, promoter_upstream: int = 2000, promoter_downstream: int = 500,
                    downstream_bp: int = 300, distal_max_distance: int = 100000,
                    gene_types: str = "auto") -> Dict[str, list]:
     """Annotate peaks. Returns the annotation as a dict of equal-length columns (see COLUMNS)."""
     if not isinstance(reference, Reference):
         raise TypeError("`reference` must come from build_reference().")
+    check_windows(promoter_upstream, promoter_downstream, downstream_bp, distal_max_distance)
     check_intervals(peaks)
     ref = reference
     only_pc = ref.gene_types(gene_types) == "protein_coding"
@@ -138,7 +156,7 @@ def annotate_peaks(peaks: Peaks, reference: Reference, promoter_upstream: int = 
     intron1, intron = hits(ref.introns, "first"), hits(ref.introns)
     downstream = hits(tes_table)
 
-    down_label = f"Downstream (<={downstream_bp // 1000}kb)" if downstream_bp >= 1000 else f"Downstream (<={downstream_bp}bp)"
+    down_label = downstream_label(downstream_bp)
     feature = np.full(n, "Distal Intergenic", dtype=object)
     for flag, label in ((downstream, down_label), (intron, "Other Intron"), (intron1, "1st Intron"),
                         (exon, "Other Exon"), (exon1, "1st Exon"), (utr3, "3' UTR"), (utr5, "5' UTR")):
@@ -183,7 +201,9 @@ def _feature_rank(label: str):
     for rank, prefix in enumerate(("Promoter", "5' UTR", "3' UTR", "1st Exon", "Other Exon", "1st Intron",
                                    "Other Intron", "Downstream")):
         if label.startswith(prefix):
-            return (rank, 0 if "<=" in label else 1, label)       # "Promoter (<=1kb)" before "(1-2kb)"
+            # promoter bins in numeric order: "(<=1kb)", "(1-2kb)", "(2-3kb)", ..., "(10-11kb)"
+            low = re.search(r"\((\d+)-\d+kb\)", label)
+            return (rank, int(low.group(1)) if low else 0, label)
     return (9, 0, label)
 
 
@@ -255,6 +275,7 @@ def run_annotation(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", ref
                    cache: Optional[str] = None, palette: Optional[str] = None) -> dict:
     """Annotate peaks and write the tables, the gene sets and background for enrichment, and the
     figures. Returns a JSON-serialisable summary with the paths of everything written."""
+    check_windows(promoter_upstream, promoter_downstream, downstream_bp, distal_max_distance)   # before any download
     started = time.perf_counter()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -286,14 +307,16 @@ def run_annotation(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", ref
     write_tsv(path("peak_gene_sets"), ("Cluster", "SYMBOL"), sets)
     write_tsv(path("gene_universe"), ("SYMBOL",), [(s,) for s in sorted(allowed)])
 
-    warnings: List[str] = []
+    warnings: List[str] = list(getattr(peaks, "notes", []) or [])
     classes = anno["region_class"]
     off = sum(d is None for d in anno["distance_to_tss"])
     if off:
         warnings.append(f"{off} peaks lie on sequences absent from the reference and have no nearest gene.")
     if classes.count("promoter") > 0.6 * n:
         warnings.append("Most peaks are promoter-proximal: typical of promoter-bound factors or H3K4me3.")
-    if classes.count("distal_far") > 0.3 * n:
+    # peaks with no TSS on their sequence are reported above; they are not "far from a TSS"
+    far = sum(rc == "distal_far" and d is not None for rc, d in zip(classes, anno["distance_to_tss"]))
+    if far > 0.3 * n:
         warnings.append(f"Over 30% of peaks are > {distal_max_distance // 1000} kb from any TSS; "
                         f"nearest-gene links are weak.")
     figs: Dict[str, str] = {}
@@ -317,6 +340,7 @@ def run_annotation(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", ref
         "gene_set_sizes": {"promoter": len(promoter_genes), "distal": len(distal_genes), "all": len(all_genes)},
         "example_promoter_genes": promoter_genes[:40],
         "promoter_window": {"upstream": int(promoter_upstream), "downstream": int(promoter_downstream)},
+        "downstream_bp": int(downstream_bp),
         "timing_sec": {"reference": round(loaded - started, 2), "annotation": round(annotated - loaded, 2),
                        "tables_and_figures": round(done - annotated, 2)},
         "warnings": warnings,

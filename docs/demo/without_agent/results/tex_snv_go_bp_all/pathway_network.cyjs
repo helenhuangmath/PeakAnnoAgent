@@ -10,32 +10,6 @@
   "nodes": [
    {
     "data": {
-     "name": "GOBP_T_CELL_DIFFERENTIATION",
-     "label": "T cell differentiation",
-     "type": "pathway",
-     "fdr": 7.20785430659959e-13,
-     "pvalue": 4.666811775744937e-16,
-     "nes": null,
-     "direction": "",
-     "set_size": 26,
-     "overlap": 26,
-     "genes": "BATF;BCL6;CCR7;CD8A;CTLA4;EGR1;EOMES;IFNG;IL21;IL2RA;IL7R;IRF4;LAG3;LEF1;MYB;PRDM1;PTGER4;RUNX3;SMARCE1;SOCS1;STAT3;STAT4;STAT5A;TBX21;TCF7;TOX",
-     "size_value": 26.0,
-     "cluster": 2,
-     "cluster_label": "Alpha beta activation",
-     "id": "GOBP_T_CELL_DIFFERENTIATION",
-     "color": "#4DBBD5",
-     "border_color": "#327a8a",
-     "size_px": 41.97
-    },
-    "position": {
-     "x": 171.38,
-     "y": 200.46
-    },
-    "classes": "pathway"
-   },
-   {
-    "data": {
      "name": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "label": "Alpha beta t cell activation",
      "type": "pathway",
@@ -55,8 +29,34 @@
      "size_px": 36.52
     },
     "position": {
-     "x": 146.89,
-     "y": 132.4
+     "x": 156.95,
+     "y": 133.42
+    },
+    "classes": "pathway"
+   },
+   {
+    "data": {
+     "name": "GOBP_T_CELL_DIFFERENTIATION",
+     "label": "T cell differentiation",
+     "type": "pathway",
+     "fdr": 7.20785430659959e-13,
+     "pvalue": 4.666811775744937e-16,
+     "nes": null,
+     "direction": "",
+     "set_size": 26,
+     "overlap": 26,
+     "genes": "BATF;BCL6;CCR7;CD8A;CTLA4;EGR1;EOMES;IFNG;IL21;IL2RA;IL7R;IRF4;LAG3;LEF1;MYB;PRDM1;PTGER4;RUNX3;SMARCE1;SOCS1;STAT3;STAT4;STAT5A;TBX21;TCF7;TOX",
+     "size_value": 26.0,
+     "cluster": 2,
+     "cluster_label": "Alpha beta activation",
+     "id": "GOBP_T_CELL_DIFFERENTIATION",
+     "color": "#4DBBD5",
+     "border_color": "#327a8a",
+     "size_px": 41.97
+    },
+    "position": {
+     "x": 219.55,
+     "y": 218.47
     },
     "classes": "pathway"
    },
@@ -65,7 +65,7 @@
      "name": "GOBP_REGULATION_OF_LEUKOCYTE_DIFFERENTIATION",
      "label": "Regulation of leukocyte differentiation",
      "type": "pathway",
-     "fdr": 1.6594983357154457e-12,
+     "fdr": 1.6594983357154455e-12,
      "pvalue": 2.0164013799701644e-15,
      "nes": null,
      "direction": "",
@@ -81,8 +81,8 @@
      "size_px": 41.97
     },
     "position": {
-     "x": -72.99,
-     "y": 240.65
+     "x": -250.43,
+     "y": 168.46
     },
     "classes": "pathway"
    },
@@ -91,7 +91,7 @@
      "name": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
      "label": "Alpha beta t cell differentiation",
      "type": "pathway",
-     "fdr": 1.9376607981527717e-12,
+     "fdr": 1.9376607981527713e-12,
      "pvalue": 3.1391831480806337e-15,
      "nes": null,
      "direction": "",
@@ -107,8 +107,8 @@
      "size_px": 32.93
     },
     "position": {
-     "x": 272.84,
-     "y": 139.27
+     "x": 180.69,
+     "y": 170.55
     },
     "classes": "pathway"
    },
@@ -117,7 +117,7 @@
      "name": "GOBP_REGULATION_OF_HEMOPOIESIS",
      "label": "Regulation of hemopoiesis",
      "type": "pathway",
-     "fdr": 2.4316501631176678e-12,
+     "fdr": 2.431650163117668e-12,
      "pvalue": 4.924362420246392e-15,
      "nes": null,
      "direction": "",
@@ -133,8 +133,8 @@
      "size_px": 44.0
     },
     "position": {
-     "x": -84.21,
-     "y": 288.35
+     "x": -281.62,
+     "y": 206.25
     },
     "classes": "pathway"
    },
@@ -159,8 +159,8 @@
      "size_px": 31.67
     },
     "position": {
-     "x": 229.86,
-     "y": 120.76
+     "x": 228.12,
+     "y": 166.86
     },
     "classes": "pathway"
    },
@@ -169,8 +169,8 @@
      "name": "GOBP_POSITIVE_REGULATION_OF_HEMOPOIESIS",
      "label": "Positive regulation of hemopoiesis",
      "type": "pathway",
-     "fdr": 1.1437697383826428e-11,
-     "pvalue": 3.2427655604206156e-14,
+     "fdr": 1.1437697383826427e-11,
+     "pvalue": 3.242765560420615e-14,
      "nes": null,
      "direction": "",
      "set_size": 20,
@@ -185,8 +185,8 @@
      "size_px": 35.35
     },
     "position": {
-     "x": -60.32,
-     "y": 189.94
+     "x": -299.78,
+     "y": 262.58
     },
     "classes": "pathway"
    },
@@ -196,7 +196,7 @@
      "label": "Adaptive immune response",
      "type": "pathway",
      "fdr": 1.3425584927768668e-11,
-     "pvalue": 4.3501287736796016e-14,
+     "pvalue": 4.350128773679601e-14,
      "nes": null,
      "direction": "",
      "set_size": 28,
@@ -212,7 +212,7 @@
     },
     "position": {
      "x": -201.41,
-     "y": 498.42
+     "y": 546.98
     },
     "classes": "pathway"
    },
@@ -222,7 +222,7 @@
      "label": "Leukocyte cell cell adhesion",
      "type": "pathway",
      "fdr": 1.9634608927612587e-11,
-     "pvalue": 7.157208600587821e-14,
+     "pvalue": 7.15720860058782e-14,
      "nes": null,
      "direction": "",
      "set_size": 26,
@@ -237,8 +237,8 @@
      "size_px": 41.97
     },
     "position": {
-     "x": -290.08,
-     "y": 241.06
+     "x": -57.23,
+     "y": 245.2
     },
     "classes": "pathway"
    },
@@ -248,7 +248,7 @@
      "label": "CD4 positive alpha beta t cell differentiation",
      "type": "pathway",
      "fdr": 2.2792240344954158e-11,
-     "pvalue": 9.328210049174057e-14,
+     "pvalue": 9.328210049174056e-14,
      "nes": null,
      "direction": "",
      "set_size": 15,
@@ -263,8 +263,8 @@
      "size_px": 29.03
     },
     "position": {
-     "x": 246.96,
-     "y": 182.81
+     "x": 265.95,
+     "y": 154.01
     },
     "classes": "pathway"
    },
@@ -289,8 +289,8 @@
      "size_px": 35.35
     },
     "position": {
-     "x": -116.32,
-     "y": 180.25
+     "x": -245.03,
+     "y": 256.72
     },
     "classes": "pathway"
    },
@@ -315,8 +315,8 @@
      "size_px": 39.86
     },
     "position": {
-     "x": -179.61,
-     "y": 190.66
+     "x": -184.08,
+     "y": 229.0
     },
     "classes": "pathway"
    },
@@ -326,7 +326,7 @@
      "label": "T cell differentiation involved in immune response",
      "type": "pathway",
      "fdr": 5.877855345921991e-10,
-     "pvalue": 3.0948610569860627e-12,
+     "pvalue": 3.0948610569860623e-12,
      "nes": null,
      "direction": "",
      "set_size": 13,
@@ -341,8 +341,8 @@
      "size_px": 26.2
     },
     "position": {
-     "x": 170.07,
-     "y": 91.98
+     "x": 258.85,
+     "y": 114.76
     },
     "classes": "pathway"
    },
@@ -351,7 +351,7 @@
      "name": "GOBP_POSITIVE_REGULATION_OF_LEUKOCYTE_CELL_CELL_ADHESION",
      "label": "Positive regulation of leukocyte cell cell adhesion",
      "type": "pathway",
-     "fdr": 5.923883700383138e-10,
+     "fdr": 5.923883700383139e-10,
      "pvalue": 3.3590268045914924e-12,
      "nes": null,
      "direction": "",
@@ -367,8 +367,8 @@
      "size_px": 35.35
     },
     "position": {
-     "x": -259.8,
-     "y": 296.13
+     "x": -135.92,
+     "y": 330.85
     },
     "classes": "pathway"
    },
@@ -377,7 +377,7 @@
      "name": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
      "label": "Regulation of t cell activation",
      "type": "pathway",
-     "fdr": 8.121466297014973e-10,
+     "fdr": 8.121466297014974e-10,
      "pvalue": 4.934062148854784e-12,
      "nes": null,
      "direction": "",
@@ -393,8 +393,8 @@
      "size_px": 38.77
     },
     "position": {
-     "x": -194.22,
-     "y": 268.78
+     "x": -155.87,
+     "y": 264.49
     },
     "classes": "pathway"
    },
@@ -419,8 +419,8 @@
      "size_px": 36.52
     },
     "position": {
-     "x": -168.58,
-     "y": 233.46
+     "x": -169.65,
+     "y": 187.22
     },
     "classes": "pathway"
    },
@@ -430,7 +430,7 @@
      "label": "Regulation of cell cell adhesion",
      "type": "pathway",
      "fdr": 3.804440302146192e-09,
-     "pvalue": 2.6195012205947865e-11,
+     "pvalue": 2.6195012205947862e-11,
      "nes": null,
      "direction": "",
      "set_size": 25,
@@ -445,8 +445,8 @@
      "size_px": 40.92
     },
     "position": {
-     "x": -235.41,
-     "y": 206.63
+     "x": -112.38,
+     "y": 220.88
     },
     "classes": "pathway"
    },
@@ -455,7 +455,7 @@
      "name": "GOBP_T_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
      "label": "T cell activation involved in immune response",
      "type": "pathway",
-     "fdr": 9.283326488831208e-09,
+     "fdr": 9.283326488831207e-09,
      "pvalue": 6.767917245806469e-11,
      "nes": null,
      "direction": "",
@@ -471,8 +471,8 @@
      "size_px": 27.64
     },
     "position": {
-     "x": 206.42,
-     "y": 70.72
+     "x": 204.58,
+     "y": 120.63
     },
     "classes": "pathway"
    },
@@ -497,8 +497,8 @@
      "size_px": 35.35
     },
     "position": {
-     "x": -219.22,
-     "y": 326.12
+     "x": -92.53,
+     "y": 304.92
     },
     "classes": "pathway"
    },
@@ -523,60 +523,8 @@
      "size_px": 31.67
     },
     "position": {
-     "x": 199.2,
-     "y": 167.89
-    },
-    "classes": "pathway"
-   },
-   {
-    "data": {
-     "name": "GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
-     "label": "Cell activation involved in immune response",
-     "type": "pathway",
-     "fdr": 1.3208013611890348e-08,
-     "pvalue": 1.2102579724257955e-10,
-     "nes": null,
-     "direction": "",
-     "set_size": 20,
-     "overlap": 20,
-     "genes": "BATF;BCL6;CCR7;CD160;CD244A;EOMES;HAVCR2;IFNG;IL10;IL21;IRF4;LEF1;MYB;NR4A3;PTAFR;PTGER4;STAT3;STAT4;TBX21;TNF",
-     "size_value": 20.0,
-     "cluster": 2,
-     "cluster_label": "Alpha beta activation",
-     "id": "GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
-     "color": "#4DBBD5",
-     "border_color": "#327a8a",
-     "size_px": 35.35
-    },
-    "position": {
-     "x": 261.99,
-     "y": 70.49
-    },
-    "classes": "pathway"
-   },
-   {
-    "data": {
-     "name": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
-     "label": "Positive regulation of lymphocyte differentiation",
-     "type": "pathway",
-     "fdr": 1.3208013611890348e-08,
-     "pvalue": 1.230394139625265e-10,
-     "nes": null,
-     "direction": "",
-     "set_size": 14,
-     "overlap": 14,
-     "genes": "BCL6;CCR7;IFNG;IL10;IL15RA;IL21;IL2RA;IL7R;LEF1;RUNX3;SMARCE1;SOCS1;STAT5A;TOX",
-     "size_value": 14.0,
-     "cluster": 1,
-     "cluster_label": "Leukocyte adhesion activation",
-     "id": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
-     "color": "#E64B35",
-     "border_color": "#963122",
-     "size_px": 27.64
-    },
-    "position": {
-     "x": -140.81,
-     "y": 290.49
+     "x": 183.73,
+     "y": 74.39
     },
     "classes": "pathway"
    },
@@ -602,7 +550,59 @@
     },
     "position": {
      "x": -44.3,
-     "y": 629.08
+     "y": 633.81
+    },
+    "classes": "pathway"
+   },
+   {
+    "data": {
+     "name": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
+     "label": "Positive regulation of lymphocyte differentiation",
+     "type": "pathway",
+     "fdr": 1.3208013611890348e-08,
+     "pvalue": 1.2303941396252653e-10,
+     "nes": null,
+     "direction": "",
+     "set_size": 14,
+     "overlap": 14,
+     "genes": "BCL6;CCR7;IFNG;IL10;IL15RA;IL21;IL2RA;IL7R;LEF1;RUNX3;SMARCE1;SOCS1;STAT5A;TOX",
+     "size_value": 14.0,
+     "cluster": 1,
+     "cluster_label": "Leukocyte adhesion activation",
+     "id": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
+     "color": "#E64B35",
+     "border_color": "#963122",
+     "size_px": 27.64
+    },
+    "position": {
+     "x": -213.32,
+     "y": 300.15
+    },
+    "classes": "pathway"
+   },
+   {
+    "data": {
+     "name": "GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
+     "label": "Cell activation involved in immune response",
+     "type": "pathway",
+     "fdr": 1.3208013611890348e-08,
+     "pvalue": 1.2102579724257955e-10,
+     "nes": null,
+     "direction": "",
+     "set_size": 20,
+     "overlap": 20,
+     "genes": "BATF;BCL6;CCR7;CD160;CD244A;EOMES;HAVCR2;IFNG;IL10;IL21;IRF4;LEF1;MYB;NR4A3;PTAFR;PTGER4;STAT3;STAT4;TBX21;TNF",
+     "size_value": 20.0,
+     "cluster": 2,
+     "cluster_label": "Alpha beta activation",
+     "id": "GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
+     "color": "#4DBBD5",
+     "border_color": "#327a8a",
+     "size_px": 35.35
+    },
+    "position": {
+     "x": 234.69,
+     "y": 70.49
     },
     "classes": "pathway"
    },
@@ -611,8 +611,8 @@
      "name": "GOBP_MYELOID_LEUKOCYTE_DIFFERENTIATION",
      "label": "Myeloid leukocyte differentiation",
      "type": "pathway",
-     "fdr": 1.5842722444837576e-07,
-     "pvalue": 1.539997321490894e-09,
+     "fdr": 1.5842722444837574e-07,
+     "pvalue": 1.5399973214908941e-09,
      "nes": null,
      "direction": "",
      "set_size": 17,
@@ -627,8 +627,8 @@
      "size_px": 31.67
     },
     "position": {
-     "x": 59.65,
-     "y": 530.56
+     "x": 18.81,
+     "y": 496.98
     },
     "classes": "pathway"
    },
@@ -638,7 +638,7 @@
      "label": "Myeloid cell differentiation",
      "type": "pathway",
      "fdr": 1.0406827001556363e-06,
-     "pvalue": 1.053749190113038e-08,
+     "pvalue": 1.0537491901130379e-08,
      "nes": null,
      "direction": "",
      "set_size": 21,
@@ -653,8 +653,8 @@
      "size_px": 36.52
     },
     "position": {
-     "x": 16.27,
-     "y": 530.56
+     "x": 18.81,
+     "y": 540.36
     },
     "classes": "pathway"
    },
@@ -680,7 +680,7 @@
     },
     "position": {
      "x": -187.49,
-     "y": 545.09
+     "y": 500.31
     },
     "classes": "pathway"
    },
@@ -689,7 +689,7 @@
      "name": "GOBP_LEUKOCYTE_MEDIATED_IMMUNITY",
      "label": "Leukocyte mediated immunity",
      "type": "pathway",
-     "fdr": 1.95000277941516e-06,
+     "fdr": 1.9500027794151596e-06,
      "pvalue": 2.132445323783285e-08,
      "nes": null,
      "direction": "",
@@ -706,7 +706,7 @@
     },
     "position": {
      "x": -256.22,
-     "y": 546.57
+     "y": 498.82
     },
     "classes": "pathway"
    },
@@ -732,33 +732,7 @@
     },
     "position": {
      "x": -247.9,
-     "y": 507.29
-    },
-    "classes": "pathway"
-   },
-   {
-    "data": {
-     "name": "GOBP_POSITIVE_REGULATION_OF_MYELOID_LEUKOCYTE_DIFFERENTIATION",
-     "label": "Positive regulation of myeloid leukocyte differentiation",
-     "type": "pathway",
-     "fdr": 5.066543149635416e-06,
-     "pvalue": 6.101192901554623e-08,
-     "nes": null,
-     "direction": "",
-     "set_size": 9,
-     "overlap": 9,
-     "genes": "CCL3;CCL5;CCL9;FOS;ID2;IFNG;LEF1;STAT5A;TNF",
-     "size_value": 9.0,
-     "cluster": 4,
-     "cluster_label": "Myeloid leukocyte differentiation",
-     "id": "GOBP_POSITIVE_REGULATION_OF_MYELOID_LEUKOCYTE_DIFFERENTIATION",
-     "color": "#3C5488",
-     "border_color": "#273758",
-     "size_px": 19.81
-    },
-    "position": {
-     "x": 59.65,
-     "y": 487.18
+     "y": 538.1
     },
     "classes": "pathway"
    },
@@ -767,7 +741,7 @@
      "name": "GOBP_B_CELL_ACTIVATION",
      "label": "B cell activation",
      "type": "pathway",
-     "fdr": 5.066543149635416e-06,
+     "fdr": 5.0665431496354156e-06,
      "pvalue": 6.156188517175475e-08,
      "nes": null,
      "direction": "",
@@ -784,7 +758,33 @@
     },
     "position": {
      "x": 1.37,
-     "y": 629.08
+     "y": 633.81
+    },
+    "classes": "pathway"
+   },
+   {
+    "data": {
+     "name": "GOBP_POSITIVE_REGULATION_OF_MYELOID_LEUKOCYTE_DIFFERENTIATION",
+     "label": "Positive regulation of myeloid leukocyte differentiation",
+     "type": "pathway",
+     "fdr": 5.0665431496354156e-06,
+     "pvalue": 6.101192901554622e-08,
+     "nes": null,
+     "direction": "",
+     "set_size": 9,
+     "overlap": 9,
+     "genes": "CCL3;CCL5;CCL9;FOS;ID2;IFNG;LEF1;STAT5A;TNF",
+     "size_value": 9.0,
+     "cluster": 4,
+     "cluster_label": "Myeloid leukocyte differentiation",
+     "id": "GOBP_POSITIVE_REGULATION_OF_MYELOID_LEUKOCYTE_DIFFERENTIATION",
+     "color": "#3C5488",
+     "border_color": "#273758",
+     "size_px": 19.81
+    },
+    "position": {
+     "x": 62.19,
+     "y": 540.36
     },
     "classes": "pathway"
    },
@@ -809,8 +809,8 @@
      "size_px": 23.15
     },
     "position": {
-     "x": -299.99,
-     "y": 496.69
+     "x": -304.3,
+     "y": 498.07
     },
     "classes": "pathway"
    },
@@ -820,7 +820,7 @@
      "label": "Eosinophil migration",
      "type": "pathway",
      "fdr": 1.4406299093578344e-05,
-     "pvalue": 1.8671590562758488e-07,
+     "pvalue": 1.8671590562758486e-07,
      "nes": null,
      "direction": "",
      "set_size": 6,
@@ -836,7 +836,7 @@
     },
     "position": {
      "x": 256.37,
-     "y": 492.25
+     "y": 496.98
     },
     "classes": "pathway"
    },
@@ -846,7 +846,7 @@
      "label": "Cell surface receptor signaling pathway via STAT",
      "type": "pathway",
      "fdr": 1.4671967988236652e-05,
-     "pvalue": 1.961016377528593e-07,
+     "pvalue": 1.9610163775285927e-07,
      "nes": null,
      "direction": "",
      "set_size": 13,
@@ -862,7 +862,7 @@
     },
     "position": {
      "x": 47.03,
-     "y": 629.08
+     "y": 633.81
     },
     "classes": "pathway"
    },
@@ -872,7 +872,7 @@
      "label": "Positive regulation of myeloid cell differentiation",
      "type": "pathway",
      "fdr": 1.641138633384842e-05,
-     "pvalue": 2.259972196641743e-07,
+     "pvalue": 2.2599721966417427e-07,
      "nes": null,
      "direction": "",
      "set_size": 10,
@@ -887,8 +887,8 @@
      "size_px": 21.52
     },
     "position": {
-     "x": 16.27,
-     "y": 487.18
+     "x": 62.19,
+     "y": 496.98
     },
     "classes": "pathway"
    },
@@ -897,7 +897,7 @@
      "name": "GOBP_LEUKOCYTE_MIGRATION",
      "label": "Leukocyte migration",
      "type": "pathway",
-     "fdr": 2.472516962188356e-05,
+     "fdr": 2.4725169621883557e-05,
      "pvalue": 3.50498556810824e-07,
      "nes": null,
      "direction": "",
@@ -914,33 +914,7 @@
     },
     "position": {
      "x": 295.2,
-     "y": 492.25
-    },
-    "classes": "pathway"
-   },
-   {
-    "data": {
-     "name": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
-     "label": "Regulation of alpha beta t cell activation",
-     "type": "pathway",
-     "fdr": 2.8510020855097817e-05,
-     "pvalue": 4.272461610524986e-07,
-     "nes": null,
-     "direction": "",
-     "set_size": 10,
-     "overlap": 10,
-     "genes": "BCL6;CCR7;CD160;CD244A;IFNG;IL2RA;PRDM1;RUNX3;SOCS1;TBX21",
-     "size_value": 10.0,
-     "cluster": 1,
-     "cluster_label": "Leukocyte adhesion activation",
-     "id": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
-     "color": "#E64B35",
-     "border_color": "#963122",
-     "size_px": 21.52
-    },
-    "position": {
-     "x": -270.25,
-     "y": 156.32
+     "y": 496.98
     },
     "classes": "pathway"
    },
@@ -950,7 +924,7 @@
      "label": "Leukocyte proliferation",
      "type": "pathway",
      "fdr": 2.8510020855097817e-05,
-     "pvalue": 4.200469005782394e-07,
+     "pvalue": 4.2004690057823936e-07,
      "nes": null,
      "direction": "",
      "set_size": 17,
@@ -965,34 +939,34 @@
      "size_px": 31.67
     },
     "position": {
-     "x": -193.51,
+     "x": -149.22,
      "y": 101.46
     },
     "classes": "pathway"
    },
    {
     "data": {
-     "name": "GOBP_CD8_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
-     "label": "CD8 positive alpha beta t cell activation",
+     "name": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
+     "label": "Regulation of alpha beta t cell activation",
      "type": "pathway",
-     "fdr": 3.493511131002928e-05,
-     "pvalue": 5.72780074070744e-07,
+     "fdr": 2.8510020855097817e-05,
+     "pvalue": 4.2724616105249864e-07,
      "nes": null,
      "direction": "",
-     "set_size": 6,
-     "overlap": 6,
-     "genes": "CD244A;EOMES;IFNG;RUNX3;SOCS1;TOX",
-     "size_value": 6.0,
-     "cluster": 2,
-     "cluster_label": "Alpha beta activation",
-     "id": "GOBP_CD8_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
-     "color": "#4DBBD5",
-     "border_color": "#327a8a",
-     "size_px": 14.0
+     "set_size": 10,
+     "overlap": 10,
+     "genes": "BCL6;CCR7;CD160;CD244A;IFNG;IL2RA;PRDM1;RUNX3;SOCS1;TBX21",
+     "size_value": 10.0,
+     "cluster": 1,
+     "cluster_label": "Leukocyte adhesion activation",
+     "id": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
+     "color": "#E64B35",
+     "border_color": "#963122",
+     "size_px": 21.52
     },
     "position": {
-     "x": 45.11,
-     "y": 115.97
+     "x": -77.99,
+     "y": 157.44
     },
     "classes": "pathway"
    },
@@ -1017,8 +991,8 @@
      "size_px": 23.15
     },
     "position": {
-     "x": -304.3,
-     "y": 547.33
+     "x": -299.99,
+     "y": 548.71
     },
     "classes": "pathway"
    },
@@ -1044,7 +1018,33 @@
     },
     "position": {
      "x": -44.3,
-     "y": 674.75
+     "y": 679.48
+    },
+    "classes": "pathway"
+   },
+   {
+    "data": {
+     "name": "GOBP_CD8_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+     "label": "CD8 positive alpha beta t cell activation",
+     "type": "pathway",
+     "fdr": 3.493511131002928e-05,
+     "pvalue": 5.72780074070744e-07,
+     "nes": null,
+     "direction": "",
+     "set_size": 6,
+     "overlap": 6,
+     "genes": "CD244A;EOMES;IFNG;RUNX3;SOCS1;TOX",
+     "size_value": 6.0,
+     "cluster": 2,
+     "cluster_label": "Alpha beta activation",
+     "id": "GOBP_CD8_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+     "color": "#4DBBD5",
+     "border_color": "#327a8a",
+     "size_px": 14.0
+    },
+    "position": {
+     "x": 66.75,
+     "y": 139.91
     },
     "classes": "pathway"
    }
@@ -1055,108 +1055,9 @@
      "weight": 0.7917,
      "shared": 19,
      "id": "e0",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+     "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
+     "target": "GOBP_T_CELL_DIFFERENTIATION",
      "width_px": 2.7,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.8462,
-     "shared": 18,
-     "id": "e1",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
-     "width_px": 3.25,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.6368,
-     "shared": 19,
-     "id": "e2",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_REGULATION_OF_HEMOPOIESIS",
-     "width_px": 1.15,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.7669,
-     "shared": 16,
-     "id": "e3",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
-     "width_px": 2.46,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.7885,
-     "shared": 15,
-     "id": "e4",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_DIFFERENTIATION",
-     "width_px": 2.67,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.7181,
-     "shared": 17,
-     "id": "e5",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
-     "width_px": 1.96,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.75,
-     "shared": 13,
-     "id": "e6",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_T_CELL_DIFFERENTIATION_INVOLVED_IN_IMMUNE_RESPONSE",
-     "width_px": 2.29,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.6352,
-     "shared": 17,
-     "id": "e7",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
-     "width_px": 1.13,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.705,
-     "shared": 13,
-     "id": "e8",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_T_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
-     "width_px": 1.83,
-     "color": "#9A9A9A"
-    }
-   },
-   {
-    "data": {
-     "weight": 0.6429,
-     "shared": 12,
-     "id": "e9",
-     "source": "GOBP_T_CELL_DIFFERENTIATION",
-     "target": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
-     "width_px": 1.21,
      "color": "#9A9A9A"
     }
    },
@@ -1164,7 +1065,7 @@
     "data": {
      "weight": 0.9286,
      "shared": 18,
-     "id": "e10",
+     "id": "e1",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
      "width_px": 4.08,
@@ -1175,7 +1076,7 @@
     "data": {
      "weight": 0.9048,
      "shared": 17,
-     "id": "e11",
+     "id": "e2",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
      "width_px": 3.84,
@@ -1186,7 +1087,7 @@
     "data": {
      "weight": 0.8571,
      "shared": 15,
-     "id": "e12",
+     "id": "e3",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_DIFFERENTIATION",
      "width_px": 3.36,
@@ -1197,7 +1098,7 @@
     "data": {
      "weight": 0.8095,
      "shared": 13,
-     "id": "e13",
+     "id": "e4",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_T_CELL_DIFFERENTIATION_INVOLVED_IN_IMMUNE_RESPONSE",
      "width_px": 2.88,
@@ -1208,7 +1109,7 @@
     "data": {
      "weight": 0.7597,
      "shared": 13,
-     "id": "e14",
+     "id": "e5",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_T_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
      "width_px": 2.38,
@@ -1219,7 +1120,7 @@
     "data": {
      "weight": 0.7673,
      "shared": 15,
-     "id": "e15",
+     "id": "e6",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_LYMPHOCYTE_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
      "width_px": 2.46,
@@ -1230,7 +1131,7 @@
     "data": {
      "weight": 0.6635,
      "shared": 15,
-     "id": "e16",
+     "id": "e7",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
      "width_px": 1.42,
@@ -1241,7 +1142,7 @@
     "data": {
      "weight": 0.7381,
      "shared": 10,
-     "id": "e17",
+     "id": "e8",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
      "width_px": 2.17,
@@ -1252,9 +1153,108 @@
     "data": {
      "weight": 0.6429,
      "shared": 6,
-     "id": "e18",
+     "id": "e9",
      "source": "GOBP_ALPHA_BETA_T_CELL_ACTIVATION",
      "target": "GOBP_CD8_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+     "width_px": 1.21,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.8462,
+     "shared": 18,
+     "id": "e10",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_ALPHA_BETA_T_CELL_DIFFERENTIATION",
+     "width_px": 3.25,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.6368,
+     "shared": 19,
+     "id": "e11",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_REGULATION_OF_HEMOPOIESIS",
+     "width_px": 1.15,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.7669,
+     "shared": 16,
+     "id": "e12",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION",
+     "width_px": 2.46,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.7885,
+     "shared": 15,
+     "id": "e13",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_CD4_POSITIVE_ALPHA_BETA_T_CELL_DIFFERENTIATION",
+     "width_px": 2.67,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.7181,
+     "shared": 17,
+     "id": "e14",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
+     "width_px": 1.96,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.75,
+     "shared": 13,
+     "id": "e15",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_T_CELL_DIFFERENTIATION_INVOLVED_IN_IMMUNE_RESPONSE",
+     "width_px": 2.29,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.6352,
+     "shared": 17,
+     "id": "e16",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_REGULATION_OF_T_CELL_ACTIVATION",
+     "width_px": 1.13,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.705,
+     "shared": 13,
+     "id": "e17",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_T_CELL_ACTIVATION_INVOLVED_IN_IMMUNE_RESPONSE",
+     "width_px": 1.83,
+     "color": "#9A9A9A"
+    }
+   },
+   {
+    "data": {
+     "weight": 0.6429,
+     "shared": 12,
+     "id": "e18",
+     "source": "GOBP_T_CELL_DIFFERENTIATION",
+     "target": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_DIFFERENTIATION",
      "width_px": 1.21,
      "color": "#9A9A9A"
     }
@@ -1921,23 +1921,23 @@
    },
    {
     "data": {
-     "weight": 0.63,
-     "shared": 9,
+     "weight": 0.6145,
+     "shared": 13,
      "id": "e79",
      "source": "GOBP_POSITIVE_REGULATION_OF_CELL_ACTIVATION",
-     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
-     "width_px": 1.08,
+     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
+     "width_px": 0.92,
      "color": "#9A9A9A"
     }
    },
    {
     "data": {
-     "weight": 0.6145,
-     "shared": 13,
+     "weight": 0.63,
+     "shared": 9,
      "id": "e80",
      "source": "GOBP_POSITIVE_REGULATION_OF_CELL_ACTIVATION",
-     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
-     "width_px": 0.92,
+     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
+     "width_px": 1.08,
      "color": "#9A9A9A"
     }
    },
@@ -2119,23 +2119,23 @@
    },
    {
     "data": {
-     "weight": 0.6545,
-     "shared": 9,
+     "weight": 0.6424,
+     "shared": 13,
      "id": "e97",
      "source": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_ACTIVATION",
-     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
-     "width_px": 1.33,
+     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
+     "width_px": 1.2,
      "color": "#9A9A9A"
     }
    },
    {
     "data": {
-     "weight": 0.6424,
-     "shared": 13,
+     "weight": 0.6545,
+     "shared": 9,
      "id": "e98",
      "source": "GOBP_POSITIVE_REGULATION_OF_LYMPHOCYTE_ACTIVATION",
-     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
-     "width_px": 1.2,
+     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
+     "width_px": 1.33,
      "color": "#9A9A9A"
     }
    },
@@ -2163,23 +2163,23 @@
    },
    {
     "data": {
-     "weight": 0.6231,
-     "shared": 9,
+     "weight": 0.6065,
+     "shared": 13,
      "id": "e101",
      "source": "GOBP_REGULATION_OF_CELL_CELL_ADHESION",
-     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
-     "width_px": 1.01,
+     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
+     "width_px": 0.84,
      "color": "#9A9A9A"
     }
    },
    {
     "data": {
-     "weight": 0.6065,
-     "shared": 13,
+     "weight": 0.6231,
+     "shared": 9,
      "id": "e102",
      "source": "GOBP_REGULATION_OF_CELL_CELL_ADHESION",
-     "target": "GOBP_LEUKOCYTE_PROLIFERATION",
-     "width_px": 0.84,
+     "target": "GOBP_REGULATION_OF_ALPHA_BETA_T_CELL_ACTIVATION",
+     "width_px": 1.01,
      "color": "#9A9A9A"
     }
    },

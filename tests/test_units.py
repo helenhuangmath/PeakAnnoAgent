@@ -12,7 +12,7 @@ from peakannoagent.evidence import EvidenceStore
 from peakannoagent.engine import Engine
 from peakannoagent.report import auto_narrative, build_report, md
 
-from helpers import EXAMPLE_PEAKS, MOTIFS, PEAK_TABLE
+from helpers import EXAMPLE_PEAKS, MOTIFS, PEAK_TABLE, temp_dir
 
 HERE = Path(__file__).parent
 
@@ -86,9 +86,11 @@ class EvidenceTest(unittest.TestCase):
 
     def test_single_warning_string_is_not_split(self):
         store = EvidenceStore()
-        ev = store.add("x", "X", {}, {"status": "ok", "result": {"warnings": "Only one."},
-                                      "r_warnings": "R said this."})
-        self.assertEqual(ev.warnings, ["Only one.", "R said this."])
+        ev = store.add("x", "X", {}, {"status": "ok", "result": {"warnings": "Only one."}})
+        self.assertEqual(ev.warnings, ["Only one."])
+        # 1.2.0: the key "r_warnings" of the R engine (before 1.1.0) is no longer read
+        ev = store.add("x", "X", {}, {"status": "ok", "result": {}, "r_warnings": "R said this."})
+        self.assertEqual(ev.warnings, [])
 
 
 class AnalysisTest(unittest.TestCase):
@@ -100,14 +102,14 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(analysis.hypergeom_sf(5, 10, 4, 3), 0.0)
 
     def test_peak_gene_links_skip_far_distal(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         links = analysis.peak_gene_links(write(tmp, "p.tsv", PEAK_TABLE))
         self.assertEqual(links["Tox"]["n_peaks"], 2)
         self.assertEqual(links["Tox"]["classes"], {"promoter", "distal"})
         self.assertNotIn("Gm123", links)
 
     def test_rnaseq_integration(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         de = write(tmp, "de.csv", "gene,log2FoldChange,padj\nTox,2,0.001\nPdcd1,1.5,0.01\nTcf7,-2,0.001\n"
                                   "Actb,0.1,0.9\nGapdh,0,0.8\n")
         res = analysis.integrate_rnaseq(de, write(tmp, "p.tsv", PEAK_TABLE), str(Path(tmp) / "o.tsv"))
@@ -118,12 +120,12 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual({r["gene"] for r in rows}, {"Tox", "Pdcd1", "Tcf7"})
 
     def test_rnaseq_rejects_unknown_columns(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         with self.assertRaises(ValueError):
             analysis.integrate_rnaseq(write(tmp, "d.tsv", "a\tb\n1\t2\n"), write(tmp, "p.tsv", PEAK_TABLE), "x")
 
     def test_expectations(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         res = analysis.check_expectations(["tox", "Ifng"], ["Batf", "Ctcf"], write(tmp, "p.tsv", PEAK_TABLE),
                                           write(tmp, "m.tsv", MOTIFS), [{"antigen": "CTCF"}])
         self.assertEqual(res["genes_recovered"], "1/2")
@@ -147,7 +149,7 @@ class ChipAtlasTest(unittest.TestCase):
         self.assertEqual(len(antigens), len(set(antigens)))
 
     def test_bed_payload_sanitises(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         bed = write(tmp, "x.bed", "track name=x\nchr1\t10\t20\tpeak-1\nchrUn_GL456.1\t5\t9\nbad\n")
         self.assertEqual(public_data.bed_payload(bed), "chr1\t10\t20\nchrUn_GL456_1\t5\t9")
 
@@ -169,7 +171,7 @@ class ReportTest(unittest.TestCase):
 
     def test_report_embeds_pathway_explorer_and_figure_downloads(self):
         from peakannoagent.explore import explore_data
-        tmp = Path(tempfile.mkdtemp())
+        tmp = Path(temp_dir(self))
         (tmp / "results").mkdir()
         enr = tmp / "results" / "r_enrichment.tsv"
         enr.write_text("method\tgroup\tterm_id\tterm\tgene_ratio\tbg_ratio\tpvalue\tpadj\tcount\tgenes\n"
@@ -201,7 +203,7 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(html.count("data:image/png;base64,"), 1)
 
     def test_report_without_llm(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         cfg = RunConfig(peaks=str(EXAMPLE_PEAKS), genome="mm10", out_dir=tmp, use_llm=False)
         store = EvidenceStore()
         store.add("peak_qc", "Peak QC", {}, {"status": "ok", "result": {"n_peaks": 351, "n_clean_peaks": 350,
@@ -229,7 +231,7 @@ class ReportTest(unittest.TestCase):
 
 class EngineDispatchTest(unittest.TestCase):
     def test_peak_qc_through_the_engine(self):
-        tmp = tempfile.mkdtemp()
+        tmp = temp_dir(self)
         out = Engine().run("peak_qc", {"peaks": str(EXAMPLE_PEAKS), "out_dir": tmp, "prefix": "t"})
         self.assertEqual(out["status"], "ok", out.get("error"))
         self.assertEqual(out["result"]["n_peaks"], 351)

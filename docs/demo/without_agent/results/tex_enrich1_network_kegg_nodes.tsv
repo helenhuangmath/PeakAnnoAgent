@@ -6,26 +6,26 @@ JAK-STAT signaling pathway	1	Th17 cell differentiation	7.801350455262329e-07	13	
 Prolactin signaling pathway	1	Th17 cell differentiation	0.0022302900810531397	6	all;distal;promoter	Cish;Fos;Socs1;Socs3;Stat3;Stat5a	9.597	-2.781
 Human T-cell leukemia virus 1 infection	1	Th17 cell differentiation	0.006419832128213276	11	all;distal;promoter	Egr1;Fos;Il2ra;Il2rb;Nfatc1;Nfatc2;Tnf;Egr2;H2-D1;Il15ra;Stat5a	13.255	-4.66
 Hepatitis B	1	Th17 cell differentiation	0.007719137731385639	8	all;distal;promoter	Fos;Nfatc1;Nfatc2;Stat3;Stat4;Tnf;Egr2;Stat5a	12.041	-3.417
-T cell receptor signaling pathway	2	T cell receptor signaling pathway	1.2210846480137989e-06	10	all;distal;promoter	Cd8a;Cd8b1;Fos;Ifng;Il10;Nfatc1;Nfatc2;Pdcd1;Tnf;Ctla4	2.78	-10.141
-Osteoclast differentiation	2	T cell receptor signaling pathway	5.8541277177705654e-05	8	all;distal;promoter	Fos;Ifng;Junb;Nfatc1;Nfatc2;Socs1;Socs3;Tnf	4.777	-9.436
-Hematopoietic cell lineage	2	T cell receptor signaling pathway	0.004347738596570683	5	promoter	Cd8a;Cd8b1;Il2ra;Il7r;Tnf	1.858	-12.596
-Cell adhesion molecules (CAMs)	2	T cell receptor signaling pathway	0.00441946204353755	9	all;distal;promoter	Cd8a;Cd8b1;Pdcd1;Sell;Tigit;Cldn9;Ctla4;H2-D1;Sele	1.578	-8.215
+T cell receptor signaling pathway	2	T cell receptor signaling pathway	1.2210846480137989e-06	10	all;distal;promoter	Cd8a;Cd8b1;Fos;Ifng;Il10;Nfatc1;Nfatc2;Pdcd1;Tnf;Ctla4	2.782	-10.139
+Osteoclast differentiation	2	T cell receptor signaling pathway	5.8541277177705654e-05	8	all;distal;promoter	Fos;Ifng;Junb;Nfatc1;Nfatc2;Socs1;Socs3;Tnf	4.78	-9.434
+Hematopoietic cell lineage	2	T cell receptor signaling pathway	0.004347738596570683	5	promoter	Cd8a;Cd8b1;Il2ra;Il7r;Tnf	1.859	-12.594
+Cell adhesion molecules (CAMs)	2	T cell receptor signaling pathway	0.00441946204353755	9	all;distal;promoter	Cd8a;Cd8b1;Pdcd1;Sell;Tigit;Cldn9;Ctla4;H2-D1;Sele	1.58	-8.212
 Primary immunodeficiency	2	T cell receptor signaling pathway	0.010584633057246239	3	promoter	Cd8a;Cd8b1;Il7r	1.196	-14.367
-Cytokine-cytokine receptor interaction	3	Cytokine-cytokine receptor interaction	2.433759197938902e-06	17	all;distal;promoter	Ccl3;Ccl4;Ccl5;Ccr7;Cx3cr1;Cxcr5;Ifng;Il10;Il21;Il2ra;Il2rb;Il7r;Tnf;Ccl6;Ccl9;Il15ra;Ltb	4.584	-1.023
-Rheumatoid arthritis	3	Cytokine-cytokine receptor interaction	0.0004077476862211849	8	all;distal;promoter	Ccl3;Ccl5;Fos;Ifng;Tnf;Atp6v0a1;Ctla4;Ltb	6.973	-4.031
-Chagas disease (American trypanosomiasis)	3	Cytokine-cytokine receptor interaction	0.0014365518881944651	6	all;promoter	Ccl3;Ccl5;Fos;Ifng;Il10;Tnf	5.299	-3.609
-Human cytomegalovirus infection	3	Cytokine-cytokine receptor interaction	0.003977243894961164	9	all;promoter	Ccl3;Ccl4;Ccl5;Nfatc1;Nfatc2;Ptger4;Stat3;Tnf;H2-D1	1.142	-3.193
-Chemokine signaling pathway	3	Cytokine-cytokine receptor interaction	0.004058785832799495	9	all;promoter	Ccl3;Ccl4;Ccl5;Ccr7;Cx3cr1;Cxcr5;Stat3;Ccl6;Ccl9	2.476	-1.762
-Toll-like receptor signaling pathway	3	Cytokine-cytokine receptor interaction	0.005706326795264226	5	promoter	Ccl3;Ccl4;Ccl5;Fos;Tnf	3.191	-3.985
-TNF signaling pathway	3	Cytokine-cytokine receptor interaction	0.007719137731385639	6	all;promoter	Ccl5;Fos;Junb;Socs3;Tnf;Sele	3.691	-5.788
-Salmonella infection	3	Cytokine-cytokine receptor interaction	0.012001158175833969	4	promoter	Ccl3;Ccl4;Fos;Ifng	5.653	-5.259
-Natural killer cell mediated cytotoxicity	4	Natural killer cell mediated cytotoxicity	0.00030795360963962006	8	all;distal;promoter	Cd244a;Gzmb;Ifng;Nfatc1;Nfatc2;Prf1;Tnf;H2-D1	9.732	-9.111
-Allograft rejection	4	Natural killer cell mediated cytotoxicity	0.000567411642806813	6	all;distal;promoter	Gzmb;Ifng;Il10;Prf1;Tnf;H2-D1	8.212	-8.466
-Graft-versus-host disease	4	Natural killer cell mediated cytotoxicity	0.005185654033979888	5	all;distal;promoter	Gzmb;Ifng;Prf1;Tnf;H2-D1	7.668	-9.474
-Type I diabetes mellitus	4	Natural killer cell mediated cytotoxicity	0.006494275796293063	5	all;promoter	Gzmb;Ifng;Prf1;Tnf;H2-D1	8.649	-10.463
+Cytokine-cytokine receptor interaction	3	Cytokine-cytokine receptor interaction	2.433759197938902e-06	17	all;distal;promoter	Ccl3;Ccl4;Ccl5;Ccr7;Cx3cr1;Cxcr5;Ifng;Il10;Il21;Il2ra;Il2rb;Il7r;Tnf;Ccl6;Ccl9;Il15ra;Ltb	4.579	-1.023
+Rheumatoid arthritis	3	Cytokine-cytokine receptor interaction	0.0004077476862211849	8	all;distal;promoter	Ccl3;Ccl5;Fos;Ifng;Tnf;Atp6v0a1;Ctla4;Ltb	6.973	-4.023
+Chagas disease (American trypanosomiasis)	3	Cytokine-cytokine receptor interaction	0.0014365518881944651	6	all;promoter	Ccl3;Ccl5;Fos;Ifng;Il10;Tnf	5.299	-3.613
+Human cytomegalovirus infection	3	Cytokine-cytokine receptor interaction	0.003977243894961164	9	all;promoter	Ccl3;Ccl4;Ccl5;Nfatc1;Nfatc2;Ptger4;Stat3;Tnf;H2-D1	1.142	-3.181
+Chemokine signaling pathway	3	Cytokine-cytokine receptor interaction	0.004058785832799495	9	all;promoter	Ccl3;Ccl4;Ccl5;Ccr7;Cx3cr1;Cxcr5;Stat3;Ccl6;Ccl9	2.471	-1.755
+Toll-like receptor signaling pathway	3	Cytokine-cytokine receptor interaction	0.005706326795264226	5	promoter	Ccl3;Ccl4;Ccl5;Fos;Tnf	3.191	-3.968
+TNF signaling pathway	3	Cytokine-cytokine receptor interaction	0.007719137731385639	6	all;promoter	Ccl5;Fos;Junb;Socs3;Tnf;Sele	3.676	-5.786
+Salmonella infection	3	Cytokine-cytokine receptor interaction	0.012001158175833969	4	promoter	Ccl3;Ccl4;Fos;Ifng	5.652	-5.257
+Natural killer cell mediated cytotoxicity	4	Natural killer cell mediated cytotoxicity	0.00030795360963962006	8	all;distal;promoter	Cd244a;Gzmb;Ifng;Nfatc1;Nfatc2;Prf1;Tnf;H2-D1	9.736	-9.108
+Allograft rejection	4	Natural killer cell mediated cytotoxicity	0.000567411642806813	6	all;distal;promoter	Gzmb;Ifng;Il10;Prf1;Tnf;H2-D1	8.216	-8.463
+Graft-versus-host disease	4	Natural killer cell mediated cytotoxicity	0.005185654033979888	5	all;distal;promoter	Gzmb;Ifng;Prf1;Tnf;H2-D1	7.671	-9.471
+Type I diabetes mellitus	4	Natural killer cell mediated cytotoxicity	0.006494275796293063	5	all;promoter	Gzmb;Ifng;Prf1;Tnf;H2-D1	8.652	-10.46
 FoxO signaling pathway	5	FoxO signaling pathway	0.003977243894961164	6	promoter	Bcl6;Il10;Il7r;Klf2;S1pr1;Stat3	0.789	-15.936
 Transcriptional misregulation in cancer	6	Transcriptional misregulation in cancer	0.005572821030236448	9	all;distal;promoter	Bcl6;Dusp6;Gzmb;Id2;Il2rb;Nr4a3;Hhex;Sin3a;Taf15	2.973	-15.968
-Toxoplasmosis	7	Toxoplasmosis	0.0076389109756437685	5	promoter	Ifng;Il10;Socs1;Stat3;Tnf	13.849	-8.925
-Leishmaniasis	7	Toxoplasmosis	0.007719137731385639	4	promoter	Fos;Ifng;Il10;Tnf	12.463	-8.156
-African trypanosomiasis	7	Toxoplasmosis	0.011075554504568805	4	all;promoter	Ifng;Il10;Tnf;Sele	12.463	-9.693
+Toxoplasmosis	7	Toxoplasmosis	0.0076389109756437685	5	promoter	Ifng;Il10;Socs1;Stat3;Tnf	13.853	-8.922
+Leishmaniasis	7	Toxoplasmosis	0.007719137731385639	4	promoter	Fos;Ifng;Il10;Tnf	12.466	-8.154
+African trypanosomiasis	7	Toxoplasmosis	0.011075554504568805	4	all;promoter	Ifng;Il10;Tnf;Sele	12.466	-9.691
 Acute myeloid leukemia	8	Acute myeloid leukemia	0.00870938096174862	5	all;distal;promoter	Dusp6;Lef1;Stat3;Tcf7;Stat5a	5.103	-15.923

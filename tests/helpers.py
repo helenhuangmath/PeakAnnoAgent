@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -86,3 +88,10 @@ class ScriptedClient:
     def _create(self, **kwargs):
         self.requests.append(json.loads(json.dumps(kwargs, default=lambda o: o.__dict__)))
         return self.responses.pop(0)
+
+
+def temp_dir(case) -> str:
+    """A temporary folder that is removed when the test (or, from setUp, each test) ends."""
+    tmp = tempfile.mkdtemp()
+    case.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+    return tmp

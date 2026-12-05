@@ -8,7 +8,10 @@ models and gene-set versions used in that run.
 Peaks are read as zero-based, half-open intervals. QC counts duplicated intervals, peaks on
 non-standard contigs and peaks that overlap a blacklist, reports the width distribution and peaks
 per chromosome, and writes a cleaned peak set (standard chromosomes, no duplicates, no blacklisted
-peaks) that later steps use.
+peaks) that later steps use. Chromosome names in Ensembl/NCBI style (`1`, `X`, `MT`) are given the `chr`
+prefix on reading (`chr1`, `chrX`, `chrM`) when no name in the file has it, to match the gene models;
+QC reports this as a warning. Unplaced Ensembl contigs (for example `GL456210.1`) keep their names and
+are removed as non-standard.
 
 ## Gene models
 
@@ -29,8 +32,11 @@ types, genes with a coding sequence are called protein-coding.
 
 - **Feature.** Each peak gets the first that applies of: promoter (the peak overlaps the window
   from `promoter_upstream` bp upstream to `promoter_downstream` bp downstream of any TSS), 5' UTR,
-  3' UTR, exon (first or other), intron (first or other), downstream (within 300 bp past a
-  transcript end), distal intergenic.
+  3' UTR, first exon, other exon, first intron, other intron, downstream (within `downstream_bp`, 300 bp
+  by default, past a
+  transcript end), distal intergenic. When the promoter window is wider than 1 kb (the default
+  window is), the promoter label carries a 1-kb distance bin: `Promoter (<=1kb)`,
+  `Promoter (1-2kb)`, and so on.
 - **Nearest gene.** The gene of the TSS nearest to the peak centre, with the signed distance
   (negative upstream of the gene).
 - **Promoter genes.** Every gene with a TSS whose promoter window the peak overlaps.
@@ -47,7 +53,9 @@ Each gene set is tested for over-representation in each gene-set library with th
 test, and p-values are adjusted with the Benjamini-Hochberg method within each library and gene
 set. For the public libraries the background is the annotated genes that occur in the library, and
 sets of 10-500 genes are tested; for your own GMT the background is all annotated genes and sets
-of 3 genes or more are tested. Gene symbols are matched without regard to case.
+of 3 genes or more are tested. Gene symbols are matched without regard to case. When no method is
+named, `go_bp`, `kegg` and `hallmark` are tested (the same default in the Python API, the agent tool
+and the fixed plan).
 
 | Method | Source |
 |---|---|
@@ -61,19 +69,27 @@ of 3 genes or more are tested. Gene symbols are matched without regard to case.
 - **Enrichment map.** The 30 most significant terms are nodes. Two terms are linked when the
   Jaccard index of their hit genes is at least 0.25, keeping each term's three strongest links.
   Modules are found by greedy modularity clustering and named after their most significant term.
-- **Gene-pathway network.** The lead term of each of the top five modules, linked to its genes;
+- **Gene-pathway network.** The lead terms of the modules, filled up to five terms with the next
+  most significant terms; at most 25 genes are linked per term;
   genes in two or more of those terms are reported as hubs.
 
 ## Motif enrichment
 
 Known-motif enrichment uses HOMER `findMotifsGenome.pl` on 200 bp windows centred on the peaks
-(at most 5,000 peaks), when HOMER and its genome package are installed. Otherwise the step is
-skipped.
+when HOMER and its genome package are installed. Otherwise the step is
+skipped. At most 5,000 peaks are scanned. When the set is larger, the 5,000 peaks with the highest
+score (column 5 of the BED, narrowPeak or broadPeak file, or a `score` column) are used, ties in
+file order; a file without scores gives its first 5,000 peaks in file order, which for a sorted
+file are the first chromosomes only, and the step says so in a warning. The rule that was used
+is recorded as `selection` in the result and stated in the report. MACS2 writes an integer score
+(`int(-10*log10 q)`) in column 5, so peaks can tie at the cut.
 
 ## Public data and literature
 
-Co-binding with public ChIP-seq and ATAC-seq experiments uses ChIP-Atlas Enrichment Analysis
-(random-permutation background, Fisher's exact test, Benjamini-Hochberg correction). Papers come
+Co-binding with public ChIP-seq and ATAC-seq experiments is taken from ChIP-Atlas Enrichment Analysis;
+fold enrichment, p-values and Q-values are those reported by the service (Fisher's exact test
+against a random-permutation background, Benjamini-Hochberg correction, computed remotely). The
+package downloads and summarises that table. Papers come
 from Europe PMC and datasets from NCBI GEO.
 
 ## Reporting standard

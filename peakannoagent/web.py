@@ -441,6 +441,9 @@ def create_app(runs_dir: str = "runs", model: str = DEFAULT_MODEL,
                 except ImportError:
                     raise ValueError("Agent mode needs the Anthropic SDK. " + sdk_hint()
                                      + " Or choose the fixed plan, which needs neither.")
+                if not anthropic_credentials():
+                    raise ValueError("Agent mode needs Anthropic credentials. " + CREDENTIALS_HELP
+                                     + " Or choose the fixed plan, which needs none.")
         except (ValueError, FileNotFoundError, json.JSONDecodeError) as err:
             shutil.rmtree(job.dir, ignore_errors=True)
             manager.jobs.pop(job.id, None)

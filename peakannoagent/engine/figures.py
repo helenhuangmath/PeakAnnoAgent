@@ -70,7 +70,26 @@ def _pie(fig, tab, title):
     from matplotlib.patches import Patch
     handles = [Patch(facecolor=cols[r["Annotation"]], edgecolor="black", linewidth=0.5,
                      label=f"{r['Annotation']} ({r['Pct']:.2f}%)") for r in tab]
-    fig.legend(handles=handles, title="Feature", loc="center left", bbox_to_anchor=(0.55, 0.5), alignment="left")
+    legend = fig.legend(handles=handles, title="Feature", loc="center left", bbox_to_anchor=(0.55, 0.5),
+                        alignment="left")
+    _fit_legend_width(fig, legend, [ax], legend_x=0.55)
+
+
+def _fit_legend_width(fig, legend, axes, legend_x: float, margin_in: float = 0.15) -> None:
+    """Widen the figure when a right-hand legend would run past its edge (long labels, such as
+    "Downstream (<=1500bp) (1.71%)"), keeping the plot and the legend at their size in inches."""
+    fig.canvas.draw()
+    width_in = fig.get_size_inches()[0]
+    legend_in = legend.get_window_extent().width / fig.dpi
+    needed = legend_x * width_in + legend_in + margin_in
+    if needed <= width_in:
+        return
+    scale = width_in / needed
+    fig.set_size_inches(needed, fig.get_size_inches()[1])
+    for ax in axes:
+        x0, y0, w, h = ax.get_position().bounds
+        ax.set_position([x0 * scale, y0, w * scale, h])
+    legend.set_bbox_to_anchor((legend_x * scale, 0.5), transform=fig.transFigure)
 
 
 def _feature_bar(fig, tab):

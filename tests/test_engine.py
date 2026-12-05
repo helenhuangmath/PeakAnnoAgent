@@ -14,7 +14,7 @@ from peakannoagent.engine import Peaks, annotate_peaks, build_reference, read_pe
 from peakannoagent.engine import common, enrich, networks, reference
 from peakannoagent.engine.annotate import COLUMNS
 
-from helpers import DATA
+from helpers import DATA, temp_dir
 
 GTF = DATA / "gencode_vM25_chr11_subset.gtf.gz"
 BED = DATA / "example_peaks_mm10_chr11.bed"
@@ -57,7 +57,7 @@ def by_peak(anno: dict, column: str) -> dict:
 
 class ReferenceTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = temp_dir(self)
 
     def test_reference_names_resolve_to_sources(self):
         g = reference.resolve_reference("mm10")
@@ -114,7 +114,7 @@ class ReferenceTest(unittest.TestCase):
 
 class AnnotationTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = temp_dir(self)
         self.ref = build_reference("mm10", gtf=toy_gtf(self.tmp), cache=self.tmp)
 
     def test_feature_gene_and_signed_distance(self):
@@ -205,7 +205,7 @@ class AnnotationTest(unittest.TestCase):
 
 class PaletteAndPreviewTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = temp_dir(self)
         self.addCleanup(common.set_palette, "chippeakanno")
         self.addCleanup(common.set_previews, False)
 
@@ -283,7 +283,7 @@ class EnrichmentTest(unittest.TestCase):
         self.assertEqual(annotated[0]["bg_ratio"], "5/8")            # background: genes present in the library
 
     def test_custom_enrichment_with_networks(self):
-        tmp = Path(tempfile.mkdtemp())
+        tmp = Path(temp_dir(self))
         genes = [f"G{i}" for i in range(1, 41)]
         common.write_tsv(tmp / "sets.tsv", ("Cluster", "SYMBOL"), [("all", g) for g in genes[:12]])
         common.write_tsv(tmp / "universe.tsv", ("SYMBOL",), [(f"G{i}",) for i in range(1, 2001)])
@@ -327,7 +327,7 @@ class EnrichmentTest(unittest.TestCase):
 
 class QcAndMotifTest(unittest.TestCase):
     def test_qc_cleans_contigs_duplicates_and_blacklist(self):
-        tmp = Path(tempfile.mkdtemp())
+        tmp = Path(temp_dir(self))
         (tmp / "p.bed").write_text("chr1\t100\t400\ta\nchr1\t100\t400\tb\nchrUn_JH584304\t5\t50\tc\n"
                                    "chr2\t1000\t1300\td\nchr3\t500\t900\te\n")
         (tmp / "bl.bed").write_text("chr2\t1200\t5000\n")
@@ -339,7 +339,7 @@ class QcAndMotifTest(unittest.TestCase):
 
     def test_blacklist_overlap_is_half_open(self):
         from peakannoagent.engine.qc import blacklist_overlaps
-        tmp = Path(tempfile.mkdtemp())
+        tmp = Path(temp_dir(self))
         (tmp / "bl.bed").write_text("chr1\t1\t4\n")
         peaks = Peaks(["left", "hit", "hit2", "right"], np.array(["chr1"] * 4, dtype=object),
                       np.array([0, 1, 2, 4]), np.array([1, 2, 4, 5]))
@@ -349,7 +349,7 @@ class QcAndMotifTest(unittest.TestCase):
         from peakannoagent.engine.motifs import motif_tf_name, read_homer_known_results
         self.assertEqual(motif_tf_name("CTCF(Zf)/CD4+-CTCF-ChIP-Seq(Barski_et_al.)/Homer"), "CTCF")
         self.assertEqual(motif_tf_name("Nr4a1"), "Nr4a1")
-        path = Path(tempfile.mkdtemp()) / "knownResults.txt"
+        path = Path(temp_dir(self)) / "knownResults.txt"
         path.write_text("\t".join(["Motif Name", "Consensus", "P-value", "Log P-value", "q-value (Benjamini)",
                                    "# of Target Sequences with Motif(of 300)", "% of Target Sequences with Motif",
                                    "# of Background Sequences with Motif(of 40000)",

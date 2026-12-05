@@ -6,7 +6,9 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
-from typing import List
+from typing import List, Tuple
+
+import numpy as np
 
 from . import figures
 from .common import SkipTool, read_tsv, write_tsv
@@ -39,6 +41,26 @@ def read_homer_known_results(path) -> List[dict]:
     return out
 
 
+def select_peaks(peaks: Peaks, max_peaks: int) -> Tuple[Peaks, str]:
+    """The peaks handed to the motif scan, and the rule that chose them.
+
+    - "all peaks": the set is not larger than `max_peaks`.
+    - "top score": the `max_peaks` highest-scoring peaks (score = BED column 5). Ties are broken
+      by file order; the chosen peaks are returned in file order.
+    - "file order": the peaks carry no score, so the first `max_peaks` of the file are taken. For
+      a coordinate-sorted file these are the peaks of the first chromosomes only.
+    """
+    max_peaks = int(max_peaks)
+    if max_peaks < 1:
+        raise ValueError("max_peaks must be at least 1.")
+    if len(peaks) <= max_peaks:
+        return peaks, "all peaks"
+    if peaks.score is None:
+        return peaks.subset(np.arange(max_peaks)), "file order"
+    order = np.argsort(-np.asarray(peaks.score, dtype=float), kind="stable")[:max_peaks]
+    return peaks.subset(np.sort(order)), "top score"
+
+
 def run_motifs(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", size: int = 200, max_peaks: int = 5000,
                padj: float = 0.05, top: int = 25, threads: int = 4) -> dict:
     exe = shutil.which("findMotifsGenome.pl")
@@ -47,7 +69,9 @@ def run_motifs(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", size: i
     out_dir = Path(out_dir)
     homer_dir = out_dir / f"{prefix}_homer_motifs"
     homer_dir.mkdir(parents=True, exist_ok=True)
-    n = min(len(peaks), int(max_peaks))
+    n_input = len(peaks)
+    peaks, selection = select_peaks(peaks, max_peaks)
+    n = len(peaks)
     bed = homer_dir / "input_peaks.bed"
     with open(bed, "w") as handle:
         for i in range(n):
@@ -63,6 +87,9 @@ def run_motifs(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", size: i
     table_path = write_tsv(out_dir / f"{prefix}_motifs_homer.tsv", cols, [[r[c] for c in cols] for r in table])
     sig = [r for r in table if r["padj"] <= padj and r["log2_enrichment"] > 0]
     figs, warnings, nominal = {}, [], None
+    if selection == "file order":
+        warnings.append(f"The peak file has no score column, so the first {n} of {n_input} peaks in file order "
+                        f"were scanned; for a sorted file these come from the first chromosomes only.")
     if sig:
         figs["motifs"] = figures.motif_figure(sig[:min(top, 20)], "HOMER", out_dir, f"{prefix}_motifs_homer")
     else:
@@ -70,7 +97,8 @@ def run_motifs(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", size: i
                         "p-value (not significant).")
         nominal = [{k: r[k] for k in ("tf", "log2_enrichment", "pvalue", "padj")}
                    for r in sorted((r for r in table if r["log2_enrichment"] > 0), key=lambda r: r["pvalue"])[:10]]
-    return {"backend": "HOMER", "database": "HOMER known motifs", "n_sequences": n, "window_bp": size,
+    return {"backend": "HOMER", "database": "HOMER known motifs", "n_sequences": n, "n_input_peaks": n_input,
+            "selection": selection, "window_bp": size,
             "n_significant": len(sig),
             "top_motifs": [{k: r[k] for k in ("tf", "family", "pct_target", "pct_background", "log2_enrichment", "padj")}
                            for r in sig[:top]],

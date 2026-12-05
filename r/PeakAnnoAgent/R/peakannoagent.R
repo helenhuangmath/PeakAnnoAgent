@@ -15,7 +15,8 @@ paa_command <- function() {
     cmd <- if (nzchar(exe)) unname(exe) else c(unname(Sys.which("python3")), "-m", "peakannoagent")
   }
   if (!nzchar(cmd[[1]])) {
-    stop("peakanno-agent was not found. Install it with `pip install peakannoagent`, or set ",
+    stop("peakanno-agent was not found. Install it with ",
+      "`pip install git+https://github.com/helenhuangmath/PeakAnnoAgent`, or set ",
       "options(peakannoagent.command = ...).", call. = FALSE)
   }
   cmd
@@ -69,13 +70,15 @@ peaks_path <- function(peaks) {
 #' Runs `peakanno-agent annotate` and returns its tables.
 annotate_peaks <- function(peaks, genome, out_dir = tempfile("peakanno_"), prefix = "run", reference = "gencode",
                            gtf = NULL, promoter_upstream = 2000, promoter_downstream = 500,
-                           distal_max_distance = 100000, gene_types = c("auto", "protein_coding", "all"),
+                           distal_max_distance = 100000, downstream_bp = 300,
+                           gene_types = c("auto", "protein_coding", "all"),
                            figures = TRUE, palette = "chippeakanno") {
   gene_types <- match.arg(gene_types)
   args <- c("annotate", "--peaks", peaks_path(peaks), "--genome", genome, "--out", out_dir, "--prefix", prefix,
     "--reference", reference, "--promoter-upstream", as.integer(promoter_upstream),
     "--promoter-downstream", as.integer(promoter_downstream),
-    "--distal-max-distance", format(distal_max_distance, scientific = FALSE), "--gene-types", gene_types, "--palette", palette)
+    "--distal-max-distance", format(distal_max_distance, scientific = FALSE),
+    "--downstream-bp", as.integer(downstream_bp), "--gene-types", gene_types, "--palette", palette)
   if (!is.null(gtf)) args <- c(args, "--gtf", normalizePath(gtf))
   if (!isTRUE(figures)) args <- c(args, "--no-figures")
   res <- paa_call(args)
@@ -99,7 +102,9 @@ annotate_peaks <- function(peaks, genome, out_dir = tempfile("peakanno_"), prefi
 run_analysis <- function(peaks, genome, out_dir, prefix = "run", llm = FALSE, offline = FALSE, reference = "gencode",
                          gtf = NULL, blacklist = NULL, assay = NULL, target = NULL, cell_type = NULL,
                          condition = NULL, biology = NULL, expected_genes = NULL, expected_tfs = NULL, gmt = NULL,
-                         rnaseq = NULL, palette = "chippeakanno", echo = interactive()) {
+                         rnaseq = NULL, palette = "chippeakanno", promoter_upstream = NULL,
+                         promoter_downstream = NULL, downstream_bp = NULL, distal_max_distance = NULL,
+                         echo = interactive()) {
   args <- c("run", "--peaks", peaks_path(peaks), "--genome", genome, "--out", out_dir, "--prefix", prefix,
     "--reference", reference, "--palette", palette)
   if (!isTRUE(llm)) args <- c(args, "--no-llm")
@@ -111,6 +116,9 @@ run_analysis <- function(peaks, genome, out_dir, prefix = "run", llm = FALSE, of
   add("--gtf", gtf, TRUE); add("--blacklist", blacklist, TRUE); add("--gmt", gmt, TRUE); add("--rnaseq", rnaseq, TRUE)
   add("--assay", assay); add("--target", target); add("--cell-type", cell_type); add("--condition", condition)
   add("--biology", biology); add("--expected-genes", expected_genes); add("--expected-tfs", expected_tfs)
+  win <- list("--promoter-upstream" = promoter_upstream, "--promoter-downstream" = promoter_downstream,
+    "--downstream-bp" = downstream_bp, "--distal-max-distance" = distal_max_distance)
+  for (flag in names(win)) if (!is.null(win[[flag]])) args <- c(args, flag, as.integer(win[[flag]]))
   res <- paa_call(args, echo = echo)
   # 0 = success, 3 = partial (some steps failed or were unavailable); anything else is an error.
   if (!res$status %in% c(0, 3)) paa_fail(res, "peakanno-agent run")

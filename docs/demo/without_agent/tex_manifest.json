@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "coordinate_system": "0-based-half-open",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "status": "success",
   "required_steps": [
     "peak_qc",
@@ -31,8 +31,8 @@
     }
   },
   "runtime": {
-    "python": "3.10.11",
-    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-117-generic-x86_64-with-glibc2.39",
     "tools": {
       "E2": {
         "annotation": "gencode.vM25.basic"
@@ -44,14 +44,14 @@
         "custom": "GMT example_tex_signatures.gmt"
       },
       "E5": {
-        "SimpNetworkViz": "0.2.0"
+        "SimpNetworkViz": "1.0.0"
       }
     }
   },
   "config": {
     "peaks": "/work/PeakAnnoAgent/peakannoagent/examples/example_tex_peaks_mm10.bed",
     "genome": "mm10",
-    "out_dir": "/work/demo_no_agent",
+    "out_dir": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent",
     "prefix": "tex",
     "biology": {
       "description": "Synthetic example. Peaks from chronically stimulated (exhausted-like) CD8 T cells. Exhaustion is driven by TOX and NR4A family factors downstream of persistent TCR/NFAT signalling, while TCF1 (Tcf7) marks the progenitor-exhausted subset. We want to know which pathways and transcription factors these peaks point to.",
@@ -87,104 +87,110 @@
     "effort": "high",
     "max_turns": 40,
     "chipatlas_wait_min": 25.0,
-    "started_at": "2026-11-18T10:23:51"
+    "promoter_upstream": null,
+    "promoter_downstream": null,
+    "downstream_bp": null,
+    "distal_max_distance": null,
+    "started_at": "2026-12-03T01:22:45"
   },
-  "finished_at": "2026-11-18T10:24:29",
-  "report": "/work/demo_no_agent/tex_report.html",
+  "finished_at": "2026-12-03T01:24:14",
+  "report": "/work/PeakAnnoAgent_work/tmp/demo_v120_11549597/demo_no_agent/tex_report.html",
   "unverified_citations": [],
   "narrative": null,
   "llm_usage": null,
+  "agent_error": null,
+  "fixed_plan_fallback": false,
   "steps": [
     {
       "evidence": "E1",
       "tool": "peak_qc",
       "status": "ok",
       "rationale": "Baseline QC and cleaning before annotation.",
-      "time": "10:23:51"
+      "time": "01:22:48"
     },
     {
       "evidence": "E2",
       "tool": "annotate_peaks",
       "status": "ok",
       "rationale": "Default annotation (-2000/+500 bp promoter window).",
-      "time": "10:23:52"
+      "time": "01:22:50"
     },
     {
       "evidence": "E3",
       "tool": "chipatlas_submit",
       "status": "ok",
       "rationale": "Find public TF ChIP-seq that overlaps these peaks.",
-      "time": "10:23:57"
+      "time": "01:22:52"
     },
     {
       "evidence": "E4",
       "tool": "enrich_pathways",
       "status": "ok",
       "rationale": "Standard GO/KEGG/Hallmark ORA on peak-linked genes.",
-      "time": "10:24:02"
+      "time": "01:23:00"
     },
     {
       "evidence": "E5",
       "tool": "network_viz",
       "status": "ok",
       "rationale": "EnrichmentMap-style view of the GO result: themes instead of redundant terms.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E6",
       "tool": "pathway_consensus",
       "status": "skipped",
       "rationale": "Independent engines on the same gene lists; consensus themes and key genes.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E7",
       "tool": "find_motifs",
       "status": "skipped",
       "rationale": "Known-motif enrichment at peak centres.",
-      "time": "10:24:08"
+      "time": "01:23:16"
     },
     {
       "evidence": "E8",
       "tool": "find_motifs",
       "status": "skipped",
       "rationale": "Enhancer motifs without promoter GC bias.",
-      "time": "10:24:08"
+      "time": "01:23:17"
     },
     {
       "evidence": "E9",
       "tool": "integrate_rnaseq",
       "status": "ok",
       "rationale": "Link binding to expression changes.",
-      "time": "10:24:08"
+      "time": "01:23:17"
     },
     {
       "evidence": "E10",
       "tool": "chipatlas_collect",
       "status": "ok",
       "rationale": "Collect public co-binding results.",
-      "time": "10:24:13"
+      "time": "01:23:50"
     },
     {
       "evidence": "E11",
       "tool": "check_expectations",
       "status": "ok",
       "rationale": "Positive controls from the user's known biology.",
-      "time": "10:24:13"
+      "time": "01:23:50"
     },
     {
       "evidence": "E12",
       "tool": "search_literature",
       "status": "ok",
       "rationale": "Most-cited papers on these factors in this cell type.",
-      "time": "10:24:29"
+      "time": "01:24:13"
     },
     {
       "evidence": "E13",
       "tool": "search_geo",
       "status": "ok",
       "rationale": "Comparable public datasets.",
-      "time": "10:24:29"
+      "time": "01:24:13"
     }
   ]
 }

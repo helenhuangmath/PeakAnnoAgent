@@ -69,7 +69,8 @@ open results/tex/tex_report.html
 
 :::{tip}
 Both runs are already committed under `docs/demo/` (`with_agent/` and `without_agent/`). You can open
-`docs/demo/with_agent/tex_report.html` and follow along without running anything.
+`docs/demo/with_agent/tex_report.html` and follow along without running anything. The with-agent
+demo was produced with version 1.0.2, when the analysis ran in R, and has not been regenerated.
 :::
 
 ### What the agent changes

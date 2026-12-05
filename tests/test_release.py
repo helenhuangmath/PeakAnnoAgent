@@ -78,7 +78,8 @@ class CompletionTest(unittest.TestCase):
         with patch("peakannoagent.agent.RunContext", side_effect=factory):
             manifest = execute(self.config, log=lambda _: None)
         self.assertEqual(manifest["status"], "failed")
-        self.assertEqual(manifest["version"], "1.1.0")
+        from peakannoagent import __version__
+        self.assertEqual(manifest["version"], __version__)
         self.assertEqual(len(manifest["inputs"]["peaks"]["sha256"]), 64)
         self.assertIn("Analysis status: <strong>failed</strong>", Path(manifest["report"]).read_text())
         saved = json.loads(Path(self.tmp.name, "run_manifest.json").read_text())

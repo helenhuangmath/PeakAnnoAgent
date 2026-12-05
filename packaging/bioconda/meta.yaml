@@ -6,7 +6,7 @@
 #   packaging/bioconda/update_sha256.sh
 # which downloads the tarball, computes the checksum and writes it below.
 {% set name = "peakannoagent" %}
-{% set version = "1.1.0" %}
+{% set version = "1.2.0" %}
 {% set python_min = "3.11" %}
 
 package:

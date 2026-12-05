@@ -13,13 +13,14 @@ Peak-set QC: counts, widths, chromosomes, duplicates, non-standard contigs and b
 
 ## `annotate_peaks`
 
-Peak annotation against the run's gene models (GENCODE by default; RefSeq, UCSC or a GTF if the user chose one). For every peak: the nearest TSS and its gene, all genes whose promoter window the peak overlaps (bidirectional and alternative promoters), and one genomic feature by priority (promoter, 5' UTR, 3' UTR, exon, intron, downstream, distal intergenic). Returns the feature-type proportions (feature_pct) and region distribution, classifies peaks as promoter / distal / distal_far and builds gene sets (promoter, distal, all) plus a genome background for enrichment. Draws the feature-type pie chart, feature bar, distance-to-TSS bars, feature-overlap upset plot, region distribution, TSS profile, TSS-distance histogram and peaks over chromosomes. Takes seconds. Choose the promoter window to fit the assay (tight for promoter-bound TFs, standard 2000/500 otherwise).
+Peak annotation against the run's gene models (GENCODE by default; RefSeq, UCSC or a GTF if the user chose one). For every peak: the nearest TSS and its gene, all genes whose promoter window the peak overlaps (bidirectional and alternative promoters), and one genomic feature by priority (promoter (in 1-kb distance bins when the window is wider than 1 kb), 5' UTR, 3' UTR, first exon, other exon, first intron, other intron, downstream, distal intergenic). Returns the feature-type proportions (feature_pct) and region distribution, classifies peaks as promoter / distal / distal_far and builds gene sets (promoter, distal, all) plus a genome background for enrichment. Draws the feature-type pie chart, feature bar, distance-to-TSS bars, feature-overlap upset plot, region distribution, TSS profile, TSS-distance histogram and peaks over chromosomes. Takes seconds. Choose the promoter window to fit the assay (tight for promoter-bound TFs, standard 2000/500 otherwise).
 
 | Argument | Type | Description |
 |---|---|---|
 | `promoter_upstream` | integer | bp upstream of TSS (default 2000) |
 | `promoter_downstream` | integer | bp downstream of TSS (default 500) |
 | `distal_max_distance` | integer | Distal peaks further than this from any TSS are not linked to a gene (default 100000) |
+| `downstream_bp` | integer | Width of the 'downstream' feature after a transcript end, bp (default 300) |
 | `gene_types` | string: `auto`, `protein_coding`, `all` | Genes to annotate against: protein-coding only (default) or all, including lncRNAs and pseudogenes |
 
 ## `enrich_pathways`
@@ -28,7 +29,7 @@ Over-representation analysis (hypergeometric test, Benjamini-Hochberg) of peak-l
 
 | Argument | Type | Description |
 |---|---|---|
-| `methods` (required) | array of string |  |
+| `methods` | array of string | Collections to test (default: go_bp, kegg, hallmark) |
 | `groups` | array of string: `promoter`, `distal`, `all` |  |
 | `padj` | number |  |
 | `top` | integer | Top terms per group to return |
@@ -63,7 +64,7 @@ Known-motif enrichment at peak centres with HOMER. Skipped cleanly when HOMER is
 |---|---|---|
 | `regions` | string: `all`, `promoter`, `distal` |  |
 | `size` | integer | Window around peak centre, bp (default 200) |
-| `max_peaks` | integer | Cap on peaks scanned (default 5000) |
+| `max_peaks` | integer | Cap on peaks scanned (default 5000). Above the cap the highest-scoring peaks are used (BED column 5); without a score column, the first peaks in file order |
 | `padj` | number |  |
 
 ## `chipatlas_submit` *(network)*

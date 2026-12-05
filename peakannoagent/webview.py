@@ -213,7 +213,8 @@ class View:
         exp = store.latest("check_expectations")
         if exp:
             s.append({"label": "Expected genes bound", "value": exp.summary.get("genes_recovered"),
-                      "sub": f"TFs recovered {exp.summary.get('tfs_recovered')}"})
+                      "sub": "TFs not tested" if exp.summary.get("tfs_tested") is False
+                      else f"TFs recovered {exp.summary.get('tfs_recovered')}"})
         if store.references:
             s.append({"label": "Papers", "value": len(store.references), "sub": f"{len(store.datasets)} datasets"})
         return s
@@ -344,7 +345,9 @@ class View:
             missing = [g["gene"] for g in exp.summary.get("genes") or [] if not g.get("bound")]
             lines.append(f"Expected genes bound <b>{exp.summary.get('genes_recovered')}</b>"
                          + (f" (not bound: {esc(', '.join(missing))})" if missing else "")
-                         + f"; expected TFs recovered <b>{exp.summary.get('tfs_recovered')}</b>{cite(exp)}")
+                         + ("; expected TFs <b>not tested</b> (no motif or public-data result)"
+                            if exp.summary.get("tfs_tested") is False
+                            else f"; expected TFs recovered <b>{exp.summary.get('tfs_recovered')}</b>") + cite(exp))
         add("Expression and controls", "expression", lines)
 
         lines = []
@@ -421,7 +424,9 @@ class View:
             blacklist = self.run.config.get("blacklist")
             use_llm = self.run.config.get("use_llm")
             model = self.run.config.get("model")
-        text, versions = methods_text(self.store, Cfg)
+        manifest = getattr(self.run, "manifest", None) or {}
+        text, versions = methods_text(self.store, Cfg, manifest.get("agent_error"),
+                                      bool(manifest.get("fixed_plan_fallback")))
         out = f'<div class="prose"><p>{esc(text)}</p></div>'
         if versions:
             out += "<h3>Software versions</h3>" + _table([{"package": k, "version": v} for k, v in sorted(versions.items())], 100)

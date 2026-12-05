@@ -153,10 +153,12 @@ peakanno-agent run --peaks peaks.bed --genome mm10 --out results/run1 \
 
 What it changes:
 
-- The promoter window adapts to the assay.
+- In agent mode, the model chooses the promoter window for the assay. The fixed plan (`--no-llm`) always
+  uses −2000/+500 bp.
 - Broad histone marks skip motif scanning.
 - Enhancer assays get a distal-only motif scan.
-- Gene-set collections are chosen for the cell type.
+- In agent mode, the model chooses gene-set collections for the cell type. The fixed plan always tests
+  GO BP, KEGG and Hallmark, plus your GMT signatures when given.
 - Expected genes and TFs become positive controls.
 - Literature and GEO searches are built around your system.
 
@@ -199,7 +201,7 @@ them), and a link to download the BED file:
 
 The ENCODE sets are real data with a known answer (the CTCF motif should dominate; H3K4me3 should sit
 on promoters), so they are a good check that the installation works. The two demo results under
-`docs/demo/` are listed automatically, so the run page, search and chat can be explored before R or an
+`docs/demo/` are listed automatically, so the run page, search and chat can be explored before HOMER or an
 API key is set up.
 
 Finished runs from the command line can be opened in the app too (*Open an existing result folder*).
@@ -282,10 +284,11 @@ res   = run_annotation(peaks, "results/py", "run", genome="hg38", reference=ref)
 
 The same 351 example peaks were run twice: once with Claude as the agent, and once with `--no-llm`.
 Both runs are bundled under [docs/demo/](docs/demo/), so you can explore the reports without
-running anything. The with-agent run illustrates the interface; re-run it before using its
+running anything. The with-agent run was produced by the 1.0.2 R engine and has not been regenerated, so
+the two columns differ in the engine as well as in the agent. It illustrates the interface; re-run it before using its
 quantitative annotation or overlap results.
 
-| | With agent | Without agent (`--no-llm`) |
+| | With agent (version 1.0.2, R engine) | Without agent (`--no-llm`, current engine) |
 |---|---|---|
 | **Report** | [open in browser](https://raw.githack.com/helenhuangmath/PeakAnnoAgent/main/docs/demo/with_agent/tex_report.html) · [file](docs/demo/with_agent/tex_report.html) | [open in browser](https://raw.githack.com/helenhuangmath/PeakAnnoAgent/main/docs/demo/without_agent/tex_report.html) · [file](docs/demo/without_agent/tex_report.html) |
 | **Evidence** | [tex_evidence.json](docs/demo/with_agent/tex_evidence.json) | [tex_evidence.json](docs/demo/without_agent/tex_evidence.json) · [tex_manifest.json](docs/demo/without_agent/tex_manifest.json) |
@@ -359,7 +362,7 @@ The pathway enrichment maps from the two runs differ only in module labels and l
 
 ## Example output
 
-These figures come from the bundled example, analysed by the agent. The pathway analysis is deterministic, so the same methods give the same figures.
+These figures come from the bundled example, analysed without the agent (`docs/demo/without_agent`, version 1.2.0). The pathway analysis is deterministic, so an agent run that chooses the same methods gives the same figures.
 
 <table>
   <tr>
@@ -376,7 +379,7 @@ These figures come from the bundled example, analysed by the agent. The pathway 
   </tr>
   <tr>
     <td><img src="docs/figures/feature_pie.png" alt="Feature-type pie chart"><br>
-      <sub><b>Feature types</b> of peaks: the share of peaks at promoters, UTRs, exons, introns, downstream and distal intergenic regions.</sub></td>
+      <sub><b>Feature types</b> of peaks: the share of peaks at promoters (in 1-kb distance bins when the promoter window is wider than 1 kb), 5' and 3' UTRs, first and other exons, first and other introns, downstream and distal intergenic regions.</sub></td>
     <td><img src="docs/figures/feature_upset.png" alt="Feature overlap upset plot"><br>
       <sub><b>Feature overlaps.</b> Peaks by the combination of feature types they overlap.</sub></td>
   </tr>
@@ -472,7 +475,7 @@ PeakAnnoAgent is released under the [MIT License](LICENSE), © 2026 Hua Huang.
 **Author and maintainer:** Hua Huang, University of Pennsylvania.
 Contact: [helenhuang.math@gmail.com](mailto:helenhuang.math@gmail.com). Bug reports and feature
 requests: [GitHub issues](https://github.com/helenhuangmath/PeakAnnoAgent/issues).
-Version prepared: **1.1.0** (see [CHANGELOG.md](CHANGELOG.md)).
+Version prepared: **1.2.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
 PeakAnnoAgent uses public resources (GENCODE, UCSC, NCBI RefSeq, MSigDB, Enrichr, ChIP-Atlas,
 Europe PMC, NCBI GEO). Each has its own license and terms of use. MSigDB
