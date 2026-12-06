@@ -39,6 +39,9 @@ def build_parser() -> argparse.ArgumentParser:
     bio.add_argument("--gmt", help="Custom gene signatures (GMT) to test")
     bio.add_argument("--rnaseq", help="Differential expression table (gene, log2FC, padj columns)")
     run.add_argument("--blacklist", help="Blacklist BED to remove (e.g. ENCODE mm10 blacklist)")
+    run.add_argument("--no-previews", action="store_true",
+                     help="Do not keep results/.preview (PNG copies of the figures). The report embeds its own "
+                          "copies; the web app shows these when it opens the run")
     win = run.add_argument_group("annotation windows (default: -2000/+500 bp promoter, 300 bp downstream, "
                                  "100 kb distal; when set, fixed for the whole run, also in agent mode)")
     win.add_argument("--promoter-upstream", type=int, help="Promoter window upstream of a TSS, bp")
@@ -81,6 +84,19 @@ def build_parser() -> argparse.ArgumentParser:
     ann.add_argument("--no-figures", action="store_true", help="Write tables only")
     ann.add_argument("--no-download", action="store_true", help="Use cached gene models only; never download")
 
+    cmp_ = sub.add_parser("compare", help="Compare finished runs side by side: feature distribution per sample "
+                                          "and a shared pathway dot plot.")
+    cmp_.add_argument("runs", nargs="+", metavar="NAME=DIR",
+                      help="Two or more output folders of `run` or `annotate` (NAME= is optional: the folder name)")
+    cmp_.add_argument("--out", required=True, help="Output directory")
+    cmp_.add_argument("--prefix", default="compare", help="Prefix for output files")
+    cmp_.add_argument("--group", default="all", choices=["all", "promoter", "distal"],
+                      help="Peak group whose enriched terms are compared (default all)")
+    cmp_.add_argument("--methods", help="Comma-separated collections to plot (default: every collection found)")
+    cmp_.add_argument("--padj", type=float, default=0.05, help="Adjusted p cutoff (default 0.05)")
+    cmp_.add_argument("--top", type=int, default=8, help="Top terms per run (default 8)")
+    cmp_.add_argument("--palette", default="chippeakanno", help=PALETTE_HELP)
+
     chk = sub.add_parser("check", help="Check the installation: packages, HOMER, cache, credentials, network.")
     chk.add_argument("--genome", default="mm10")
     chk.add_argument("--offline", action="store_true", help="Check local dependencies without contacting public services.")
@@ -112,7 +128,8 @@ def cmd_run(args) -> int:
                             custom_gmt=args.gmt, rnaseq=args.rnaseq)
     config = RunConfig(peaks=args.peaks, genome=args.genome, out_dir=args.out, prefix=args.prefix,
                        biology=biology, blacklist=args.blacklist, reference=args.reference, gtf=args.gtf,
-                       palette=args.palette, offline=args.offline, use_llm=not args.no_llm,
+                       palette=args.palette, keep_previews=not args.no_previews, offline=args.offline,
+                       use_llm=not args.no_llm,
                        model=args.model, effort=args.effort, max_turns=args.max_turns,
                        chipatlas_wait_min=args.chipatlas_wait, promoter_upstream=args.promoter_upstream,
                        promoter_downstream=args.promoter_downstream, downstream_bp=args.downstream_bp,
@@ -141,10 +158,25 @@ def cmd_run(args) -> int:
     return {"success": 0, "partial": 3, "failed": 1}[manifest["status"]]
 
 
+def cmd_compare(args) -> int:
+    from .compare import compare_runs, parse_runs
+    from .config import split_list
+    res = compare_runs(parse_runs(args.runs), args.out, args.prefix, group=args.group, padj=args.padj, top=args.top,
+                       methods=split_list(args.methods) or None, palette=args.palette)
+    for name, n in res["n_peaks"].items():
+        print(f"{name}: {n:,} peaks")
+    for kind in ("figures", "tables"):
+        for path in res[kind].values():
+            print(path)
+    for note in res["notes"]:
+        print(f"note: {note}", file=sys.stderr)
+    return 0
+
+
 def cmd_annotate(args) -> int:
     from . import engine
     from .engine import common
-    common.OFFLINE = bool(args.no_download)
+    common.set_offline(args.no_download)
     palette = engine.resolve_palette(args.palette)
     result = engine.run_annotation(engine.read_peak_file(args.peaks), args.out, args.prefix, genome=args.genome,
                                    reference=args.reference, gtf=args.gtf,
@@ -256,7 +288,7 @@ def cmd_web(args) -> int:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return {"run": cmd_run, "annotate": cmd_annotate, "check": cmd_check, "login": cmd_login,
+        return {"run": cmd_run, "annotate": cmd_annotate, "compare": cmd_compare, "check": cmd_check, "login": cmd_login,
                 "tools": cmd_tools, "web": cmd_web}[args.command](args)
     except (FileNotFoundError, ValueError, RuntimeError, json.JSONDecodeError) as err:
         print(f"error: {err}", file=sys.stderr)

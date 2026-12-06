@@ -59,22 +59,26 @@ def peak_gene_links(peak_table: str) -> Dict[str, dict]:
     """gene -> {'n_peaks', 'classes', 'min_abs_distance'} from the peak annotation table."""
     genes: Dict[str, dict] = defaultdict(lambda: {"n_peaks": 0, "classes": set(), "min_abs_distance": None})
     for row in read_table(peak_table):
-        linked = set()
+        try:
+            dist = abs(int(float(row.get("distance_to_tss") or 0)))
+        except ValueError:
+            dist = None
+        nearest = row.get("nearest_symbol")
+        if nearest in ("NA", "") or row.get("region_class") == "distal_far":
+            nearest = None
+        linked: Dict[str, tuple] = {}                 # one link per gene and peak: gene -> (class, distance)
         if row.get("promoter_symbols") and row["promoter_symbols"] not in ("NA", ""):
             for g in row["promoter_symbols"].split(";"):
-                linked.add((g, "promoter", 0))
-        if row.get("nearest_symbol") and row["nearest_symbol"] not in ("NA", "") and row.get("region_class") != "distal_far":
-            try:
-                dist = abs(int(float(row.get("distance_to_tss") or 0)))
-            except ValueError:
-                dist = None
-            linked.add((row["nearest_symbol"], row.get("region_class", "distal"), dist))
-        for gene, cls, dist in linked:
+                if g:                                 # distance_to_tss is that of the nearest gene only
+                    linked[g] = ("promoter", dist if g == nearest else None)
+        if nearest and nearest not in linked:
+            linked[nearest] = (row.get("region_class", "distal"), dist)
+        for gene, (cls, d) in linked.items():
             info = genes[gene]
             info["n_peaks"] += 1
             info["classes"].add(cls)
-            if dist is not None and (info["min_abs_distance"] is None or dist < info["min_abs_distance"]):
-                info["min_abs_distance"] = dist
+            if d is not None and (info["min_abs_distance"] is None or d < info["min_abs_distance"]):
+                info["min_abs_distance"] = d
     return dict(genes)
 
 

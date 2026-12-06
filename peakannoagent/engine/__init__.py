@@ -47,8 +47,8 @@ def _enrich(p: dict) -> dict:
 
 
 def _motifs(p: dict) -> dict:
-    return run_motifs(read_peak_file(p["peaks"]), p["out_dir"], p.get("prefix", "run"), genome=p.get("genome", "mm10"),
-                      size=int(p.get("size", 200)), max_peaks=int(p.get("max_peaks", 5000)),
+    return run_motifs(read_peak_file(p["peaks"]), p["out_dir"], p.get("prefix", "run"),
+                      genome=normalize_genome(p.get("genome", "mm10")), size=int(p.get("size", 200)), max_peaks=int(p.get("max_peaks", 5000)),
                       padj=float(p.get("padj", 0.05)), top=int(p.get("top", 25)))
 
 
@@ -84,7 +84,7 @@ class Engine:
         start = time.time()
         if tool not in TOOLS:
             return {"status": "error", "tool": tool, "error": f"Unknown tool '{tool}'. Valid: {', '.join(TOOLS)}."}
-        common.OFFLINE = bool(params.get("offline", False))
+        common.set_offline(params.get("offline", False))   # per thread: concurrent web runs differ
         try:
             common.set_palette(params.get("palette"))
             common.set_previews(params.get("previews", False))

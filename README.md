@@ -272,6 +272,21 @@ peakanno-agent annotate --peaks peaks.bed --genome hg38 --out results/anno
 It writes the per-peak table, the feature and region distributions, the gene sets, and eight figures
 (see [Example output](#example-output)), and prints the feature breakdown.
 
+### Compare samples
+
+`compare` puts two or more finished runs side by side. It reads the tables that `run` or `annotate`
+wrote, so nothing is recomputed.
+
+```bash
+peakanno-agent compare WT=results/wt KO=results/ko --out results/wt_vs_ko
+```
+
+It writes one stacked feature bar per sample (`compare_feature_comparison.pdf`) and, for each gene-set
+collection, a dot plot with one panel per sample (`compare_pathway_comparison_<collection>.pdf`), with
+the tables behind both (PNG copies of the figures are in `.preview/`). `--group promoter` or `--group distal` compares the terms of those peaks
+instead of all peaks; `--methods go_bp,hallmark` limits the collections. Runs made with `annotate`
+only take part in the feature comparison.
+
 ### Gene models
 
 Gene models are parsed once, cached, and then peaks are annotated with array lookups. Choose the gene

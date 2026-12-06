@@ -17,7 +17,7 @@ from typing import Dict, List, Optional
 import numpy as np
 
 from . import figures
-from .common import set_palette, write_tsv
+from .common import chrom_key, set_palette, write_tsv
 from .peaks import Peaks, check_intervals
 from .reference import Reference, build_reference
 
@@ -154,7 +154,7 @@ def annotate_peaks(peaks: Peaks, reference: Reference, promoter_upstream: int = 
     utr5, utr3 = hits(ref.utr5), hits(ref.utr3)
     exon1, exon = hits(ref.exons, "first"), hits(ref.exons)
     intron1, intron = hits(ref.introns, "first"), hits(ref.introns)
-    downstream = hits(tes_table)
+    downstream = hits(tes_table) if int(downstream_bp) > 0 else np.zeros(n, dtype=bool)   # 0: no such feature
 
     down_label = downstream_label(downstream_bp)
     feature = np.full(n, "Distal Intergenic", dtype=object)
@@ -193,7 +193,7 @@ def annotate_peaks(peaks: Peaks, reference: Reference, promoter_upstream: int = 
         out["promoter_gene_ids"].append(";".join(genes["gene_id"][k] for k in prom_genes[i]) or None)
         out["region_class"].append("promoter" if is_prom else
                                    ("distal" if d is not None and abs(d) <= distal_max_distance else "distal_far"))
-    order = sorted(range(n), key=lambda i: (out["Chr"][i], out["Start"][i]))
+    order = sorted(range(n), key=lambda i: (chrom_key(out["Chr"][i]), out["Start"][i]))   # chr2 before chr10
     return {c: [v[i] for i in order] for c, v in out.items()}
 
 

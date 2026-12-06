@@ -250,7 +250,8 @@ class RunIndex:
             return
         rows = self.run.table(ann.id, "peak_genes")[:MAX_ROWS]
         for r in rows:
-            genes = [g for g in (r.get("promoter_symbols") or "").split(";") if g and g != "NA"]
+            prom = [g for g in (r.get("promoter_symbols") or "").split(";") if g and g != "NA"]
+            genes = list(prom)
             if r.get("nearest_symbol") and r["nearest_symbol"] != "NA":
                 genes.append(r["nearest_symbol"])
             genes = list(dict.fromkeys(genes))
@@ -259,7 +260,7 @@ class RunIndex:
                              f"{r.get('PeakID')} {locus} {r.get('Chr')} " + " ".join(genes),
                              ann.id, f"{r.get('region_class')} · nearest {r.get('nearest_symbol')} "
                                      f"({r.get('distance_to_tss')} bp to TSS)" +
-                             (f" · promoter of {', '.join(genes[:-1])}" if len(genes) > 1 else ""),
+                             (f" · promoter of {', '.join(dict.fromkeys(prom))}" if prom else ""),
                              {"locus": locus, "genes": genes, "region_class": r.get("region_class")}))
             for g in genes:
                 self.genes[g]["peaks"].append(r)

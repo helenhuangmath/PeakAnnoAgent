@@ -70,7 +70,7 @@ EXAMPLES: Dict[str, dict] = {
         "title": "H3K4me3 ChIP-seq, mouse macrophages",
         "genome": "mm10", "prefix": "k4me3", "n_peaks": 800, "kind": "ENCODE",
         "blurb": "The 800 strongest promoter-mark peaks in unstimulated bone-marrow macrophages. Nearly all "
-                 "promoter: tests the TSS window and gene-set choice; motifs are skipped for a broad mark.",
+                 "promoter: tests the TSS window and gene-set choice; motifs are scanned over all peaks.",
         "source": "ENCODE ENCSR916IRY (Hoffmann lab), file ENCFF813FPW, replicated peaks, mm10",
         "files": {"peaks": "example_h3k4me3_bmdm_mm10.bed", "biology": "example_h3k4me3_bmdm_biology.json"},
     },
@@ -436,7 +436,9 @@ def create_app(runs_dir: str = "runs", model: str = DEFAULT_MODEL,
                                offline=form.get("offline") == "1",
                                use_llm=form.get("mode", "agent") == "agent", model=form.get("model") or model,
                                effort=form.get("effort") or "high", max_turns=int(form.get("max_turns") or 40),
-                               chipatlas_wait_min=float(form.get("chipatlas_wait") or 25))
+                               chipatlas_wait_min=float(form.get("chipatlas_wait") or 25),
+                               **{k: int(form[k]) for k in ("promoter_upstream", "promoter_downstream",
+                                                            "distal_max_distance") if (form.get(k) or "").strip()})
             if config.use_llm:
                 try:
                     import anthropic  # noqa: F401
@@ -508,7 +510,7 @@ def create_app(runs_dir: str = "runs", model: str = DEFAULT_MODEL,
         if run is None or eid not in run.store.items:
             abort(404)
         ev = run.store.items[eid]
-        return jsonify(explore_data(ev, lambda name: run.table(eid, name)))
+        return jsonify(explore_data(ev, lambda name: run.table(eid, name), palette=run.config.get("palette")))
 
     # -- api ---------------------------------------------------------------
     @app.get("/api/runs")

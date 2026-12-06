@@ -84,7 +84,11 @@ def run_peak_qc(peaks: Peaks, out_dir, prefix: str, blacklist: Optional[str] = N
                              f"'{peaks.chrom[0]}'); the gene models use chr1, chr2, ...")
         raise ValueError("No valid peaks remain after QC and blacklist filtering.")
     clean_path = clean.write_bed(out_dir / f"{prefix}_qc_clean_peaks.bed")
-    figs = figures.qc_figures(width, q[2], [(c, k) for c, k in chrom if STANDARD.match(c)] or chrom, out_dir, prefix)
+    try:
+        figs = figures.qc_figures(width, q[2], [(c, k) for c, k in chrom if STANDARD.match(c)] or chrom, out_dir, prefix)
+    except Exception as err:                           # a failed figure must not lose the QC result
+        figs = {}
+        warnings.append(f"QC figures failed: {err}")
     return {
         "n_peaks": n, "n_clean_peaks": len(clean),
         "width": dict(zip(("min", "q25", "median", "q75", "max"), q)),

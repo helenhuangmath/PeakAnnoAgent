@@ -142,6 +142,21 @@
     if (params.get("q")) { $("#q").value = params.get("q"); showPart("search"); search(params.get("q")); }
   }
 
+  // ---------------------------------------------------------------- figures: click to enlarge (Esc or click closes)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("figure a.zoom");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;      // modified clicks still open a new tab
+    e.preventDefault();
+    const box = document.createElement("div");
+    box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "figure, enlarged");
+    box.innerHTML = `<button type="button" class="x" aria-label="close">×</button><img alt="${esc(a.querySelector("img").alt)}" src="${esc(a.getAttribute("href"))}">`;
+    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (ev) => { if (ev.key === "Escape") close(); };
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(box);
+  });
+
   // ---------------------------------------------------------------- pathway explorer (explore.js)
   window.peakSearch = (q) => { if ($("#q")) { $("#q").value = q; showPart("search"); search(q); } };
   document.querySelectorAll(".explore[id^='explore-']").forEach(async (box) => {

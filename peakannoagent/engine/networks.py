@@ -111,10 +111,14 @@ def gene_concept(rows: List[dict], padj_cutoff: float, lead_terms: List[str], n_
     if len(chosen) < 2:
         return None
     terms = [by_term[t] for t in chosen]
-    links = [(t["term"], g) for t in terms for g in split_genes(t["genes"])[:max_genes]]
-    degree: Dict[str, int] = {}
-    for _, gene in links:
-        degree[gene] = degree.get(gene, 0) + 1
+    members = {t["term"]: split_genes(t["genes"]) for t in terms}
+    degree: Dict[str, int] = {}                     # counted on every gene of a term, not on the genes drawn
+    for genes in members.values():
+        for gene in dict.fromkeys(genes):
+            degree[gene] = degree.get(gene, 0) + 1
+    # A term with many genes shows its most shared ones first (gene lists are alphabetical).
+    links = [(term, g) for term, genes in members.items()
+             for g in sorted(dict.fromkeys(genes), key=lambda g: (-degree[g], g))[:max_genes]]
     hubs = sorted(({"gene": g, "n_pathways": k} for g, k in degree.items() if k >= 2), key=lambda h: (-h["n_pathways"], h["gene"]))
     return {"terms": terms, "links": links, "hub_genes": hubs}
 
@@ -133,7 +137,7 @@ def run_pathway_networks(rows: List[dict], out_dir, prefix: str, padj_cutoff: fl
             em = build_enrichment_map(sub, padj_cutoff, top_n, min_jaccard)
             if em:
                 png, pos, colours = figures.enrichment_map_figure(em["nodes"], em["edges"],
-                                                                  f"Pathway enrichment map: {method}", out_dir,
+                                                                  f"Pathway enrichment map: {figures.collection_label(method)}", out_dir,
                                                                   f"{prefix}_network_{tag}")
                 figs[f"map_{method}"] = png
                 cols = ("term", "module", "module_label", "padj", "count", "groups", "genes", "x", "y")
@@ -160,7 +164,7 @@ def run_pathway_networks(rows: List[dict], out_dir, prefix: str, padj_cutoff: fl
                 spare = palette().colors(len(cn["terms"]))
                 term_colour = {t["term"]: colours.get(t["term"], spare[i]) for i, t in enumerate(cn["terms"])}
                 figs[f"cnet_{method}"] = figures.gene_concept_figure(cn["terms"], cn["links"], term_colour,
-                                                                     f"Gene-pathway network: {method}", out_dir,
+                                                                     f"Gene-pathway network: {figures.collection_label(method)}", out_dir,
                                                                      f"{prefix}_cnet_{tag}")
                 if cn["hub_genes"]:
                     hubs[method] = cn["hub_genes"][:15]

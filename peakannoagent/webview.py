@@ -12,7 +12,8 @@ from typing import Callable, Dict, List, Optional
 
 from .explore import explore_data, has_explore
 from .evidence import Evidence
-from .report import _dataset_list, _fmt, _paper_list, auto_interpretation, md, md_inline, methods_text
+from .report import (_dataset_list, _fmt, _paper_list, auto_interpretation, md, md_inline, methods_text,
+                     summary_label)
 from .search import Run, _f
 
 def esc(x) -> str:
@@ -64,17 +65,17 @@ def _table(rows: List[dict], show: int = 12, cap: int = 500) -> str:
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>')
 
 
-def _summary_html(summary: dict) -> str:
+def _summary_html(summary: dict, top: bool = True) -> str:
     """Like report._summary_html, with interactive tables."""
     scalars, blocks = [], []
     for key, value in summary.items():
-        label = key.replace("_", " ")
+        label = summary_label(key) if top else str(key).replace("_", " ")
         if isinstance(value, list) and value and isinstance(value[0], dict):
             blocks.append(f"<h4>{esc(label)}</h4>" + _table(value, 12))
         elif isinstance(value, dict) and value and all(not isinstance(v, (dict, list)) for v in value.values()):
             scalars.append((label, ", ".join(f"{k}: {_fmt(v)}" for k, v in value.items())))
         elif isinstance(value, dict) and value:
-            blocks.append(f"<h4>{esc(label)}</h4>" + _summary_html(value))
+            blocks.append(f"<h4>{esc(label)}</h4>" + _summary_html(value, False))
         elif isinstance(value, str) and os.path.isabs(value):
             continue
         elif value not in (None, "", [], {}):
@@ -101,14 +102,15 @@ class View:
 
     def _figure(self, name: str, path: str) -> str:
         """Inline figure (PNG preview, or the PDF itself when no preview exists) with download links."""
-        from .report import figure_files
+        from .report import figure_files, figure_note
         png_file, pdf_file = figure_files(path)
         png, pdf = self._url(str(png_file)), self._url(str(pdf_file))
         label = esc(name.replace("_", " "))
         links = " · ".join(f'<a href="{u}" download>{t}</a>' for u, t in ((png, "PNG"), (pdf, "PDF")) if u)
-        cap = f'<figcaption><span>{label}</span><span class="dl">{links}</span></figcaption>'
+        note = f'<p class="fignote">{esc(figure_note(name))}</p>' if figure_note(name) else ""
+        cap = f'<figcaption><span>{label}</span><span class="dl">{links}</span></figcaption>{note}'
         if png:
-            return (f'<figure><a href="{png}" target="_blank" rel="noopener" title="open full size">'
+            return (f'<figure><a class="zoom" href="{png}" target="_blank" rel="noopener" title="click to enlarge">'
                     f'<img loading="lazy" alt="{label}" src="{png}"></a>{cap}</figure>')
         if pdf:
             return (f'<figure class="pdf"><object data="{pdf}#toolbar=0&navpanes=0" type="application/pdf">'
@@ -176,15 +178,15 @@ class View:
         s, store = [], self.store
         qc, ann = store.latest("peak_qc"), store.latest("annotate_peaks")
         if qc:
-            s.append({"label": "Peaks after QC", "value": qc.summary.get("n_clean_peaks"),
+            s.append({"label": "Peaks after QC", "value": qc.summary.get("n_clean_peaks"), "part": "annotation",
                       "sub": f"of {qc.summary.get('n_peaks')} · median {qc.summary.get('width', {}).get('median')} bp"})
         if ann:
             rc = ann.summary.get("region_class_counts", {})
             tot = sum(rc.values()) or 1
             s.append({"label": "Promoter peaks", "value": f"{100 * rc.get('promoter', 0) / tot:.0f}%",
-                      "sub": f"{100 * (rc.get('distal', 0) + rc.get('distal_far', 0)) / tot:.0f}% distal"})
+                      "part": "annotation", "sub": f"{100 * (rc.get('distal', 0) + rc.get('distal_far', 0)) / tot:.0f}% distal"})
             s.append({"label": "Genes linked", "value": ann.summary.get("gene_set_sizes", {}).get("all"),
-                      "sub": f"{ann.summary.get('gene_set_sizes', {}).get('promoter')} at promoters"})
+                      "part": "annotation", "sub": f"{ann.summary.get('gene_set_sizes', {}).get('promoter')} at promoters"})
         def count_sig(v) -> int:
             if isinstance(v, list):
                 return sum(int(x.get("N") or 0) for x in v if isinstance(x, dict))
@@ -192,37 +194,59 @@ class View:
                 return int(v or 0)
             except (TypeError, ValueError):
                 return 0
-        n_sig = sum(count_sig(e.summary.get("n_significant")) for e in store.items.values()
-                    if e.tool == "enrich_pathways" and e.status == "ok")
+        # A term enriched in the promoter, distal and all-peaks groups is one gene set, not three.
+        # Older runs only stored the count per collection and group: for those the
+        # largest group of each collection is shown (a lower bound of the distinct terms).
+        best: Dict[str, int] = {}
+        exact = True
+        for e in store.items.values():
+            if e.tool != "enrich_pathways" or e.status != "ok":
+                continue
+            distinct = e.summary.get("n_significant_terms")
+            if isinstance(distinct, dict):
+                counts = {str(m): count_sig(k) for m, k in distinct.items()}
+            else:
+                exact = False
+                counts = {}
+                v = e.summary.get("n_significant")
+                for x in v if isinstance(v, list) else []:
+                    if isinstance(x, dict):
+                        counts[str(x.get("method"))] = max(counts.get(str(x.get("method")), 0), count_sig(x.get("N")))
+            for m, k in counts.items():                # a collection tested twice counts once
+                best[m] = max(best.get(m, 0), k)
+        n_sig = sum(best.values())
         if n_sig:
-            s.append({"label": "Enriched gene sets", "value": n_sig, "sub": "padj < 0.05, all collections"})
+            s.append({"label": "Enriched gene sets", "value": n_sig, "part": "pathways",
+                      "sub": "distinct terms, padj ≤ 0.05" if exact
+                      else "padj ≤ 0.05, largest peak group per collection"})
         mot = [e for e in store.items.values() if e.tool == "find_motifs" and e.status == "ok"]
         if mot:
-            s.append({"label": "Significant motifs", "value": max(count_sig(e.summary.get("n_significant")) for e in mot),
+            s.append({"label": "Significant motifs", "part": "motifs", "value": max(count_sig(e.summary.get("n_significant")) for e in mot),
                       "sub": f"{len(mot)} scan(s)"})
         pc = store.latest("pathway_consensus")
         if pc and pc.summary.get("lists"):
             lst = pc.summary["lists"].get("all") or next(iter(pc.summary["lists"].values()))
             tiers = lst.get("n_terms_by_tier") or {}
-            s.append({"label": "Consensus themes", "value": len(lst.get("top_themes") or []),
+            s.append({"label": "Consensus themes", "part": "pathways", "value": len(lst.get("top_themes") or []),
                       "sub": f"{tiers.get('ROBUST', 0)} robust · {tiers.get('SUPPORTED', 0)} supported terms"})
         ca = store.latest("chipatlas_collect")
         if ca:
-            s.append({"label": "Co-binding factors", "value": len(ca.summary.get("top_antigens") or []),
+            s.append({"label": "Co-binding factors", "part": "regulators", "value": len(ca.summary.get("top_antigens") or []),
                       "sub": f"{ca.summary.get('n_experiments_tested')} public experiments"})
         exp = store.latest("check_expectations")
         if exp:
-            s.append({"label": "Expected genes bound", "value": exp.summary.get("genes_recovered"),
+            s.append({"label": "Expected genes bound", "part": "expression", "value": exp.summary.get("genes_recovered"),
                       "sub": "TFs not tested" if exp.summary.get("tfs_tested") is False
                       else f"TFs recovered {exp.summary.get('tfs_recovered')}"})
         if store.references:
-            s.append({"label": "Papers", "value": len(store.references), "sub": f"{len(store.datasets)} datasets"})
+            s.append({"label": "Papers", "part": "literature", "value": len(store.references), "sub": f"{len(store.datasets)} datasets"})
         return s
 
     def overview(self) -> str:
         b = self.run.biology
-        tiles = "".join(f'<div class="tile"><b>{esc(t["label"])}</b><span class="v">{esc(t["value"])}</span>'
-                        f'<span class="s">{esc(t["sub"])}</span></div>' for t in self.stats())
+        tiles = "".join(f'<a class="tile" href="#{esc(t.get("part", "summary"))}" data-part="{esc(t.get("part", "summary"))}" '
+                        f'title="open this part"><b>{esc(t["label"])}</b><span class="v">{esc(t["value"])}</span>'
+                        f'<span class="s">{esc(t["sub"])}</span></a>' for t in self.stats())
         rows = [("Assay", b.get("assay")), ("Target", b.get("target")), ("Cell type", b.get("cell_type")),
                 ("Condition", b.get("condition")), ("Expected genes", ", ".join(b.get("expected_genes") or [])),
                 ("Expected TFs", ", ".join(b.get("expected_tfs") or []))]
@@ -242,11 +266,48 @@ class View:
         if self.run.config.get("use_llm") and exec_sum:
             first = exec_sum.split("</p>")[0] + "</p>" if self.run.narrative.get("html") else exec_sum.split("\n\n")[0]
             lead = f'<div class="lead">{self._md(first)}<p class="more"><a href="#summary" data-part="summary">Read the full summary →</a></p></div>'
-        return (f'<div class="tiles">{tiles}</div>{lead}'
+        return (f'<div class="tiles">{tiles}</div>{lead}{self.glance()}'
                 f'<div class="two"><section><h3>What you told the agent</h3>'
                 f'{"<table class=kv>" + bio + "</table>" if bio else ""}{notes}'
                 f'{"" if bio or notes else "<p class=muted>No prior biology was given.</p>"}</section>'
                 f'<section><h3>What the agent did</h3><ol class="steps">{"".join(steps)}</ol></section></div>')
+
+    def glance(self) -> str:
+        """The two pictures a reader wants first, drawn in HTML: where the peaks fall (feature types)
+        and the leading pathway modules. Each links to the part with the full result."""
+        from .engine.common import DEFAULT_PALETTE, Palette, resolve_palette
+        from .engine.figures import feature_colors, pretty_term
+        cols = []
+        ann = self.store.latest("annotate_peaks")
+        pct = (ann.summary.get("feature_pct") or {}) if ann else {}
+        pct = {k: float(v) for k, v in pct.items() if isinstance(v, (int, float)) and v > 0}
+        if pct:
+            try:
+                pal = Palette(resolve_palette(self.run.config.get("palette")))
+            except ValueError:
+                pal = Palette(DEFAULT_PALETTE)
+            colour = feature_colors(list(pct), pal)
+            segs = "".join(f'<span style="width:{v:.2f}%;background:{colour[k]}" title="{esc(k)}: {v:.1f}%"></span>'
+                           for k, v in pct.items())
+            key = "".join(f'<li><i style="background:{colour[k]}"></i>{esc(k)} <b>{v:.1f}%</b></li>' for k, v in pct.items())
+            cols.append(f'<section><h3>Where the peaks fall</h3><div class="fbar" role="img" '
+                        f'aria-label="feature distribution of the peaks">{segs}</div><ul class="fkey">{key}</ul>'
+                        f'<p class="more"><a href="#{ann.id}">Annotation figures and tables →</a></p></section>')
+        mods = []
+        for ev in self.store.items.values():
+            if ev.tool == "enrich_pathways" and ev.status == "ok":
+                for method, rows in (ev.summary.get("pathway_modules") or {}).items():
+                    mods.extend((m.get("best_padj") if isinstance(m.get("best_padj"), (int, float)) else 1.0, method, m, ev)
+                                for m in rows if isinstance(m, dict))
+        mods.sort(key=lambda x: x[0])
+        if mods:
+            items = "".join(f'<li><b>{esc(pretty_term(str(m.get("lead_term"))))}</b>'
+                            f'<span>{esc(method)} · {esc(m.get("n_terms"))} term{"" if m.get("n_terms") == 1 else "s"} · '
+                            f'padj {_fmt(float(p))} <a class="cite" href="#{ev.id}">{ev.id}</a></span></li>'
+                            for p, method, m, ev in mods[:3])
+            cols.append(f'<section><h3>Leading pathway modules</h3><ol class="mods">{items}</ol>'
+                        f'<p class="more"><a href="#pathways" data-part="pathways">Explore the pathways →</a></p></section>')
+        return f'<div class="two glance">{"".join(cols)}</div>' if cols else ""
 
     def _md(self, text: str) -> str:
         return text if self.run.narrative.get("html") else md(text, self.store)

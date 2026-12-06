@@ -103,7 +103,27 @@ def figure_files(path: str):
     return p, pdf
 
 
-def _img(path: str, report_dir: Path | None = None) -> str:
+# How to read the network figures. Shown as the caption, not drawn into the image.
+FIGURE_NOTES = {
+    "map_": "Nodes are pathways (size: genes in the term). Edges join pathways that share genes (width: Jaccard "
+            "index; dashed edges join different modules). A module is a group of pathways that share genes; modules "
+            "are numbered by significance and named after their most significant pathway.",
+    "cnet_": "The leading pathways and their genes. Dark genes belong to several of the pathways shown (hubs); "
+             "the other genes take the colour of their pathway. At most 25 genes are drawn per pathway, the "
+             "most shared first.",
+    "feature_bar": "Each peak is assigned one feature type, by priority. Percentages are of all peaks.",
+}
+
+
+def figure_note(key: Optional[str]) -> str:
+    """The reading note of a figure, by its key in an evidence record ("map_go_bp", "cnet_kegg")."""
+    for prefix, text in FIGURE_NOTES.items():
+        if key and str(key).startswith(prefix):
+            return text
+    return ""
+
+
+def _img(path: str, report_dir: Path | None = None, key: Optional[str] = None) -> str:
     png, pdf = figure_files(path)
     name = esc(png.stem.replace("_", " "))
     links = []
@@ -124,7 +144,8 @@ def _img(path: str, report_dir: Path | None = None) -> str:
     if not raw and not links:
         return ""
     dl = f'<span class="dl">Download: {" · ".join(links)}</span>' if links else ""
-    caption = f'<figcaption><span>{name}</span>{dl}</figcaption>'
+    note = f'<p class="fignote">{esc(figure_note(key))}</p>' if figure_note(key) else ""
+    caption = f'<figcaption><span>{name}</span>{dl}</figcaption>{note}'
     if not raw:
         return f'<figure>{caption}</figure>'
     # Show previews at ~80 px per inch so a figure's type size stays constant whatever its canvas
@@ -163,16 +184,44 @@ def _table(rows: List[dict], max_rows: int = 15, cls: str = "data") -> str:
     return f'<div class="scroll"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{more}'
 
 
-def _summary_html(summary: dict) -> str:
+# Readable names of the summary fields shown on evidence cards (the JSON keeps the short keys).
+SUMMARY_LABELS = {
+    "n_peaks": "Peaks in the file", "n_clean_peaks": "Peaks after QC", "width": "Peak width (bp)",
+    "n_duplicated": "Duplicate peaks", "n_nonstandard_chrom": "Peaks on non-standard contigs",
+    "n_blacklisted": "Blacklisted peaks", "top_chromosomes": "Chromosomes with most peaks",
+    "reference": "Gene models", "region_class_counts": "Peaks by region class",
+    "feature_pct": "Feature type (% of peaks)", "region_distribution_pct": "Genomic region (% of peaks)",
+    "median_abs_distance_to_tss": "Median distance to a TSS (bp)", "gene_set_sizes": "Genes linked to peaks",
+    "example_promoter_genes": "Example promoter genes", "promoter_window": "Promoter window (bp)",
+    "downstream_bp": "Downstream window (bp)", "timing_sec": "Run time (s)",
+    "methods": "Collections tested", "failed_methods": "Collections that failed",
+    "gene_set_sources": "Gene-set sources", "groups": "Genes per peak group",
+    "universe_size": "Background genes", "n_significant": "Significant terms per collection and peak group",
+    "n_significant_terms": "Distinct significant terms per collection", "top_terms": "Top terms",
+    "pathway_modules": "Pathway modules", "hub_genes": "Hub genes (in several of the top pathways)",
+    "n_sequences": "Peaks scanned", "n_input_peaks": "Peaks given", "window_bp": "Scan window (bp)",
+    "top_motifs": "Top motifs", "top_nominal": "Best motifs by raw p (not significant)",
+}
+
+
+def summary_label(key: str) -> str:
+    """Card label of a summary field: "n_nonstandard_chrom" -> "Peaks on non-standard contigs"."""
+    if key in SUMMARY_LABELS:
+        return SUMMARY_LABELS[key]
+    text = str(key).replace("_", " ")
+    return text[:1].upper() + text[1:]
+
+
+def _summary_html(summary: dict, top: bool = True) -> str:
     scalars, blocks = [], []
     for key, value in summary.items():
-        label = key.replace("_", " ")
+        label = summary_label(key) if top else str(key).replace("_", " ")
         if isinstance(value, list) and value and isinstance(value[0], dict):
             blocks.append(f"<h4>{esc(label)}</h4>" + _table(value, 12))
         elif isinstance(value, dict) and value and all(not isinstance(v, (dict, list)) for v in value.values()):
             scalars.append((label, ", ".join(f"{k}: {_fmt(v)}" for k, v in value.items())))
         elif isinstance(value, dict) and value:
-            blocks.append(f"<h4>{esc(label)}</h4>" + _summary_html(value))
+            blocks.append(f"<h4>{esc(label)}</h4>" + _summary_html(value, False))
         elif isinstance(value, str) and os.path.isabs(value):
             continue                      # file paths belong in the table links, not the summary
         elif value not in (None, "", [], {}):
@@ -203,7 +252,7 @@ def _dataset_list(datasets: List[dict]) -> str:
     return "<ul class='refs'>" + "".join(items) + "</ul>"
 
 
-def evidence_card(ev: Evidence, report_dir: Path) -> str:
+def evidence_card(ev: Evidence, report_dir: Path, palette: Optional[str] = None) -> str:
     status_cls = {"ok": "ok", "error": "err", "skipped": "skip"}.get(ev.status, "skip")
     parts = [f'<article class="card" id="{ev.id}"><header><span class="eid">{ev.id}</span> '
              f'<h3>{esc(ev.title)}</h3><span class="status {status_cls}">{esc(ev.status)}</span></header>']
@@ -229,7 +278,7 @@ def evidence_card(ev: Evidence, report_dir: Path) -> str:
             return []
         parts.append(f'<section class="explore-box"><h4>Explore the pathways</h4><div class="explore" id="explore-{ev.id}">'
                      f'<p class="muted">Interactive view needs JavaScript.</p></div></section>'
-                     f'<script type="application/json" id="explore-data-{ev.id}">{inline_json(explore_data(ev, table))}</script>')
+                     f'<script type="application/json" id="explore-data-{ev.id}">{inline_json(explore_data(ev, table, palette=palette))}</script>')
     if summary:
         parts.append(_summary_html(summary))
     if interactive:
@@ -239,8 +288,8 @@ def evidence_card(ev: Evidence, report_dir: Path) -> str:
         parts.append(_paper_list(papers))
     if datasets:
         parts.append(_dataset_list(datasets))
-    for fig in ev.figures.values():
-        parts.append(_img(fig, report_dir))
+    for key, fig in ev.figures.items():
+        parts.append(_img(fig, report_dir, key))
     if ev.warnings:
         parts.append("<ul class='warn'>" + "".join(f"<li>{esc(w)}</li>" for w in ev.warnings) + "</ul>")
     for name, path in ev.tables.items():
@@ -541,7 +590,7 @@ Helvetica,Arial,sans-serif}
 h1,h2{color:var(--fg);font-weight:700}
 h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}
 h2{font-size:1.3rem;margin:2.2em 0 .6em;padding:8px 12px;background:var(--grey);border-left:4px solid var(--accent);border-radius:4px}
-h3{font-size:1.02rem;margin:0}h4{margin:1em 0 .3em;font-size:.92rem;color:var(--muted);text-transform:capitalize}
+h3{font-size:1.02rem;margin:0}h4{margin:1em 0 .3em;font-size:.92rem;color:var(--muted)}
 a{color:var(--accent)}a:hover{color:var(--brand)}.muted{color:var(--muted);font-size:.88em}nav{display:flex;flex-wrap:wrap;gap:6px 8px;
 margin:12px 0 0;font-size:.9em}nav a{background:var(--grey);color:var(--fg);padding:4px 10px;border-radius:4px;text-decoration:none}nav a:hover{background:var(--brand);color:#fff}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;
 margin:14px 0}.meta div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;padding:8px 10px}
@@ -555,7 +604,7 @@ background:var(--code);padding:8px;border-radius:6px;font-size:.85em}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.85em;margin:.4em 0}
 th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
 th{color:var(--brand);border-bottom:2px solid var(--line)}table.data th{position:sticky;top:0;background:var(--card)}table.kv th{color:var(--muted);font-weight:500;
-white-space:nowrap;text-transform:capitalize}figure{margin:10px 0}figcaption{font-size:.8em}figure img{max-width:100%;height:auto;
+white-space:nowrap}figure{margin:10px 0}.fignote{font-size:.82em;color:var(--muted);margin:.3em 0 0;max-width:70em}figcaption{font-size:.8em}figure img{max-width:100%;height:auto;
 border-radius:6px;background:#fff}ul.warn{background:var(--warn-bg);color:var(--warn);border-radius:6px;
 padding:8px 8px 8px 28px;font-size:.9em}details{margin:.5em 0}summary{cursor:pointer;color:var(--muted)}
 .summary{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;
@@ -576,7 +625,7 @@ figcaption{display:flex;justify-content:space-between;gap:10px;color:var(--muted
 .explore{padding:10px 12px}.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}
 .ex-tabs{display:flex;gap:4px}.ex-tab{font:inherit;font-size:.88em;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:4px;cursor:pointer}
 .ex-tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.ex-controls{display:flex;flex-wrap:wrap;gap:10px;font-size:.86em;color:var(--muted)}.ex-controls label{display:inline-flex;align-items:center;gap:6px}
+.ex-controls{display:block;font-size:.95em;color:var(--muted);margin-bottom:10px}.ex-controls label{display:inline-flex;align-items:center;gap:6px}
 .ex-controls select{margin:0;padding:3px 6px}.ex-dl{margin-left:auto;display:flex;align-items:center;gap:8px}
 .ex-link{font:inherit;font-size:.86em;background:none;border:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
 .ex-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}@media (max-width:900px){.ex-body{grid-template-columns:1fr}}
@@ -588,7 +637,26 @@ figcaption{display:flex;justify-content:space-between;gap:10px;color:var(--muted
 .ex-gene{font:inherit;font-size:.82em;padding:2px 8px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.ex-gene:hover{border-color:var(--accent)}
 .ex-actions{display:flex;gap:12px;margin:4px 0 8px}.ex-geneinfo{background:var(--grey);border-radius:4px;padding:8px 10px;margin:6px 0;font-size:.92em}
 .ex-geneinfo .ex-term{display:inline-block;margin:4px 6px 0 0;font-size:.9em}.ex-list{margin:4px 0;padding-left:18px}
-.ex-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.82em;color:var(--muted)}.ex-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.ex-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:.92em;color:var(--muted)}.ex-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.ex-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ex-pill{font:inherit;font-size:.95em;font-weight:600;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ex-pill:hover{border-color:var(--brand)}.ex-pill.on{background:var(--brand);border-color:var(--brand);color:#fff}.ex-pill.none{font-weight:400;color:var(--muted)}
+.ex-n{font-size:.82em;font-weight:700;min-width:1.6em;text-align:center;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.08)}.ex-pill.on .ex-n{background:rgba(255,255,255,.28)}
+.ex-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ex-controls input.ex-find{display:inline-block;width:210px;max-width:100%;margin:0 0 0 auto;padding:5px 10px;font:inherit;font-size:.95em;border:1px solid var(--line);border-radius:4px}
+.ex-tip{position:fixed;z-index:1000;max-width:360px;background:#2c3e50;color:#fff;padding:8px 11px;border-radius:6px;font-size:.9em;line-height:1.4;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.page{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1400px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:22px 10px 30px 16px;border-right:1px solid var(--line);font-size:.92em}
+.side-title{font-size:.75em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px 10px}
+.side a{display:block;padding:5px 10px;border-left:3px solid transparent;border-radius:0 4px 4px 0;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side a.l1{font-weight:700;margin-top:6px}.side a.l2{padding-left:20px;color:var(--muted);font-size:.86em;text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+.side a.l3{padding-left:20px;font-size:.95em}.side a.skipped,.side a.error{color:var(--muted)}.side a.error::after{content:" ⚠";color:var(--err)}
+.side a:hover{background:var(--grey);color:var(--fg)}.side a.on{border-left-color:var(--accent);background:var(--grey);font-weight:700}
+h2,h3[id],article.card{scroll-margin-top:14px}
+@media (min-width:1101px){main>nav{display:none}}
+@media (max-width:1100px){.page{display:block}.side{display:none}}
+@media print{.page{display:block}.side{display:none}}
+.ex-tipgenes{opacity:.85;font-size:.94em}.ex-svg .bar:hover>rect:first-of-type,.ex-svg .bar.sel>rect:first-of-type{fill:#eef3f5;fill-opacity:1}
 """
 
 REPORT_EXPLORE_JS = """
@@ -605,6 +673,28 @@ REPORT_EXPLORE_JS = """
       }});
     } catch (e) { box.textContent = 'Interactive view unavailable: ' + e; }
   });
+})();
+"""
+
+# Sidebar: mark the section being read, and keep that link in view inside the sidebar.
+REPORT_SIDE_JS = """
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side a'));
+  if (!links.length) return;
+  var targets = links.map(function(a){ return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  var current = null, queued = false;
+  function mark(){
+    queued = false;
+    var best = 0;
+    for (var i = 0; i < targets.length; i++) if (targets[i] && targets[i].getBoundingClientRect().top <= 90) best = i;
+    if (best === current) return;
+    current = best;
+    links.forEach(function(a, i){ a.classList.toggle('on', i === best); });
+    var a = links[best], box = a.parentNode;
+    if (a.offsetTop < box.scrollTop + 40 || a.offsetTop > box.scrollTop + box.clientHeight - 60) box.scrollTop = a.offsetTop - box.clientHeight / 2;
+  }
+  window.addEventListener('scroll', function(){ if (!queued) { queued = true; requestAnimationFrame(mark); } }, {passive: true});
+  mark();
 })();
 """
 
@@ -715,7 +805,8 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
          f"<link href='https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap' rel='stylesheet'>"
          f"<style>{CSS}</style></head><body>"
          f"<div class='topbar'><a class='brand' href='https://github.com/helenhuangmath/PeakAnnoAgent'><span>◆</span> PeakAnnoAgent</a>"
-         f"<span class='right'>Report · {datetime.now():%Y-%m-%d %H:%M} · v{__version__}</span></div><main>"]
+         f"<span class='right'>Report · {datetime.now():%Y-%m-%d %H:%M} · v{__version__}</span></div><div class='page'><!--SIDE--><main>"]
+    toc: List[tuple] = []        # sidebar entries: (level, anchor, label, css class)
     p.append(f"<h1>{esc(narrative.get('title') or 'Peak annotation report')}</h1>")
     from .outcome import assess_run
     completion = (state or {}).get("completion") or assess_run(store, config)
@@ -744,6 +835,7 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
             p.append(f"<p><b>Expected TFs:</b> {esc(', '.join(bio.expected_tfs))}</p>")
         p.append("</details>")
 
+    toc.append((1, "summary", "Summary", ""))
     p.append("<h2 id='summary'>Summary</h2>")
     if unverified:
         p.append(f"<p class='flag'>{len(unverified)} citation(s) in the narrative do not match any result from "
@@ -751,6 +843,7 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
     p.append(f"<div class='summary'>{md(narrative.get('executive_summary', ''), store)}</div>")
 
     hyps = narrative.get("hypotheses") or []
+    toc.append((1, "hypotheses", "Hypotheses", ""))
     p.append("<h2 id='hypotheses'>Hypotheses and next experiments</h2>")
     if hyps:
         for i, h in enumerate(hyps, 1):
@@ -761,6 +854,7 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
     else:
         p.append("<p class='muted'>None generated.</p>")
 
+    toc.append((1, "interpretation", "Interpretation", ""))
     p.append("<h2 id='interpretation'>Interpretation</h2>")
     for s in narrative.get("sections") or []:
         p.append(f"<h3>{esc(s.get('heading'))}</h3>{md(s.get('body', ''), store)}")
@@ -770,13 +864,22 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
 
     p.append("<h2 id='results'>Results</h2><p class='muted'>Each result has an id (E1, E2, …) that the "
              "narrative cites. Tables are linked relative to this report.</p>")
+    toc.append((1, "results", "Results", ""))
     for heading, tools in TOOL_SECTIONS:
         cards = [e for e in visible if e.tool in tools]
         if cards:
-            p.append(f"<h3 style='margin-top:1.4em'>{esc(heading)}</h3>")
-            p.extend(evidence_card(e, report_dir) for e in cards)
+            anchor = "res-" + re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+            toc.append((2, anchor, heading, ""))
+            p.append(f"<h3 id='{anchor}' style='margin-top:1.4em'>{esc(heading)}</h3>")
+            for e in cards:
+                toc.append((3, e.id, f"{e.id} {e.title}", "" if e.status == "ok" else e.status))
+                p.append(evidence_card(e, report_dir, getattr(config, "palette", None)))
 
-    p.append(_igv_section(config, store, state or {}))
+    igv = _igv_section(config, store, state or {})
+    if "id=\"browser\"" in igv or "id='browser'" in igv:
+        toc.append((1, "browser", "Genome browser", ""))
+    p.append(igv)
+    toc += [(1, "references", "References and datasets", ""), (1, "methods", "Methods", ""), (1, "log", "Analysis log", "")]
 
     p.append("<h2 id='references'>References and datasets</h2>")
     p.append(_paper_list(list(store.references.values())) if store.references
@@ -802,6 +905,9 @@ def build_report(store: EvidenceStore, config, narrative: Optional[dict], out_pa
     p.append(f"<script>{REPORT_SEARCH_JS}</script>")
     if any(has_explore(e) for e in visible):
         p.append(f"<script>{explore_js()}</script><script>{REPORT_EXPLORE_JS}</script>")
-    p.append("</main></body></html>")
-    out.write_text("\n".join(p))
+    p.append(f"</main></div><script>{REPORT_SIDE_JS}</script></body></html>")
+    side = ("<aside class='side' aria-label='Report sections'><div class='side-title'>On this page</div>" + "".join(
+        f"<a class='l{level}{' ' + cls if cls else ''}' href='#{esc(anchor)}' title='{esc(label)}'>{esc(label)}</a>"
+        for level, anchor, label, cls in toc) + "</aside>")
+    out.write_text("\n".join(p).replace("<!--SIDE-->", side, 1))
     return {"path": str(out), "unverified_citations": unverified}
