@@ -137,7 +137,17 @@ def palette() -> Palette:
     return Palette(_palette.get())
 
 
-OFFLINE = False        # set per run: no downloads; cached files only
+OFFLINE = False        # process-wide switch (tests, scripts): no downloads; cached files only
+_offline = contextvars.ContextVar("peakannoagent_offline", default=False)
+
+
+def set_offline(on: bool) -> None:
+    """No downloads for the tools run from here on in this thread (cached files only)."""
+    _offline.set(bool(on))
+
+
+def is_offline() -> bool:
+    return bool(OFFLINE or _offline.get())
 
 
 class SkipTool(Exception):
@@ -177,7 +187,7 @@ def download(url: str, dest: Path, what: str = "file") -> Path:
     dest = Path(dest)
     if dest.is_file() and dest.stat().st_size > 0:
         return dest
-    if OFFLINE:
+    if is_offline():
         raise RuntimeError(f"The {what} is not in the cache ({dest}) and this run is offline. Run once with "
                            f"network access, or pass a local file.")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -202,6 +212,12 @@ def download(url: str, dest: Path, what: str = "file") -> Path:
         tmp.unlink(missing_ok=True)
     raise RuntimeError(f"Could not download the {what} from {url} ({error}). "
                        f"Download it yourself and pass the file instead.")
+
+
+def chrom_key(chrom: str):
+    """Sort key for natural chromosome order: chr1, chr2, ... chr10, ... chrX, chrY, chrM, then contigs."""
+    core = chrom[3:] if chrom.startswith("chr") else chrom
+    return (0, int(core), "") if core.isdigit() else (1, {"X": 0, "Y": 1, "M": 2, "MT": 2}.get(core, 3), core)
 
 
 def write_tsv(path, columns: Sequence[str], rows: Iterable[Sequence]) -> str:
@@ -240,39 +256,38 @@ def bh_adjust(pvalues: Sequence[float]) -> List[float]:
     return out
 
 
-def _style():
-    import matplotlib
-    matplotlib.use("Agg")
-    matplotlib.rcParams.update({
-        "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-        "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",       # text stays editable
-        "font.size": 15, "axes.titlesize": 18, "axes.titleweight": "bold", "axes.labelsize": 16,
-        "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.fontsize": 14, "legend.title_fontsize": 15,
-        "legend.frameon": False,
-        "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.8,
-        "axes.edgecolor": "black", "text.color": "black", "axes.labelcolor": "black",
-        "xtick.color": "black", "ytick.color": "black", "xtick.direction": "out", "ytick.direction": "out",
-        "figure.facecolor": "white", "savefig.facecolor": "white",
-    })
-    import matplotlib.pyplot as plt
-    return plt
+# Style of every figure. Applied with rc_context while a figure is drawn, so a notebook or script
+# that calls the engine keeps its own Matplotlib backend and rcParams.
+FIGURE_STYLE = {
+    "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+    "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",       # text stays editable
+    "font.size": 15, "axes.titlesize": 18, "axes.titleweight": "bold", "axes.labelsize": 16,
+    "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.fontsize": 14, "legend.title_fontsize": 15,
+    "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.8,
+    "axes.edgecolor": "black", "text.color": "black", "axes.labelcolor": "black",
+    "xtick.color": "black", "ytick.color": "black", "xtick.direction": "out", "ytick.direction": "out",
+    "figure.facecolor": "white", "savefig.facecolor": "white",
+}
 
 
 def save_figure(draw: Callable, out_dir, name: str, width: float = 7, height: float = 4.5) -> str:
     """Draw once and write a vector PDF in `out_dir`; `draw(fig)` adds axes to the figure. Returns
-    the PDF path. With previews on (full runs), a PNG is also written to `out_dir/.preview`."""
-    plt = _style()
+    the PDF path. With previews on (full runs), a PNG is also written to `out_dir/.preview`.
+    The figure is built without pyplot: no backend switch, no global state."""
+    import matplotlib
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig = plt.figure(figsize=(width, height))
-    try:
+    with matplotlib.rc_context(FIGURE_STYLE):
+        fig = Figure(figsize=(width, height))
+        FigureCanvasAgg(fig)
         draw(fig)
         fig.savefig(out_dir / f"{name}.pdf")
         if _previews.get():
             (out_dir / ".preview").mkdir(exist_ok=True)
             fig.savefig(preview_path(out_dir / f"{name}.pdf"), dpi=PREVIEW_DPI)
-    finally:
-        plt.close(fig)
     return str(out_dir / f"{name}.pdf")
 
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ from . import figures
 from .common import SkipTool, read_tsv, write_tsv
 from .peaks import Peaks
 
+HOMER_TIMEOUT_SEC = int(os.environ.get("PEAKANNO_HOMER_TIMEOUT") or 6 * 3600)
 HOMER_INSTALL = "install HOMER and its genome package (http://homer.ucsd.edu/homer/) so that findMotifsGenome.pl is on PATH"
 
 
@@ -76,8 +78,12 @@ def run_motifs(peaks: Peaks, out_dir, prefix: str, genome: str = "mm10", size: i
     with open(bed, "w") as handle:
         for i in range(n):
             handle.write(f"{peaks.chrom[i]}\t{peaks.start[i]}\t{peaks.end[i]}\t{peaks.ids[i]}\t.\t+\n")
-    proc = subprocess.run([exe, str(bed), genome, str(homer_dir), "-size", str(size), "-p", str(threads), "-nomotif"],
-                          capture_output=True, text=True)
+    try:
+        proc = subprocess.run([exe, str(bed), genome, str(homer_dir), "-size", str(size), "-p", str(threads),
+                               "-nomotif"], capture_output=True, text=True, timeout=HOMER_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"HOMER findMotifsGenome.pl did not finish within {HOMER_TIMEOUT_SEC // 60} minutes "
+                           f"({n} peaks). Scan fewer peaks (max_peaks) or raise PEAKANNO_HOMER_TIMEOUT (seconds).")
     known = homer_dir / "knownResults.txt"
     if proc.returncode != 0 or not known.is_file():
         tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-15:])

@@ -156,6 +156,12 @@
             <label><span>Effort</span><select name="effort"><option>low</option><option>medium</option><option selected>high</option><option>xhigh</option><option>max</option></select></label>
             <label><span>ChIP-Atlas wait (min)</span><input name="chipatlas_wait" type="number" value="25" min="0" step="1"></label>
           </div>
+          <div class="grid3">
+            <label><span>Promoter upstream (bp)</span><input name="promoter_upstream" type="number" min="0" step="100" placeholder="2000"></label>
+            <label><span>Promoter downstream (bp)</span><input name="promoter_downstream" type="number" min="0" step="100" placeholder="500"></label>
+            <label><span>Distal limit (bp)</span><input name="distal_max_distance" type="number" min="1" step="1000" placeholder="100000"></label>
+          </div>
+          <p class="muted small">Annotation windows. Leave empty for the defaults (in agent mode, the agent's choice); a value you set is fixed for the whole run.</p>
           <label class="check"><input type="checkbox" name="offline" value="1"> Offline: skip ChIP-Atlas, Europe PMC and GEO</label>
         </details>
         <div class="actions">

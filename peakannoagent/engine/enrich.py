@@ -91,12 +91,13 @@ def ora(gene_lists: Dict[str, List[str]], sets: Dict[str, List[str]], universe: 
     to the universe. With `annotated_background` the background is the universe genes that occur
     in the library, as clusterProfiler does; without it, the whole universe."""
     lookup = {g.upper(): g for g in universe}
-    mapped = {}
+    mapped, annotated = {}, set()
     for term, genes in sets.items():
         hit = list(dict.fromkeys(lookup[g.upper()] for g in genes if g.upper() in lookup))
+        annotated.update(hit)                      # counted before the size filter, as clusterProfiler does
         if min_size <= len(hit) <= max_size:
             mapped[term] = set(hit)
-    background = set().union(*mapped.values()) if (annotated_background and mapped) else set(universe)
+    background = annotated if (annotated_background and mapped) else set(universe)
     rows: List[dict] = []
     for group, genes in gene_lists.items():
         query = {lookup[g.upper()] for g in genes if g.upper() in lookup} & background
@@ -179,8 +180,8 @@ def run_enrichment(gene_sets: str, out_dir, prefix: str, genome: str = "mm10", m
     for method in dict.fromkeys(r["method"] for r in sig):
         rows = [r for r in sig if r["method"] == method]
         try:
-            figs[method] = figures.dotplot(rows, f"Pathway enrichment: {method}", out_dir,
-                                           f"{prefix}_enrichment_{file_tag(method)}_dotplot", top)
+            figs[method] = figures.dotplot(rows, f"Pathway enrichment: {figures.collection_label(method)}", out_dir,
+                                           f"{prefix}_enrichment_{file_tag(method)}_dotplot", top, padj_cutoff=padj)
         except Exception as err:
             warnings.append(f"Dot plot for {method} failed: {err}")
     networks = run_pathway_networks(combined, out_dir, prefix, padj) if combined else \
@@ -198,7 +199,11 @@ def run_enrichment(gene_sets: str, out_dir, prefix: str, genome: str = "mm10", m
     return {
         "methods": methods, "failed_methods": failed, "gene_set_sources": sources,
         "groups": {g: len(v) for g, v in gene_lists.items()},
-        "universe_size": len(background or []), "n_significant": n_sig, "top_terms": top_terms,
+        "universe_size": len(background or []), "n_significant": n_sig,
+        # distinct terms per collection: a term enriched in several peak groups counts once
+        "n_significant_terms": {m: len({r["term"] for r in sig if r["method"] == m})
+                                for m in dict.fromkeys(r["method"] for r in sig)},
+        "top_terms": top_terms,
         "pathway_modules": networks["modules"], "hub_genes": networks["hub_genes"], "warnings": warnings,
         "tables": dict({"enrichment": table_path}, **networks["tables"]), "figures": figs,
         "versions": dict(sources),

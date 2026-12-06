@@ -9,18 +9,18 @@ from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
 
-from .common import palette, save_figure
+from .common import chrom_key, palette, save_figure
 
 
 FEATURE_ORDER = ("5' UTR", "3' UTR", "1st Exon", "Other Exon", "1st Intron", "Other Intron", "Downstream",
                  "Distal Intergenic")
 
 
-def feature_colors(features: Sequence[str]) -> Dict[str, str]:
+def feature_colors(features: Sequence[str], pal=None) -> Dict[str, str]:
     """One colour per feature type. With a categorical palette each feature keeps its colour from
     run to run and the promoter bins are shades of the first colour; a continuous palette is
     sampled in the order given."""
-    pal = palette()
+    pal = pal or palette()
     if not pal.qualitative:
         return dict(zip(features, pal.colors(len(features))))
     fixed = pal.colors(len(FEATURE_ORDER) + 1)
@@ -53,10 +53,7 @@ def _ink(color: str, limit: float = 0.45) -> str:
 
 
 def natural_chrom_order(chroms: Sequence[str]) -> List[str]:
-    def key(c: str):
-        core = c[3:] if c.startswith("chr") else c
-        return (0, int(core), "") if core.isdigit() else (1, {"X": 0, "Y": 1, "M": 2, "MT": 2}.get(core, 3), core)
-    return sorted(set(chroms), key=key)
+    return sorted(set(chroms), key=chrom_key)
 
 
 # ---- annotation ------------------------------------------------------------------------------
@@ -92,17 +89,68 @@ def _fit_legend_width(fig, legend, axes, legend_x: float, margin_in: float = 0.1
     legend.set_bbox_to_anchor((legend_x * scale, 0.5), transform=fig.transFigure)
 
 
-def _feature_bar(fig, tab):
+def _text_on(color: str) -> str:
+    """Black or white, whichever reads better on `color`."""
+    from matplotlib.colors import to_rgb
+    r, g, b = to_rgb(color)
+    return "black" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 else "white"
+
+
+def _feature_bar(fig, tab, title="Feature distribution"):
+    """One stacked bar: segments wide enough carry their percentage, the legend gives every
+    feature with its number of peaks."""
     cols = feature_colors([r["Annotation"] for r in tab])
-    ax = fig.add_axes([0.05, 0.3, 0.6, 0.48])
+    ax = fig.add_axes([0.04, 0.32, 0.54, 0.44])
     left = 0.0
     for r in tab:
-        ax.barh(0, r["Pct"], left=left, color=cols[r["Annotation"]], height=0.8, label=r["Annotation"])
+        ax.barh(0, r["Pct"], left=left, color=cols[r["Annotation"]], height=0.8, edgecolor="white", linewidth=0.8)
+        if r["Pct"] >= 6:
+            ax.text(left + r["Pct"] / 2, 0, f"{r['Pct']:.0f}%", ha="center", va="center", fontsize=14,
+                    fontweight="bold", color=_text_on(cols[r["Annotation"]]))
         left += r["Pct"]
-    ax.set(xlim=(0, 100), ylim=(-0.5, 0.5), xlabel="Percentage (%)", title="Feature distribution", yticks=[])
+    ax.set(xlim=(0, 100), ylim=(-0.5, 0.5), xlabel="Peaks (%)", title=title, yticks=[])
     ax.set_xticks(range(0, 101, 25))
     ax.spines["left"].set_visible(False)
-    fig.legend(title="Feature", loc="center left", bbox_to_anchor=(0.68, 0.5), alignment="left")
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor=cols[r["Annotation"]], edgecolor="black", linewidth=0.5,
+                     label=f"{r['Annotation']}: {r['Freq']:,} ({r['Pct']:.1f}%)") for r in tab]
+    legend = fig.legend(handles=handles, title="Feature: peaks (%)", loc="center left", bbox_to_anchor=(0.61, 0.5),
+                        alignment="left")
+    _fit_legend_width(fig, legend, [ax], legend_x=0.61)
+
+
+def feature_comparison(features: Sequence[str], pct: Dict[str, Dict[str, float]], n_peaks: Dict[str, int],
+                       out_dir, name: str) -> str:
+    """One stacked bar of feature types per sample (rows in the order given), with one legend."""
+    samples = list(pct)
+    cols = feature_colors(list(features))
+    label_w = 0.4 + 0.115 * max(len(f"{s} (n = {n_peaks.get(s, 0):,})") for s in samples)
+    bar_w, legend_w = 6.5, 1.4 + 0.135 * max(len(f) for f in features)
+    width = label_w + bar_w + legend_w
+    height = max(3.4, 0.62 * len(samples) + 1.9, 0.36 * len(features) + 1.2)
+
+    def draw(fig):
+        from matplotlib.patches import Patch
+        ax = fig.add_axes([label_w / width, 1.0 / height, bar_w / width, (height - 1.75) / height])
+        for row, s in enumerate(samples[::-1]):
+            left = 0.0
+            for f in features:
+                v = pct[s].get(f, 0.0)
+                ax.barh(row, v, left=left, color=cols[f], height=0.72, edgecolor="white", linewidth=0.8)
+                if v >= 7:
+                    ax.text(left + v / 2, row, f"{v:.0f}%", ha="center", va="center", fontsize=13, fontweight="bold",
+                            color=_text_on(cols[f]))
+                left += v
+        ax.set(xlim=(0, 100), ylim=(-0.6, len(samples) - 0.4), xlabel="Peaks (%)", title="Feature distribution by run")
+        ax.set_xticks(range(0, 101, 25))
+        ax.set_yticks(range(len(samples)))
+        ax.set_yticklabels([f"{s} (n = {n_peaks.get(s, 0):,})" for s in samples[::-1]])
+        ax.tick_params(left=False)
+        ax.spines["left"].set_visible(False)
+        fig.legend(handles=[Patch(facecolor=cols[f], edgecolor="black", linewidth=0.5, label=f) for f in features],
+                   title="Feature", loc="center left", bbox_to_anchor=((label_w + bar_w + 0.3) / width, 0.5),
+                   alignment="left")
+    return save_figure(draw, out_dir, name, width, height)
 
 
 def _tss_bins(fig, bins):
@@ -198,8 +246,10 @@ def annotation_figures(anno, reference, feature_tab, region_tab, bins, profile, 
         ax.axvline(0, color=palette().accent, linestyle="--", linewidth=1)
         ax.set(xlabel="kb (clipped to +/-100 kb)", ylabel="Frequency", title="Distance to nearest TSS")
 
-    plan = [("feature_pie", lambda f: _pie(f, feature_tab, title), 8.5, 5),
-            ("feature_bar", lambda f: _feature_bar(f, feature_tab), 11, 3.8),
+    n_feat = max(1, len(feature_tab))                  # the stacked bar leads: it compares across runs
+    plan = [("feature_bar", lambda f: _feature_bar(f, feature_tab, f"Feature distribution: {title}"), 12,
+             max(3.8, 0.36 * n_feat + 1.2)),
+            ("feature_pie", lambda f: _pie(f, feature_tab, title), 8.5, 5),
             ("tss_distance_bins", lambda f: _tss_bins(f, bins), 11, 3.8),
             ("feature_upset", lambda f: _upset(f, anno, list(FEATURE_SETS)), 10, 7),
             ("region_distribution", region, 9, 5.5), ("tss_profile", tss_prof, 8, 5.5),
@@ -245,6 +295,17 @@ def motif_figure(rows, backend, out_dir, name) -> str:
     return save_figure(draw, out_dir, name, 9, max(5.5, len(rows) * 0.45 + 2.5))
 
 
+# Gene-set collections by their usual names (tables and file names keep the short keys).
+COLLECTION_LABELS = {"go_bp": "GO Biological Process", "go_mf": "GO Molecular Function", "go_cc": "GO Cellular Component",
+                     "hallmark": "Hallmark", "reactome": "Reactome", "wikipathways": "WikiPathways", "kegg": "KEGG",
+                     "tf_targets": "TF targets", "immunesigdb": "ImmuneSigDB", "cell_types": "Cell types",
+                     "custom": "Custom signatures (your GMT)"}
+
+
+def collection_label(method: str) -> str:
+    return COLLECTION_LABELS.get(str(method).lower(), str(method))
+
+
 def pretty_term(term: str) -> str:
     """MSigDB-style names (HALLMARK_TNFA_SIGNALING_VIA_NFKB) -> "TNFA signaling via NFKB"."""
     if not re.fullmatch(r"[A-Z0-9]+(_[A-Z0-9]+)+", term):
@@ -279,8 +340,26 @@ def wrap_label(term: str, width: int = 42, max_lines: int = 0) -> str:
     return "\n".join(lines)
 
 
-def dotplot(rows: List[dict], title: str, out_dir, name: str, top: int = 8) -> str:
-    """Top terms per peak group: dot size = genes, colour = -log10 adjusted p."""
+def _ratio(text) -> float:
+    """"12/183" -> 0.0656 (0 when it cannot be read)."""
+    try:
+        k, n = str(text).split("/")
+        return float(k) / float(n) if float(n) else 0.0
+    except (ValueError, TypeError):
+        return 0.0
+
+
+def dot_sizes(counts, smin: float = 45.0, smax: float = 380.0) -> np.ndarray:
+    """Marker areas that span the counts actually shown: the smallest count gets the smallest
+    dot, so 8 and 11 genes look different (areas from zero would make them nearly equal)."""
+    c = np.asarray(counts, dtype=float)
+    lo, hi = float(c.min()), float(c.max())
+    return np.full(len(c), (smin + smax) / 2) if hi == lo else smin + (smax - smin) * (c - lo) / (hi - lo)
+
+
+def dotplot(rows: List[dict], title: str, out_dir, name: str, top: int = 8, padj_cutoff: float = 0.05) -> str:
+    """Top terms per peak group, one panel per group: x = gene ratio (genes of the group in the
+    term), dot size = genes, colour = -log10 adjusted p starting at the significance cutoff."""
     groups = list(dict.fromkeys(r["group"] for r in rows))
     terms: List[str] = []
     for g in groups:
@@ -290,31 +369,66 @@ def dotplot(rows: List[dict], title: str, out_dir, name: str, top: int = 8) -> s
     shown = [r for r in rows if r["term"] in terms]
     labels = [wrap_label(t, 40) for t in terms]
     n_lines = sum(label.count("\n") + 1 for label in labels)
-    height = max(5.5, n_lines * 0.37 + 3)
+    # Canvas in inches, sized from its content: label column, one panel per group, legends.
+    left = 0.3 + 0.098 * max(len(line) for label in labels for line in label.split("\n"))
+    panel, gap, right, top_in, bottom_in = 2.0, 0.25, 2.1, 1.25, 1.15
+    body = max(3.7, n_lines * 0.37 + 0.5)                  # room for the colour bar above the size legend
+    width = max(left + len(groups) * panel + (len(groups) - 1) * gap + right,
+                0.5 + len(title) * 0.62 * 18 / 72)                         # never narrower than the title
+    height = body + top_in + bottom_in
+    ratio = {id(r): _ratio(r.get("gene_ratio")) for r in shown}
+    have_ratio = any(v > 0 for v in ratio.values())
 
     def draw(fig):
+        from matplotlib.colors import Normalize
+        from matplotlib.ticker import MaxNLocator
         cmap = palette().cmap()
-        ax = fig.add_axes([0.44, 1.7 / height, 0.29, 1 - 2.6 / height])
         ypos = {t: len(terms) - 1 - i for i, t in enumerate(terms)}
         counts = np.array([r["count"] for r in shown], dtype=float)
-        size = 40 + 360 * counts / counts.max()
-        sc = ax.scatter([groups.index(r["group"]) for r in shown], [ypos[r["term"]] for r in shown], s=size,
-                        c=[min(-math.log10(max(r["padj"], 1e-300)), 50) for r in shown], cmap=cmap, alpha=0.95,
-                        edgecolors="#555555", linewidths=0.4)
-        ax.set(xlim=(-0.6, len(groups) - 0.4), ylim=(-0.7, len(terms) - 0.3), title=title)
-        ax.set_xticks(range(len(groups)))
-        ax.set_xticklabels(groups, rotation=45, ha="right")
-        ax.set_yticks([ypos[t] for t in terms])
-        ax.set_yticklabels(labels, fontsize=13)
-        ax.grid(axis="y", color="#EBEBEB", linewidth=0.5)
-        ax.set_axisbelow(True)
-        cax = fig.add_axes([0.8, 0.55, 0.022, 0.25])
-        fig.colorbar(sc, cax=cax).set_label("-log10 padj", fontsize=14)
-        ticks = sorted({int(v) for v in np.unique(np.round(np.quantile(counts, [0, 0.5, 1])))} - {0}) or [1]
-        handles = [ax.scatter([], [], s=40 + 360 * t / counts.max(), color="black") for t in ticks]
-        fig.legend(handles, [str(t) for t in ticks], title="# genes", loc="center left", bbox_to_anchor=(0.77, 0.3),
-                   labelspacing=1.2)
-    return save_figure(draw, out_dir, name, 10.5, height)
+        size = dict(zip((id(r) for r in shown), dot_sizes(counts)))
+        score = {id(r): min(-math.log10(max(r["padj"], 1e-300)), 50) for r in shown}
+        floor = -math.log10(padj_cutoff) if 0 < padj_cutoff < 1 else 0.0
+        vmin = min(floor, min(score.values()))
+        norm = Normalize(vmin=vmin, vmax=max(max(score.values()), vmin + 1e-9))
+        xmax = max(ratio.values()) * 1.15 if have_ratio else 1.0
+        sc = None
+        for k, g in enumerate(groups):
+            ax = fig.add_axes([(left + k * (panel + gap)) / width, bottom_in / height, panel / width, body / height])
+            sub = [r for r in shown if r["group"] == g]
+            xs = [ratio[id(r)] if have_ratio else 0.5 for r in sub]
+            sc = ax.scatter(xs, [ypos[r["term"]] for r in sub], s=[size[id(r)] for r in sub],
+                            c=[score[id(r)] for r in sub], cmap=cmap, norm=norm, alpha=0.95, edgecolors="#555555",
+                            linewidths=0.5, zorder=3, clip_on=False)
+            ax.set(xlim=(0, xmax), ylim=(-0.7, len(terms) - 0.3))
+            ax.set_title(g, fontsize=16, fontweight="bold")
+            ax.set_yticks([ypos[t] for t in terms])
+            ax.set_yticklabels(labels if k == 0 else [], fontsize=13)
+            if k:
+                ax.tick_params(left=False)
+            if have_ratio:
+                ax.xaxis.set_major_locator(MaxNLocator(3, prune="lower"))
+                ax.tick_params(axis="x", labelsize=12)
+            else:
+                ax.set_xticks([])
+            ax.grid(axis="y", color="#EBEBEB", linewidth=0.6)
+            ax.set_axisbelow(True)
+        x_mid = (left + (len(groups) * panel + (len(groups) - 1) * gap) / 2) / width
+        if have_ratio:
+            fig.text(x_mid, 0.3 / height, "Gene ratio (genes in the term / genes of the peak group)", ha="center",
+                     va="center", fontsize=14)
+        fig.text(0.25 / width, 1 - 0.38 / height, title, fontsize=18, fontweight="bold", va="center")
+        legend_x = (left + len(groups) * panel + (len(groups) - 1) * gap + 0.45) / width
+        cax = fig.add_axes([legend_x, (bottom_in + body - min(body * 0.45, 1.6)) / height, 0.2 / width,
+                            min(body * 0.45, 1.6) / height])
+        bar = fig.colorbar(sc, cax=cax)
+        bar.ax.set_title("-log10 padj", fontsize=13, loc="left", pad=8, fontweight="normal")
+        bar.ax.tick_params(labelsize=12)
+        ticks = sorted({int(v) for v in (counts.min(), np.median(counts), counts.max())})
+        handles = [cax.scatter([], [], s=s_, color="#444444") for s_ in dot_sizes(ticks)]
+        fig.legend(handles, [str(t) for t in ticks], title="Genes", loc="lower left",
+                   bbox_to_anchor=(legend_x - 0.15 / width, bottom_in / height), labelspacing=1.1, fontsize=13,
+                   title_fontsize=13, alignment="left", borderpad=0.2)
+    return save_figure(draw, out_dir, name, width, height)
 
 
 # ---- pathway networks ------------------------------------------------------------------------
@@ -331,7 +445,9 @@ def _radius(values, rmin, rmax):
     return np.full(len(v), (rmin + rmax) / 2) if hi == lo else rmin + (rmax - rmin) * (v - lo) / (hi - lo)
 
 
-NODE_FONT, MODULE_FONT = 14.0, 17.0          # enrichment map: term labels, module names (pt)
+NODE_FONT, MODULE_FONT = 17.0, 21.0          # enrichment map: term labels, module names (pt)
+GENE_FONT, TERM_FONT, HUB_COLOUR = 14.0, 17.0, "#333333"
+MAP_TITLE_FONT, CNET_TITLE_FONT, CNET_LEGEND_FONT = 23.0, 21.0, 15.0      # gene-pathway network
 
 
 def _spring(n: int, links: List[Tuple[int, int, float]], iters: int = 300) -> np.ndarray:
@@ -355,10 +471,13 @@ def _spring(n: int, links: List[Tuple[int, int, float]], iters: int = 300) -> np
     return pos - pos.mean(axis=0)
 
 
-def _separate(pos: np.ndarray, half_w: np.ndarray, up: np.ndarray, down: np.ndarray, pad: float = 0.12) -> np.ndarray:
-    """Push nodes apart until their boxes (circle plus the label under it) no longer overlap."""
+def _separate(pos: np.ndarray, half_w: np.ndarray, up: np.ndarray, down: np.ndarray, pad: float = 0.12,
+              fixed=None) -> np.ndarray:
+    """Push nodes apart until their boxes (circle plus the label under it) no longer overlap.
+    Boxes flagged in `fixed` stay where they are; the others move around them."""
     pos = pos.copy()
     n = len(pos)
+    fixed = np.zeros(n, dtype=bool) if fixed is None else np.asarray(fixed, dtype=bool)
     for _ in range(400):
         moved = False
         for i in range(n):
@@ -369,14 +488,17 @@ def _separate(pos: np.ndarray, half_w: np.ndarray, up: np.ndarray, down: np.ndar
                 ox = half_w[i] + half_w[j] + pad - abs(dx)
                 oy = (up[i] + down[i] + up[j] + down[j]) / 2 + pad - abs(dy)
                 if ox > 0 and oy > 0:
+                    if fixed[i] and fixed[j]:
+                        continue
+                    wi = 0.0 if fixed[i] else (1.0 if fixed[j] else 0.5)        # share of the move taken by i
                     if ox < oy * 1.6:                      # prefer sideways moves: labels are wide, not tall
                         sgn = 1 if dx >= 0 else -1
-                        pos[i, 0] -= sgn * (ox / 2 + 0.005)
-                        pos[j, 0] += sgn * (ox / 2 + 0.005)
+                        pos[i, 0] -= sgn * (ox + 0.01) * wi
+                        pos[j, 0] += sgn * (ox + 0.01) * (1 - wi)
                     else:
                         sgn = 1 if dy >= 0 else -1
-                        pos[i, 1] -= sgn * (oy / 2 + 0.005)
-                        pos[j, 1] += sgn * (oy / 2 + 0.005)
+                        pos[i, 1] -= sgn * (oy + 0.01) * wi
+                        pos[j, 1] += sgn * (oy + 0.01) * (1 - wi)
                     moved = True
         if not moved:
             break
@@ -468,16 +590,17 @@ def enrichment_map_figure(nodes: List[dict], edges: List[dict], title: str, out_
     pos, outlines, anchors, radii, text, width, height, titles = layout_modules(nodes, edges)
     colour = dict(zip(sorted(outlines), palette().colors(len(outlines))))
     node_colour = {n["term"]: colour.get(n["module"], "#BDBDBD") for n in nodes}
-    fig_w, fig_h = max(width, 9.5) + 0.8, height + 2.3
+    fig_w = max(width, 9.5, len(title) * 0.6 * MAP_TITLE_FONT / 72) + 0.8
+    fig_h = height + 1.5
 
     def draw(fig):
         from matplotlib import patheffects
         from matplotlib.patches import Circle, Polygon
         halo = [patheffects.withStroke(linewidth=3, foreground="white")]
         ax = fig.add_axes([0, 0, 1, 1])
-        ax.set(xlim=(-0.4, fig_w - 0.4), ylim=(-height - 1.5, 0.8), aspect="equal")
+        ax.set(xlim=(-0.4, fig_w - 0.4), ylim=(-height - 0.7, 0.8), aspect="equal")
         ax.axis("off")
-        ax.text(-0.2, 0.5, title, fontsize=20, fontweight="bold", va="center")
+        ax.text(-0.2, 0.5, title, fontsize=MAP_TITLE_FONT, fontweight="bold", va="center")
         for mid, poly in outlines.items():
             ax.add_patch(Polygon(poly, closed=True, facecolor=_lighten(colour[mid], 0.85),
                                  edgecolor=_ink(colour[mid], 0.6), linewidth=1.2, joinstyle="round", zorder=0))
@@ -495,10 +618,6 @@ def enrichment_map_figure(nodes: List[dict], edges: List[dict], title: str, out_
                                 edgecolor=_ink(node_colour[n["term"]], 0.35), linewidth=0.6, zorder=2))
             ax.text(x, y - radii[n["term"]] - 0.04, text[n["term"]], fontsize=NODE_FONT, ha="center",
                     va="top", linespacing=1.05, zorder=3, path_effects=halo)
-        ax.text(-0.2, -height - 0.55, "Node size: genes in the term.  Edge width: shared genes (Jaccard); dashed edges "
-                "link modules.\nModule: a group of terms that share genes, numbered by significance (Module 1 holds "
-                "the most\nsignificant term) and named after its most significant term.",
-                fontsize=13, color="#444444", va="top", linespacing=1.3)
     fig_path = save_figure(draw, out_dir, name, fig_w, fig_h)
     return fig_path, pos, {t: c for t, c in node_colour.items() if c != "#BDBDBD"}
 
@@ -507,7 +626,8 @@ def gene_concept_figure(terms: List[dict], links: List[Tuple[str, str]], term_co
                         out_dir, name: str) -> str:
     """Gene-pathway network: pathways on a ring, each gene near the pathways it belongs to."""
     n = len(terms)
-    ring = 2.6 + 0.3 * n
+    grow = GENE_FONT / 11.0                                # the layout spreads with the label size
+    ring = (2.6 + 0.3 * n) * grow
     centre = {t["term"]: (ring * math.cos(math.pi / 2 - 2 * math.pi * i / n), ring * math.sin(math.pi / 2 - 2 * math.pi * i / n))
               for i, t in enumerate(terms)}
     members: Dict[str, List[str]] = {}
@@ -524,7 +644,7 @@ def gene_concept_figure(terms: List[dict], links: List[Tuple[str, str]], term_co
         for k, gene in enumerate(sorted(genes)):
             layer, per = divmod(k, 7)
             a = out_angle + (per - 3) * 0.47
-            r = 1.05 + 0.55 * layer
+            r = (1.05 + 0.55 * layer) * grow
             pos[gene] = (cx + r * math.cos(a), cy + r * math.sin(a))
     shared.sort(key=lambda g: (-len(members[g]), g))
     pts = []
@@ -532,7 +652,7 @@ def gene_concept_figure(terms: List[dict], links: List[Tuple[str, str]], term_co
         x = sum(centre[t][0] for t in members[gene]) / len(members[gene]) * 0.4
         y = sum(centre[t][1] for t in members[gene]) / len(members[gene]) * 0.4
         a = 2.399963 * k                                   # golden-angle spiral start
-        r = 0.5 * math.sqrt(k + 1)
+        r = 0.5 * grow * math.sqrt(k + 1)
         pts.append([x + r * math.cos(a), y + r * math.sin(a)])
     for _ in range(60):                                    # push shared genes apart so labels do not collide
         moved = False
@@ -558,35 +678,74 @@ def gene_concept_figure(terms: List[dict], links: List[Tuple[str, str]], term_co
     for term, genes in own.items():                        # pathway name beyond its own genes
         cx, cy = centre[term]
         a = math.atan2(cy, cx)
-        r = 1.05 + 0.55 * ((len(genes) - 1) // 7 if genes else -1) + 0.85
+        r = (1.05 + 0.55 * ((len(genes) - 1) // 7 if genes else -1) + 0.85) * grow
         label_pos[term] = (cx + r * math.cos(a), cy + r * math.sin(a))
-    reach = max([abs(v) for xy in list(pos.values()) + list(label_pos.values()) for v in xy] or [0.0])
-    extent = max(ring + 2.9, reach + 1.0)                  # pathways with many genes fan out further
     radii = dict(zip([t["term"] for t in terms], _radius([t["count"] for t in terms], 0.2, 0.34)))
+    # Keep every label clear of the others. Boxes in data units (1 unit = UNIT inches): gene dots with
+    # the name under them, pathway circles (fixed) and pathway names.
+    unit = 0.75
+    gchar, gline = 0.58 * GENE_FONT / 72 / unit, 1.25 * GENE_FONT / 72 / unit
+    tchar, tline = 0.58 * TERM_FONT / 72 / unit, 1.2 * TERM_FONT / 72 / unit
+    wrapped = {t["term"]: wrap_label(t["term"], 20) for t in terms}
+    gene_names, term_names = list(pos), [t["term"] for t in terms]
+    boxes, half_w, up, down, fixed = [], [], [], [], []
+    for g in gene_names:
+        boxes.append(pos[g]); half_w.append(max(len(g) * gchar / 2 + 0.05, 0.08)); up.append(0.08); down.append(0.1 + gline)
+        fixed.append(False)
+    for t in term_names:                                   # the pathway node itself
+        boxes.append(centre[t]); half_w.append(radii[t]); up.append(radii[t]); down.append(radii[t]); fixed.append(True)
+    for t in term_names:                                   # its name
+        lines = wrapped[t].split("\n")
+        boxes.append(label_pos[t]); half_w.append(max(len(l) for l in lines) * tchar / 2 + 0.05)
+        up.append(len(lines) * tline / 2); down.append(len(lines) * tline / 2); fixed.append(False)
+    moved = _separate(np.array(boxes, dtype=float), np.array(half_w), np.array(up), np.array(down), pad=0.06,
+                      fixed=np.array(fixed))
+    for g, p in zip(gene_names, moved[:len(gene_names)]):
+        pos[g] = (float(p[0]), float(p[1]))
+    for t, p in zip(term_names, moved[len(gene_names) + len(term_names):]):
+        label_pos[t] = (float(p[0]), float(p[1]))
+    # Canvas cropped to the drawing (no symmetric margin around the ring).
+    hw = dict(zip(gene_names + term_names, half_w[:len(gene_names)] + half_w[len(gene_names) + len(term_names):]))
+    xs0 = [pos[g][0] - hw[g] for g in gene_names] + [label_pos[t][0] - hw[t] for t in term_names]
+    xs1 = [pos[g][0] + hw[g] for g in gene_names] + [label_pos[t][0] + hw[t] for t in term_names]
+    ys0 = [pos[g][1] - 0.1 - gline for g in gene_names] + [label_pos[t][1] - (wrapped[t].count("\n") + 1) * tline / 2 for t in term_names] \
+        + [centre[t][1] - radii[t] for t in term_names]
+    ys1 = [pos[g][1] + 0.1 for g in gene_names] + [label_pos[t][1] + (wrapped[t].count("\n") + 1) * tline / 2 for t in term_names] \
+        + [centre[t][1] + radii[t] for t in term_names]
+    x0, x1, y0, y1 = min(xs0) - 0.4, max(xs1) + 0.4, min(ys0) - 1.0, max(ys1) + 1.1
+    x1 = max(x1, x0 + (len(title) * 0.6 * CNET_TITLE_FONT / 72 + 0.6) / unit)           # room for the title
 
     def draw(fig):
+        from matplotlib import patheffects
+        from matplotlib.lines import Line2D
         from matplotlib.patches import Circle
+        halo = [patheffects.withStroke(linewidth=2.5, foreground="white")]
         ax = fig.add_axes([0, 0, 1, 1])
-        ax.set(xlim=(-extent - 1.0, extent + 1.0), ylim=(-extent - 0.3, extent + 0.5), aspect="equal")
+        ax.set(xlim=(x0, x1), ylim=(y0, y1), aspect="equal")
         ax.axis("off")
-        ax.text(-extent - 0.8, extent + 0.15, title, fontsize=17, fontweight="bold", va="center")
+        ax.text(x0 + 0.3, y1 - 0.45, title, fontsize=CNET_TITLE_FONT, fontweight="bold", va="center")
         for term, gene in links:
-            (x0, y0), (x1, y1) = centre[term], pos[gene]
-            ax.plot([x0, x1], [y0, y1], color=_ink(term_colour[term], 0.6), linewidth=0.5, alpha=0.45, zorder=1)
+            (ax0, ay0), (ax1, ay1) = centre[term], pos[gene]
+            ax.plot([ax0, ax1], [ay0, ay1], color=_ink(term_colour[term], 0.6), linewidth=0.5, alpha=0.4, zorder=1)
         for gene, (x, y) in pos.items():
             hub = len(members[gene]) > 1
-            fill = "#333333" if hub else _lighten(term_colour[members[gene][0]], 0.45)
-            ax.add_patch(Circle((x, y), 0.075 if hub else 0.055, facecolor=fill,
+            fill = HUB_COLOUR if hub else _lighten(term_colour[members[gene][0]], 0.45)
+            ax.add_patch(Circle((x, y), 0.09 if hub else 0.065, facecolor=fill,
                                 edgecolor="white" if hub else _ink(fill, 0.5), linewidth=0.4, zorder=2))
-            ax.text(x, y - 0.1, gene, fontsize=10, ha="center", va="top", fontweight="bold" if hub else "normal", zorder=3)
+            ax.text(x, y - 0.1, gene, fontsize=GENE_FONT, ha="center", va="top", fontweight="bold" if hub else "normal",
+                    zorder=3, path_effects=halo)
         for t in terms:
             x, y = centre[t["term"]]
             ax.add_patch(Circle((x, y), radii[t["term"]], facecolor=term_colour[t["term"]],
                                 edgecolor=_ink(term_colour[t["term"]], 0.35), linewidth=0.8, zorder=4))
             lx, ly = label_pos[t["term"]]
-            ax.text(lx, ly, wrap_label(t["term"], 20), fontsize=12.5, fontweight="bold", ha="center", va="center",
-                    color=_ink(term_colour[t["term"]]), zorder=5,
-                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.8, "pad": 1.5})
-        ax.text(-extent - 0.8, -extent, "Dark genes belong to several of the pathways shown (hubs).", fontsize=12,
-                color="#444444")
-    return save_figure(draw, out_dir, name, (2 * extent + 2.0) * 0.75, (2 * extent + 0.8) * 0.75)
+            ax.text(lx, ly, wrapped[t["term"]], fontsize=TERM_FONT, fontweight="bold", ha="center", va="center",
+                    color=_ink(term_colour[t["term"]]), zorder=5, linespacing=1.1,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.5})
+        if any(len(ts) > 1 for ts in members.values()):
+            keys = [Line2D([], [], marker="o", linestyle="", markersize=11, markerfacecolor=HUB_COLOUR,
+                           markeredgecolor="white", label="Gene in several of these pathways"),
+                    Line2D([], [], marker="o", linestyle="", markersize=10, markerfacecolor="#BDBDBD",
+                           markeredgecolor="#777777", label="Gene in one pathway (its colour)")]
+            ax.legend(handles=keys, loc="lower left", fontsize=CNET_LEGEND_FONT, handletextpad=0.3, borderaxespad=0.6)
+    return save_figure(draw, out_dir, name, (x1 - x0) * unit, (y1 - y0) * unit)

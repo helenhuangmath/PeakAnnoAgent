@@ -22,7 +22,7 @@
     return e;
   };
   const genesOf = (s) => String(s || "").split(/[;,\s]+/).map((g) => g.trim()).filter(Boolean);
-  const nlog = (p) => { const v = parseFloat(p); return isNaN(v) || v <= 0 ? 0 : -Math.log10(v); };
+  const nlog = (p) => { const v = parseFloat(p); return isNaN(v) ? 0 : v <= 0 ? 320 : -Math.log10(v); };   // padj 0 (underflow) is the strongest, not the weakest
   const fmtP = (p) => { const v = parseFloat(p); return isNaN(v) ? "" : (v < 1e-3 ? v.toExponential(2) : v.toFixed(3)); };
   const download = (name, text, mime) => {
     const a = document.createElement("a");
@@ -102,6 +102,11 @@
     String(t).split(/\s+/).forEach((w) => { const l = lines.length ? lines[lines.length - 1] : null; if (l !== null && (l + " " + w).length <= width) lines[lines.length - 1] = l + " " + w; else lines.push(w); });
     return lines;
   }
+  // Collections by their usual names (the tables use short keys).
+  const COLLECTIONS = {go_bp: "GO Biological Process", go_mf: "GO Molecular Function", go_cc: "GO Cellular Component",
+    kegg: "KEGG", hallmark: "Hallmark", reactome: "Reactome", wikipathways: "WikiPathways", custom: "Custom signatures"};
+  let collName = (m) => COLLECTIONS[String(m).toLowerCase()] || String(m);
+  const SORTS = {padj: "significance", count: "gene count", ratio: "gene ratio"};
   const HALO = "paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round";
   // Push labelled boxes apart ({x, y, hw, up, down} in px) until none overlap.
   function separate(boxes, pad, w, h) {
@@ -128,10 +133,15 @@
     root.classList.add("explore");
     const enrich = (data.enrichment || []).map((r) => ({...r, genes_list: genesOf(r.genes), score: nlog(r.padj)}));
     const networks = data.networks || {};
+    if (data.collections) collName = (m) => data.collections[String(m).toLowerCase()] || COLLECTIONS[String(m).toLowerCase()] || String(m);
     if (!enrich.length && !Object.keys(networks).length) { root.innerHTML = '<p class="muted">No pathway data to explore.</p>'; return; }
     const methods = [...new Set(enrich.map((r) => r.method))];
     const groups = [...new Set(enrich.map((r) => r.group))];
-    const state = {view: opts.view || "terms", method: methods[0] || Object.keys(networks)[0], group: groups.includes("all") ? "all" : groups[0], top: 20, selected: null, gene: null};
+    const state = {view: opts.view || "terms", method: methods[0] || Object.keys(networks)[0], group: groups.includes("all") ? "all" : groups[0], top: 20, sort: "padj", query: "", sigOnly: true, selected: null, gene: null};
+    // The table holds every tested term: only those at or below the run's cutoff count as enriched.
+    const cutoff = +data.padj_cutoff > 0 ? +data.padj_cutoff : 0.05;
+    const isSig = (r) => { const v = parseFloat(r.padj); return !isNaN(v) && v <= cutoff; };
+    const GROUP_COLOUR = {promoter: "#e74c3c", distal: "#3498db"}, GROUP_DEFAULT = "#18bc9c", NOT_SIG = "#c8d0d4";
 
     // toolbar
     const tabs = el("div", {class: "ex-tabs"});
@@ -142,7 +152,26 @@
     const stage = el("div", {class: "ex-stage"});
     const panel = el("aside", {class: "ex-panel"});
     const dl = el("div", {class: "ex-dl"});
-    root.append(el("div", {class: "ex-head"}, tabs, controls, dl), el("div", {class: "ex-body"}, stage, panel));
+    const tipBox = el("div", {class: "ex-tip", style: "display:none"});
+    root.append(el("div", {class: "ex-head"}, tabs, dl), controls, el("div", {class: "ex-body"}, stage, panel), tipBox);
+    // Hover card that follows the pointer (native SVG titles appear late and cannot be styled).
+    function tip(node, html) {
+      node.addEventListener("pointerenter", () => { tipBox.innerHTML = html(); tipBox.style.display = "block"; });
+      node.addEventListener("pointermove", (e) => {
+        const w = tipBox.offsetWidth, h = tipBox.offsetHeight;
+        tipBox.style.left = Math.max(4, Math.min(e.clientX + 14, window.innerWidth - w - 8)) + "px";
+        tipBox.style.top = (e.clientY + 18 + h > window.innerHeight ? Math.max(4, e.clientY - h - 10) : e.clientY + 18) + "px";
+      });
+      const hide = () => { tipBox.style.display = "none"; };
+      node.addEventListener("pointerleave", hide); node.addEventListener("pointerdown", hide);
+    }
+    const ratioOf = (r) => { const m = /^\s*(\d+)\s*\/\s*(\d+)/.exec(r.gene_ratio || ""); return m && +m[2] ? +m[1] / +m[2] : 0; };
+    const nGenes = (r) => +r.count || (r.genes_list || genesOf(r.genes)).length;
+    const termTip = (r, extra) => () => {
+      const genes = r.genes_list || genesOf(r.genes);
+      return `<b>${esc(nameOf(r))}</b><br>${extra ? esc(extra) + "<br>" : ""}padj ${esc(fmtP(r.padj))} · ${nGenes(r)} gene${nGenes(r) === 1 ? "" : "s"}${r.gene_ratio ? " · ratio " + esc(r.gene_ratio) : ""}` +
+        (genes.length ? `<br><span class="ex-tipgenes">${esc(genes.slice(0, 14).join(", "))}${genes.length > 14 ? ` … +${genes.length - 14}` : ""}</span>` : "");
+    };
 
     function toolbar() {
       tabs.innerHTML = "";
@@ -151,15 +180,27 @@
         tabs.appendChild(el("button", {type: "button", class: "ex-tab" + (state.view === k ? " on" : ""), text: label, onclick: () => { state.view = k; render(); }}));
       });
       controls.innerHTML = "";
-      const netKeys = Object.keys(networks);
-      if (state.view === "network") {
-        if (!netKeys.includes(state.method)) state.method = netKeys[0];
-        controls.append(el("label", {}, "Collection ", sel("method", netKeys)));
-      } else {
-        if (!methods.includes(state.method)) state.method = methods[0];
-        controls.append(el("label", {}, "Collection ", sel("method", methods)));
-        if (groups.length > 1) controls.append(el("label", {}, "Peaks ", sel("group", groups)));
-        controls.append(el("label", {}, "Show ", sel("top", [10, 20, 30, 50], (v) => `top ${v}`)));
+      const keys = state.view === "network" ? Object.keys(networks) : methods;
+      if (!keys.includes(state.method)) state.method = keys[0];
+      // One button per collection, each with its number of significant terms.
+      const pills = el("div", {class: "ex-pills", role: "group", "aria-label": "Gene-set collection"});
+      keys.forEach((m) => {
+        const n = nSignificant(m);
+        pills.append(el("button", {type: "button", class: "ex-pill" + (state.method === m ? " on" : "") + (n ? "" : " none"),
+          title: `${collName(m)}: ${n} significant term${n === 1 ? "" : "s"} (padj ≤ ${cutoff})`,
+          onclick: () => { state.method = m; state.selected = null; render(); }}, collName(m), el("span", {class: "ex-n", text: String(n)})));
+      });
+      controls.append(pills);
+      if (state.view !== "network") {
+        const opts2 = el("div", {class: "ex-opts"});
+        if (groups.length > 1) opts2.append(el("label", {}, "Peaks ", sel("group", groups)));
+        opts2.append(el("label", {}, "Show ", sel("top", [10, 20, 30, 50], (v) => `top ${v}`)));
+        opts2.append(el("label", {}, "Sort by ", sel("sort", Object.keys(SORTS), (v) => SORTS[v])));
+        opts2.append(el("label", {title: `Untick to also see terms above the cutoff (drawn in grey).`},
+          el("input", {type: "checkbox", checked: state.sigOnly ? "checked" : null, onchange: (e) => { state.sigOnly = e.target.checked; render(); }}), ` significant only (padj ≤ ${cutoff})`));
+        opts2.append(el("input", {type: "search", class: "ex-find", placeholder: "Find a term or gene…", "aria-label": "Find a term or gene", value: state.query,
+          oninput: (e) => { state.query = e.target.value.trim().toLowerCase(); draw(); }}));
+        controls.append(opts2);
       }
       dl.innerHTML = "";
       const svg = () => stage.querySelector("svg");
@@ -170,9 +211,45 @@
         el("button", {type: "button", class: "ex-link", text: "TSV", onclick: () => download(name + ".tsv", currentTsv(), "text/tab-separated-values")}));
     }
 
+    function pool() {
+      return enrich.filter((r) => r.method === state.method && (groups.length < 2 || r.group === state.group)).sort((a, b) => b.score - a.score);
+    }
+    function matches(r) {
+      const q = state.query;
+      if (!q) return true;
+      return nameOf(r).toLowerCase().includes(q) || String(r.term).toLowerCase().includes(q) ||
+        r.genes_list.some((g) => g.toLowerCase() === q || (q.length >= 3 && g.toLowerCase().startsWith(q)));
+    }
     function rows() {
-      return enrich.filter((r) => r.method === state.method && (groups.length < 2 || r.group === state.group))
-        .sort((a, b) => b.score - a.score).slice(0, +state.top);
+      const rs = pool().filter((r) => (!state.sigOnly || isSig(r)) && matches(r));
+      if (state.sort === "count") rs.sort((a, b) => nGenes(b) - nGenes(a) || b.score - a.score);
+      else if (state.sort === "ratio") rs.sort((a, b) => ratioOf(b) - ratioOf(a) || b.score - a.score);
+      return rs.slice(0, +state.top);
+    }
+    // Number of significant terms of a collection for the peak group shown (counted over the whole table).
+    function nSignificant(method) {
+      method = method === undefined ? state.method : method;
+      const k = `${method}|${state.group}`;
+      if (data.n_significant && data.n_significant[k] !== undefined) return +data.n_significant[k];
+      const own = enrich.filter((r) => r.method === method && (groups.length < 2 || r.group === state.group));
+      return own.length ? own.filter(isSig).length : ((networks[method] || {}).nodes || []).length;
+    }
+    function emptyMessage() {
+      const p = el("p", {class: "muted"});
+      const sig = pool().filter((r) => !state.sigOnly || isSig(r));
+      if (state.query && sig.length) p.append(`No ${state.sigOnly ? "significant " : ""}${collName(state.method)} term or gene matches “${state.query}”.`);
+      else if (state.sigOnly && pool().length) {
+        p.append(`No ${collName(state.method)} term passes padj ≤ ${cutoff} for this selection. `,
+          el("button", {type: "button", class: "ex-link", text: "Show the best terms anyway (not significant)", onclick: () => { state.sigOnly = false; render(); }}));
+      } else p.append("No terms for this selection.");
+      return p;
+    }
+    function niceTicks(max, n) {
+      const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw - 1e-12);
+      const out = [];
+      for (let i = 0; i * step <= max + 1e-9; i++) out.push(+(i * step).toPrecision(6));
+      return out;
     }
     function currentTsv() {
       if (state.view === "network") {
@@ -189,7 +266,7 @@
       if (!t) { panel.append(el("p", {class: "muted", text: "Click a bar, a node or a term to see its genes."})); return; }
       const genes = t.genes_list || genesOf(t.genes);
       panel.append(el("h4", {text: nameOf(t), title: t.term}),
-        el("p", {class: "muted small", html: `${esc(t.method || state.method)}${t.group ? " · " + esc(t.group) + " peaks" : ""}${t.module_label ? " · module: " + esc(t.module_title || t.module_label) : ""}<br>padj ${esc(fmtP(t.padj))} · ${genes.length} gene${genes.length === 1 ? "" : "s"}${t.gene_ratio ? " · ratio " + esc(t.gene_ratio) : ""}`}));
+        el("p", {class: "muted small", html: `${esc(collName(t.method || state.method))}${t.group ? " · " + esc(t.group) + " peaks" : ""}${t.module_label ? " · module: " + esc(t.module_title || t.module_label) : ""}<br>padj ${esc(fmtP(t.padj))} · ${genes.length} gene${genes.length === 1 ? "" : "s"}${t.gene_ratio ? " · ratio " + esc(t.gene_ratio) : ""}`}));
       const chips = el("div", {class: "ex-genes"});
       genes.forEach((g) => chips.append(el("button", {type: "button", class: "ex-gene", text: g, title: "gene details", onclick: () => showGene(g, t)})));
       panel.append(chips);
@@ -205,7 +282,7 @@
       const box = el("div", {class: "ex-geneinfo"}, el("b", {text: g}), " ");
       const inTerms = enrich.filter((r) => r.method === state.method && r.genes_list.includes(g)).map((r) => r.term);
       const uniq = [...new Set(inTerms)];
-      box.append(el("span", {class: "muted small", text: `in ${uniq.length} ${state.method} term${uniq.length === 1 ? "" : "s"} shown in this run`}));
+      box.append(el("span", {class: "muted small", text: `in ${uniq.length} ${collName(state.method)} term${uniq.length === 1 ? "" : "s"} of this run`}));
       if (opts.onGene) box.append(" ", el("a", {href: "#", class: "ex-link", text: "search this run →", onclick: (e) => { e.preventDefault(); opts.onGene(g); }}));
       const old = panel.querySelector(".ex-geneinfo"); if (old) old.remove();
       panel.insertBefore(box, panel.querySelector(".ex-genes").nextSibling);
@@ -234,31 +311,60 @@
     function drawTerms() {
       const rs = rows();
       stage.innerHTML = "";
-      if (!rs.length) { stage.append(el("p", {class: "muted", text: "No significant terms for this selection."})); return; }
-      const W = Math.max(560, Math.min(stage.clientWidth || 760, 900)), left = Math.min(360, W * 0.45), rowH = 22, H = rs.length * rowH + 50;
-      const max = Math.max(...rs.map((r) => r.score), 1);
-      const x = (v) => left + (v / max) * (W - left - 60);
+      if (!rs.length) { stage.append(emptyMessage()); return; }
+      // Sizes in px: term names 15, numbers 13. Long names wrap onto two lines and are never shortened
+      // unless they need more than two.
+      const FS = 15, NS_ = 13, CH = 0.53 * FS, ROW1 = 32, ROW2 = 46, TOP = 64, BOTTOM = 56, RIGHT = 70;
+      const W = Math.max(640, Math.min(stage.clientWidth || 820, 1100));
+      const longest = Math.max(...rs.map((r) => nameOf(r).length));
+      const left = Math.round(Math.max(190, Math.min(longest * CH + 24, W * 0.46)));
+      const perLine = Math.max(12, Math.floor((left - 20) / CH));
+      const labels = rs.map((r) => {
+        const lines = wrapText(nameOf(r), perLine);
+        if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].slice(0, perLine - 1).replace(/\s+$/, "") + "…"; }
+        return lines;
+      });
+      const ys = []; let yy = TOP;
+      labels.forEach((l) => { ys.push(yy); yy += l.length > 1 ? ROW2 : ROW1; });
+      const H = yy + BOTTOM;
+      const line = nlog(cutoff);
+      const max = Math.max(...rs.map((r) => r.score), line * 1.5, 1);
+      const colour = GROUP_COLOUR[state.group] || GROUP_DEFAULT;
+      const x = (v) => left + (v / max) * (W - left - RIGHT);
       const svg = el("svg:svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: "ex-svg"});
       svg.append(el("svg:style", {text: SVG_STYLE}));
-      svg.append(el("svg:text", {x: left, y: 14, "font-size": 11, fill: "#7b8a8b", text: `−log10 adjusted p · ${state.method}${groups.length > 1 ? " · " + state.group + " peaks" : ""} · bar label = genes`}));
-      const ticks = 4;
-      for (let i = 0; i <= ticks; i++) {
-        const v = max * i / ticks, px = x(v);
-        svg.append(el("svg:line", {x1: px, x2: px, y1: 26, y2: H - 20, stroke: "#ecf0f1"}));
-        svg.append(el("svg:text", {x: px, y: H - 6, "font-size": 10, "text-anchor": "middle", fill: "#7b8a8b", text: v.toFixed(0)}));
-      }
+      svg.append(el("svg:text", {x: 14, y: 26, "font-size": 17, "font-weight": 700, text: `${collName(state.method)}${groups.length > 1 ? " · " + state.group + " peaks" : ""}`}));
+      niceTicks(max, 5).forEach((v) => {
+        const px = x(v);
+        svg.append(el("svg:line", {x1: px, x2: px, y1: TOP - 4, y2: yy + 4, stroke: "#e3e8ea"}));
+        svg.append(el("svg:text", {x: px, y: yy + 22, "font-size": NS_, "text-anchor": "middle", fill: "#5d6d7e", text: String(v)}));
+      });
+      svg.append(el("svg:line", {x1: left, x2: left, y1: TOP - 4, y2: yy + 4, stroke: "#95a5a6"}));
+      svg.append(el("svg:text", {x: left + (W - left - RIGHT) / 2, y: yy + 46, "font-size": 14, "text-anchor": "middle", text: "−log10 adjusted p-value"}));
+      svg.append(el("svg:text", {x: W - 12, y: TOP - 12, "font-size": NS_, "text-anchor": "end", fill: "#5d6d7e", text: "genes"}));
+      // the significance cutoff of the run
+      svg.append(el("svg:line", {x1: x(line), x2: x(line), y1: TOP - 8, y2: yy + 4, stroke: "#2c3e50", "stroke-width": 1.2, "stroke-dasharray": "5 4"}));
+      svg.append(el("svg:text", {x: x(line) + 5, y: TOP - 12, "font-size": NS_, fill: "#2c3e50", text: `padj ${cutoff}`}));
       rs.forEach((r, i) => {
-        const y = 30 + i * rowH;
+        const y = ys[i], h = labels[i].length > 1 ? ROW2 : ROW1, mid = y + h / 2;
         const g = el("svg:g", {class: "bar node", "data-term": r.term, onclick: () => { showTerm(r); highlight(r); }});
-        g.append(el("svg:title", {text: `${nameOf(r)}\npadj ${fmtP(r.padj)} · ${r.count || r.genes_list.length} genes\n${r.genes_list.slice(0, 12).join(", ")}${r.genes_list.length > 12 ? " …" : ""}`}));
-        const full = nameOf(r), label = full.length > left / 6.2 ? full.slice(0, left / 6.2 - 1) + "…" : full;
-        g.append(el("svg:text", {x: left - 8, y: y + rowH / 2 + 4, "font-size": 12, "text-anchor": "end", text: label}));
-        g.append(el("svg:rect", {x: left, y: y + 3, width: Math.max(2, x(r.score) - left), height: rowH - 6, rx: 2, fill: r.group === "distal" ? "#3498db" : r.group === "promoter" ? "#e74c3c" : "#18bc9c"}));
-        g.append(el("svg:text", {x: x(r.score) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: "#7b8a8b", text: String(r.count || r.genes_list.length)}));
+        g.append(el("svg:rect", {x: 0, y, width: W, height: h, fill: "#fff", "fill-opacity": 0, style: "stroke:none"}));          // the whole row reacts
+        const t = el("svg:text", {x: left - 10, y: mid + FS * 0.35 - (labels[i].length - 1) * FS * 0.56, "font-size": FS, "text-anchor": "end"});
+        labels[i].forEach((l, k) => t.append(el("svg:tspan", {x: left - 10, dy: k ? FS * 1.12 : 0, text: l})));
+        g.append(t);
+        g.append(el("svg:rect", {x: left, y: mid - 10, width: Math.max(3, x(r.score) - left), height: 20, rx: 3, fill: isSig(r) ? (GROUP_COLOUR[r.group] || GROUP_DEFAULT) : NOT_SIG}));
+        g.append(el("svg:text", {x: x(r.score) + 7, y: mid + NS_ * 0.36, "font-size": NS_, fill: "#5d6d7e", text: String(nGenes(r))}));
+        tip(g, termTip(r));
         svg.append(g);
       });
       stage.append(svg);
-      stage.append(el("p", {class: "muted small", text: "Click a bar to list its genes. Hover for the first genes."}));
+      const nSig = nSignificant(), shownSig = rs.filter(isSig).length;
+      const legend = el("div", {class: "ex-legend"},
+        el("span", {}, el("i", {style: `background:${colour};border-radius:2px`}), ` ${groups.length > 1 ? state.group + " peaks, " : ""}padj ≤ ${cutoff}`));
+      if (shownSig < rs.length) legend.append(el("span", {}, el("i", {style: `background:${NOT_SIG};border-radius:2px`}), " not significant"));
+      legend.append(el("span", {text: `┆ dashed line: cutoff`}), el("span", {text: "number after a bar: genes of the term near peaks"}));
+      stage.append(legend);
+      stage.append(el("p", {class: "muted small", text: `${shownSig} of ${nSig} significant term${nSig === 1 ? "" : "s"} shown${state.query ? ` that match “${state.query}”` : ""}${shownSig < rs.length ? `, plus ${rs.length - shownSig} above the cutoff` : ""}, sorted by ${SORTS[state.sort]}. Click a bar to list its genes; hover for details.`}));
     }
 
     // Module colours and layout match the R figure (SimpNetworkViz style): when the node table carries
@@ -292,15 +398,15 @@
       const color = (n) => clustered(n) ? colours[named.indexOf(+n.module) % colours.length] : "#BDBDBD";
       const fixed = nodes.every((n) => n.x !== undefined && n.x !== null && n.x !== "" && isFinite(+n.x) && isFinite(+n.y));
       const avail = Math.max(560, stage.clientWidth || 760);
-      let W = Math.min(avail, 1100), H, FS = 12, TS = 14;
+      let W = Math.min(avail, 1100), H, FS = 14, TS = 16;
       if (fixed) {
-        // The layout (inches) left room for 14 pt labels wrapped at 18 characters: draw at a scale that
-        // keeps them readable (at least 11 px), and let the stage scroll sideways when it is wider.
+        // The layout (inches) left room for 17 pt labels wrapped at 18 characters: draw at a scale that
+        // keeps them readable (at least 12 px), and let the stage scroll sideways when it is wider.
         const xs = nodes.map((n) => +n.x), ys = nodes.map((n) => +n.y);
         const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-        const padX = 110, padTop = 90, padBot = 150;
-        const sc = Math.max(50, Math.min((avail - 2 * padX) / Math.max(x1 - x0, 1e-6), 76));
-        FS = 14 * sc / 72; TS = 17 * sc / 72;
+        const padX = 130, padTop = 110, padBot = 170;
+        const sc = Math.max(62, Math.min((avail - 2 * padX) / Math.max(x1 - x0, 1e-6), 76));
+        FS = 17 * sc / 72; TS = 21 * sc / 72;
         W = Math.round((x1 - x0) * sc + 2 * padX);
         H = Math.round((y1 - y0) * sc + padTop + padBot);
         nodes.forEach((n) => { n.x = padX + (+n.x - x0) * sc; n.y = padTop + (y1 - +n.y) * sc; n.r = sc * (0.1 + 0.14 * Math.sqrt((+n.count || 1) / maxC)); });
@@ -350,7 +456,7 @@
       const ng = el("svg:g");
       nodes.forEach((n) => {
         const g = el("svg:g", {class: "node", "data-term": n.term, transform: `translate(${n.x},${n.y})`, onclick: () => { showTerm({...n, module_label: n.module_label}); highlight(n); }});
-        g.append(el("svg:title", {text: `${nameOf(n)}\nmodule ${n.module}: ${n.module_title || n.module_label || ""}\npadj ${fmtP(n.padj)} · ${n.count} genes`}));
+        tip(g, termTip(n, clustered(n) ? `Module ${n.module}: ${n.module_title || n.module_label || ""}` : "not in a module"));
         g.append(el("svg:circle", {r: n.r, fill: color(n), stroke: mixHex(color(n), 0, 0.3), "stroke-width": 0.8}));
         const t = el("svg:text", {y: n.r + FS, "font-size": FS, "text-anchor": "middle", style: HALO});
         n.lines.forEach((l, i) => t.append(el("svg:tspan", {x: 0, dy: i ? LH : 0, text: l})));
@@ -368,14 +474,14 @@
     function drawGeneMap() {
       const rs = rows();
       stage.innerHTML = "";
-      if (!rs.length) { stage.append(el("p", {class: "muted", text: "No terms for this selection."})); return; }
+      if (!rs.length) { stage.append(emptyMessage()); return; }
       const terms = rs.slice(0, Math.min(rs.length, 15));
       const colours = (data.palette && data.palette.length) ? data.palette : PALETTE;
       const geneCount = new Map();
       terms.forEach((t) => t.genes_list.forEach((g) => geneCount.set(g, (geneCount.get(g) || 0) + 1)));
       const genes = [...geneCount.keys()];
-      const W = Math.max(640, Math.min(stage.clientWidth || 760, 1100)), H = Math.max(620, Math.min(900, 420 + genes.length * 4 + terms.length * 14));
-      const TFS = 12.5, TLH = TFS * 1.12, GFS = 10;
+      const W = Math.max(640, Math.min(stage.clientWidth || 760, 1100)), H = Math.max(700, Math.min(1050, 500 + genes.length * 5 + terms.length * 16));
+      const TFS = 15, TLH = TFS * 1.12, GFS = 12.5;
       const maxG = Math.max(1, ...terms.map((x) => x.genes_list.length));
       const nodes = [
         ...terms.map((t) => { const lines = wrapText(nameOf(t), 22); return {id: "T:" + t.term, kind: "term", data: t, r: 9 + 10 * Math.sqrt(t.genes_list.length / maxG), lines, hw: Math.max(...lines.map((l) => l.length)) * 0.56 * TFS / 2}; }),
@@ -401,7 +507,7 @@
         const isT = n.kind === "term";
         const g = el("svg:g", {class: "node" + (isT ? " term" : " gene"), "data-term": isT ? n.data.term : null, transform: `translate(${n.x},${n.y})`,
           onclick: () => { if (isT) { showTerm(n.data); highlight(n.data); } else { showTerm(terms.find((t) => t.genes_list.includes(n.data))); showGene(n.data); } }});
-        g.append(el("svg:title", {text: isT ? `${nameOf(n.data)}\npadj ${fmtP(n.data.padj)} · ${n.data.genes_list.length} genes` : `${n.data}\nin ${geneCount.get(n.data)} of the ${terms.length} terms shown`}));
+        tip(g, isT ? termTip(n.data) : () => `<b>${esc(n.data)}</b><br>in ${geneCount.get(n.data)} of the ${terms.length} terms shown<br><span class="ex-tipgenes">${esc(terms.filter((t) => t.genes_list.includes(n.data)).map(nameOf).slice(0, 6).join("; "))}</span>`);
         const fill = isT ? colours[terms.indexOf(n.data) % colours.length] : (geneCount.get(n.data) > 1 ? "#2c3e50" : "#95a5a6");
         g.append(el("svg:circle", {r: n.r, fill, stroke: "#fff", "stroke-width": 1}));
         if (labelled(n)) {
@@ -424,11 +530,12 @@
       g.addEventListener("pointerup", () => { start = null; });
     }
 
-    function render() {
-      toolbar();
+    function draw() {
+      tipBox.style.display = "none";
       if (state.view === "network") drawNetwork(); else if (state.view === "genes") drawGeneMap(); else drawTerms();
       if (state.selected) highlight(state.selected); else showTerm(null);
     }
+    function render() { toolbar(); draw(); }
     render();
     return {render, state};
   }
